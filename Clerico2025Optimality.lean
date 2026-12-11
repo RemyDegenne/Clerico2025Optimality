@@ -2,6 +2,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 public import Clerico2025Optimality.Cle2025.AppendixBExample
 public import Clerico2025Optimality.Cle2025.AppendixBIsEVarIff
+public import Clerico2025Optimality.Cle2025.CoinBettingWealth
 public import Clerico2025Optimality.Cle2025.Defs
 public import Clerico2025Optimality.Cle2025.Lemma1
 public import Clerico2025Optimality.Cle2025.Lemma2

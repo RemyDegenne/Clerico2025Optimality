@@ -26,7 +26,7 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
 | R18 | Coin-betting objects: bet interval, coin bets and wealths, Hoeffding e-variables, optimal classes, confidence sets | paper | | proved | `Cle2025/Defs.lean` |
 | R19 | One round: the testing-by-betting game, the Hoeffding comparison, optimal e-classes, the optimality of coin betting, confidence sequences | paper | | todo | `Cle2025/Proposition1.lean`, `Cle2025/Proposition2.lean`, `Cle2025/Lemma1.lean`, `Cle2025/Lemma2.lean`, `Cle2025/Lemma3.lean`, `Cle2025/Theorem1.lean`, `Cle2025/Proposition3.lean` |
 | R20 | Multi-round coin-betting e-variables and e-processes | paper | | todo | `Cle2025/Theorem2.lean`, `Cle2025/Theorem3.lean` |
-| R21 | The i.i.d. remark of §5.2 and its example of Appendix B | paper | | todo | `Cle2025/RemarkIIDMaximal.lean`, `Cle2025/RemarkIIDNotOptimal.lean`, `Cle2025/AppendixBIsEVarIff.lean`, `Cle2025/AppendixBExample.lean` |
+| R21 | The i.i.d. remark of §5.2 and its example of Appendix B | paper | | proved | `Cle2025/CoinBettingWealth.lean`, `Cle2025/RemarkIIDMaximal.lean`, `Cle2025/RemarkIIDNotOptimal.lean`, `Cle2025/AppendixBIsEVarIff.lean`, `Cle2025/AppendixBExample.lean` |
 
 ## Notes
 
@@ -112,6 +112,10 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   `SequentialCompleteClass.lean` when that file is created.
 - R19: `theorem_1` waits on R13; the other results of R19 need no new library material.
 - R20: waits on R17.
-- R21: independent of R8–R17.
+- R21: independent of R8–R17. `Cle2025/CoinBettingWealth.lean` holds the facts on coin bets
+  that R19 and R20 can reuse: coin bets are exact e-variables for `H_μ`, coin-betting wealths are
+  test martingales for the null of a constant conditional mean, and finitely many points are
+  charged by one law of mean `μ`. Its `smul_add_smul_mem_meanNull` is a case of the convexity of
+  `meanNull Φ S` for convex `S` (R12), which may replace it.
 
 ## Proposed targets

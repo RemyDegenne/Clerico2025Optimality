@@ -6,20 +6,90 @@ of the laws of $T$ independent observations with a common law of mean $\mu$; it 
 $\cH_\mu^T$. As in Theorem~\ref{thm:multi}, e-variables are functions of the first $T$
 observations of a sequence, and the i.i.d.\ null is LMLExplore's \texttt{iidNull}.
 
+\section{Coin-betting wealths under independent observations}
+
+The facts below hold for any $\cX \subseteq [0,1]$ and $\mu \in (0,1)$. They serve the i.i.d.\
+remark, and the other results of \cite{Cle25} about coin-betting wealths.
+
+\begin{lemma}
+\label{lem:cb-exact}
+\lean{Clerico2025Optimality.one_add_mul_sub_nonneg, Clerico2025Optimality.measurable_coinBet,
+  Clerico2025Optimality.isExactEVar_coinBet}
+\leanok
+\uses{def:coin, def:meannull}
+For $\lambda \in \Imu$, the coin-betting e-variable $x \mapsto 1 + \lambda (x - \mu)$ is
+nonnegative on $[0,1]$, and has mean exactly $1$ under every law of mean $\mu$ on $\cX$
+\cite[\S 2.2]{Cle25}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+For $\lambda \ge 0$, $1 + \lambda (x - \mu) \ge 1 - \lambda \mu \ge 0$; for $\lambda < 0$,
+$1 + \lambda (x - \mu) \ge 1 + \lambda (1 - \mu) \ge 0$. The mean is $1 + \lambda (\mu - \mu)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:cb-martingale}
+\lean{Clerico2025Optimality.isTestMartingale_coinBettingWealth,
+  Clerico2025Optimality.lintegral_coinBettingWealth_of_mem_indepNull}
+\leanok
+\uses{def:cbstrategy, lem:cb-exact}
+The wealth of a coin-betting strategy is a test martingale for the null of a constant conditional
+mean $\mu$ (LMLExplore's \texttt{sequentialNull} of the one-step null $\cH_\mu$). In particular,
+under every law of independent observations of mean $\mu$, its mean is $1$ at every time
+\cite[\S 5.1]{Cle25}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:cb-exact}
+The wealth is a product of exact conditional e-variables chosen from the past
+(LMLExplore's \texttt{isTestMartingale\_prod\_sequentialNull}, with Lemma~\ref{lem:cb-exact}),
+and the laws of independent observations of mean $\mu$ belong to the sequential null.
+\end{proof}
+
+\begin{lemma}
+\label{lem:two-point}
+\lean{Clerico2025Optimality.exists_mem_meanNull_le_measure_singleton,
+  Clerico2025Optimality.smul_add_smul_mem_meanNull,
+  Clerico2025Optimality.exists_mem_meanNull_measure_singleton_ne_zero,
+  Clerico2025Optimality.exists_mem_meanNull_forall_measure_singleton_ne_zero}
+\leanok
+\uses{def:meannull}
+Two points $x < y$ of $\cX$ with $x \le \mu \le y$ carry the law
+$\frac{y - \mu}{y - x} \delta_x + \frac{\mu - x}{y - x} \delta_y$, of mean $\mu$. If $0, 1 \in \cX$,
+every point of $\cX$ is charged by a law of mean $\mu$, and so are finitely many points by a single
+one (footnote of \cite[\S 5.2]{Cle25}).
+\end{lemma}
+
+\begin{proof}
+\leanok
+A point $x \le \mu$ is charged by the two-point law on $\{x, 1\}$, a point $x > \mu$ by the one on
+$\{0, x\}$. The average of two laws of mean $\mu$ has mean $\mu$, and charges what either charges;
+induction on the finite set.
+\end{proof}
+
+\section{The remark of \S 5.2}
+
 \begin{proposition}
 \label{rem:iid-maximal}
 \lean{Clerico2025Optimality.remark_iid_maximal}
 \leanok
 \uses{def:cbstrategy}
 Every $T$-round coin-betting wealth is a maximal e-variable for $\hat{\cH}_\mu^T$
-\cite[\S 5.2]{Cle25}.
+\cite[\S 5.2]{Cle25}. The Lean statement assumes, as the paper does, that $\cX$ is Borel; the
+proof does not use it.
 \end{proposition}
 
 \begin{proof}
-\uses{lem:F}
-Each history $x_0, \dots, x_{T-1}$ is charged by $Q^{\otimes \N}$ with $Q$ the average of laws of
-mean $\mu$ charging the $x_t$ (Lemma~\ref{lem:F}), and the wealth has mean $1$ under it. A larger
-e-variable $E'$ then has $Q^{\otimes T}(\{x\}) (E'(x) - E(x)) \le \E[E'] - 1 \le 0$.
+\leanok
+\uses{lem:cb-martingale, lem:two-point}
+Fix $\omega$. By Lemma~\ref{lem:two-point}, some law $Q$ of mean $\mu$ charges
+$\omega_0, \dots, \omega_{T-1}$, so the cylinder of these first $T$ observations has positive
+mass $\prod_{k < T} Q(\{\omega_k\})$ under $P = Q^{\otimes \N}$. By Lemma~\ref{lem:cb-martingale}
+the wealth $W$ has mean $1$ under $P$, and a larger e-variable $E'$ has mean at most $1$, so
+$E' = W$ $P$-almost surely. Both are functions of the first $T$ observations, hence constant on
+the cylinder, so $E'(\omega) = W(\omega)$.
 \end{proof}
 
 \begin{proposition}
@@ -33,20 +103,32 @@ implicit (erratum E2).
 \end{proposition}
 
 \begin{proof}
-\uses{thm:multi}
-If it were, every e-variable for $\hat{\cH}_\mu^T$ would be below a coin-betting wealth, hence an
-e-variable for $\cH_\mu^T$. On a finite space the e-variables of a null are those of its closed
-convex hull, and $\cH_\mu^T$ is not contained in the closed convex hull of $\hat{\cH}_\mu^T$ when
-$\cX$ has three points and $T \ge 2$: the latter is the hull of a curve whose coordinates are
-polynomials of degree at most $T$ in the law of one observation. A separating hyperplane gives an
-e-variable for $\hat{\cH}_\mu^T$ that is not one for $\cH_\mu^T$. The example of
-Proposition~\ref{ex:iid-example} does it explicitly for three points and $T = 2$.
+\leanok
+\uses{lem:cb-martingale, lem:two-point}
+The class is not even majorising: an explicit e-variable for $\hat{\cH}_\mu^T$ is above no
+coin-betting wealth, which generalizes the example of Proposition~\ref{ex:iid-example} to any
+$\mu$ and any third point $c \in \cX \cap (0,1)$. (The paper argues instead through the closed
+convex hull of $\hat{\cH}_\mu^T$, after Larsson, Ramdas and Ruf.)
+
+Suppose $c \ge \mu$, and let $E(\omega) = \frac{4c}{\mu^2} \indic\{\omega_0 = 1, \omega_1 = c\}$.
+For a law $Q$ of mean $\mu$, $Q(\{1\}) + c\, Q(\{c\}) \le \mu$, so
+$\E_{Q^{\otimes \N}}[E] = \frac{4c}{\mu^2} Q(\{1\}) Q(\{c\})
+\le \frac{(Q(\{1\}) + c\, Q(\{c\}))^2}{\mu^2} \le 1$: $E$ is an e-variable for the i.i.d.\ null.
+Under the independent observations with laws $Q_0$, the law of mean $\mu$ on $\{0, 1\}$, then
+$Q_1$, the law of mean $\mu$ on $\{0, c\}$, then $Q_1$ again, the mean of $E$ is
+$\frac{4c}{\mu^2} \cdot \mu \cdot \frac{\mu}{c} = 4$, while every coin-betting wealth has mean $1$
+(Lemma~\ref{lem:cb-martingale}): no coin-betting wealth is above $E$. If $c < \mu$, the same holds
+with $E(\omega) = \frac{4(1-c)}{(1-\mu)^2} \indic\{\omega_0 = 0, \omega_1 = c\}$, the function
+$x \mapsto 1 - x$ in place of $x \mapsto x$, and $Q_1$ the law of mean $\mu$ on $\{c, 1\}$.
 \end{proof}
+
+\section{Appendix B}
 
 \begin{lemma}
 \label{lem:iid-example}
 \lean{Clerico2025Optimality.appendix_b_isEVar_iff}
 \leanok
+\uses{def:meannull}
 Let $\cX = \{0, 1/2, 1\}$, $\mu = 1/2$ and $T = 2$, and for a function $E$ of two observations let
 $\xi_0 = E(1/2, 1/2)$, $\xi_1$ the average of $E$ at $(1, 1/2), (1/2, 1), (1/2, 0), (0, 1/2)$ and
 $\xi_2$ the average at $(1,1), (1,0), (0,1), (0,0)$. Then $E$ is an e-variable for
@@ -55,11 +137,18 @@ $\xi_1 \le 1 + \sqrt{(1 - \xi_0)(1 - \xi_2)}$ \cite[Appendix B]{Cle25}.
 \end{lemma}
 
 \begin{proof}
-The laws of mean $1/2$ on $\cX$ are parametrized by $q = Q(\{1/2\}) \in [0,1]$, and
-$\E_{Q \otimes Q}[E] = q^2 \xi_0 + 2 q (1-q) \xi_1 + (1-q)^2 \xi_2$. Its maximum over $[0,1]$ is at
-most $1$ exactly under the three conditions: at $q = 0$ and $q = 1$, and, when $\xi_1 > 1$, at the
-interior maximizer, where the condition reads $(\xi_1 - 1)^2 \le (1 - \xi_0)(1 - \xi_2)$. The
-paper's intermediate formulas have typos (erratum E3).
+\leanok
+The laws of mean $1/2$ on $\cX$ are parametrized by $q = Q(\{1/2\}) \in [0,1]$, with
+$Q(\{0\}) = Q(\{1\}) = (1 - q)/2$, and
+$\E_{Q \otimes Q}[E] = q^2 \xi_0 + 2 q (1-q) \xi_1 + (1-q)^2 \xi_2$. An infinite value of $\xi_0$,
+$\xi_1$ or $\xi_2$ makes this mean infinite at $q = 1$, $1/2$ or $0$, and the conditions fail.
+Otherwise the maximum over $[0,1]$ is at most $1$ exactly under the three conditions: at $q = 0$
+and $q = 1$, and, when $\xi_1 > 1$, at $q^* = (\xi_1 - \xi_2)/(2\xi_1 - \xi_0 - \xi_2)$, where the
+mean is $\xi_2 + q^*(\xi_1 - \xi_2)$ and the condition reads
+$(\xi_1 - 1)^2 \le (1 - \xi_0)(1 - \xi_2)$. Conversely, if
+$\xi_1 - 1 \le \sqrt{1 - \xi_0}\sqrt{1 - \xi_2}$, then
+$2q(1-q)(\xi_1 - 1) \le q^2 (1 - \xi_0) + (1-q)^2 (1 - \xi_2)$ by the inequality of arithmetic and
+geometric means. The paper's intermediate formulas have typos (erratum E3).
 \end{proof}
 
 \begin{proposition}
@@ -75,9 +164,12 @@ e-variable for $\cH_{1/2}^2$ \cite[\S 5.2]{Cle25}. The paper calls the first fun
 \end{proposition}
 
 \begin{proof}
+\leanok
+\uses{lem:iid-example}
 Lemma~\ref{lem:iid-example}: the first function has $\xi_0 = \xi_2 = 0$ and $\xi_1 = 1 < 2$, and
-adding $4$ at $(1/2, 1)$ keeps an e-variable; the second has $\xi_1 = 2 = 1 + \sqrt{1 \cdot 1}$,
-and raising any value breaks one of the three conditions. Under the law with first observation
-uniform on $\{0, 1\}$ and second observation $1/2$, which has conditional mean $1/2$ at both
-rounds, the two functions have means $2$ and $4$.
+adding $4$ at $(1/2, 1)$ keeps an e-variable; the second has $\xi_1 = 2 = 1 + \sqrt{1 \cdot 1}$.
+A larger e-variable $g$ has $\xi_1(g) \ge 2$ and $\xi_1(g) \le 1 + \sqrt{(1-\xi_0(g))(1-\xi_2(g))}
+\le 2$, so $\xi_0(g) = \xi_2(g) = 0$ and $\xi_1(g) = 2$, which leaves $g = 8 \cdot \indic_{(1,
+1/2)}$. Under the law with first observation uniform on $\{0, 1\}$ and second observation $1/2$,
+which has conditional mean $1/2$ at both rounds, the two functions have means $2$ and $4$.
 \end{proof}

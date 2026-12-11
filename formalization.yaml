@@ -63,7 +63,7 @@ status:
     the null of a mean in a set and of its conditional version are in
     ForLMLExplore/EValues/MeanNull/, with the statements of arXiv:2606.06769 Theorem 1 and
     Corollary 1 (sorry).
-  sorry_count: 15
+  sorry_count: 11
   sorry_in_definitions: 0
 
 automation:
@@ -154,27 +154,27 @@ alignment:
     - source: "rem:iid-maximal — Section 5.2"
       lean: "Clerico2025Optimality.remark_iid_maximal"
       module: "Clerico2025Optimality.Cle2025.RemarkIIDMaximal"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Stated on sequences, as Theorem 2, with LMLExplore's iidNull."
     - source: "rem:iid-not-optimal — Section 5.2"
       lean: "Clerico2025Optimality.remark_iid_not_optimal"
       module: "Clerico2025Optimality.Cle2025.RemarkIIDNotOptimal"
-      status: "stated"
+      status: "proved"
       relation: "narrowMatch"
       erratum: "E2"
       note: "Assumes T ≥ 2, which the paper leaves implicit."
     - source: "lem:iid-example — Appendix B"
       lean: "Clerico2025Optimality.appendix_b_isEVar_iff"
       module: "Clerico2025Optimality.Cle2025.AppendixBIsEVarIff"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
       erratum: "E3"
       note: "X = {0, 1/2, 1} is indexed by Fin 3; two observations are pairs."
     - source: "ex:iid-example — Section 5.2"
       lean: "Clerico2025Optimality.appendix_b_example"
       module: "Clerico2025Optimality.Cle2025.AppendixBExample"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       erratum: "E4"
       note: "The paper's function 4·1{(1,1/2)} is not maximal; the statement adds the corrected maximal example 8·1{(1,1/2)}."
