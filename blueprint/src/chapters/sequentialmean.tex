@@ -6,7 +6,10 @@ continuation envelope is taken over finitely supported continuations only, as LM
 \texttt{EValues/SubGaussian/SequentialCompleteClass.lean} does, so that the equality of suprema
 \cite[Lemma 14, Corollary 2]{Cle26b} and the refined Carathéodory theorem \cite[Lemma 9]{Cle26b}
 are not needed. Observations form a sequence $\omega : \N \to \cX$ with the filtration of the past.
-The Lean files go to \texttt{ForLMLExplore/EValues/MeanNull/}.
+The Lean files go to \texttt{ForLMLExplore/EValues/MeanNull/}, and, for the envelope and the
+domination argument, which hold for any one-step null $\cH$ of probability measures on $\cX$ with
+its sequential null $\cH^{\infty}$ (the laws whose conditional laws given the past are in $\cH$), to
+\texttt{ForLMLExplore/EValues/EProcess/}.
 
 \begin{definition}[The conditional null]
 \label{def:condmeannull}
@@ -41,34 +44,169 @@ e-variable given the past (Lemma~\ref{lem:EePevar} applied to the conditional la
 \texttt{isTestSupermartingale\_prod} and optional stopping at bounded times.
 \end{proof}
 
-\begin{definition}[Continuation envelope]
-\label{def:envelope}
-\uses{def:condmeannull}
-For a process $E$ and a history $x$ of length $k$, the envelope is the supremum, over the members
-of $\HP^{\infty}$ whose conditional laws are finitely supported and over the bounded stopping times
-$\tau$, of the mean of the shifted process $E^x_\tau$ \cite[\S 4]{Cle26b}.
+\begin{definition}[Continuation null]
+\label{def:contnull}
+\lean{ProbabilityTheory.continuationNull, ProbabilityTheory.prefixLaw}
+\leanok
+For a one-step null $\cH$ and a history $x$ of length $n$, the continuation null is the set of the
+probability measures on $\cX^{\N}$ that agree almost surely with $x$ before $n$ and under which,
+from round $n$ on, every observation has a conditional distribution given the past in $\cH$. After
+the empty history it is $\cH^{\infty}$.
 \end{definition}
 
-\begin{lemma}
-\label{lem:graft}
-\uses{def:envelope}
-Grafting finitely supported continuations below a finitely supported one-step law of $\HP$ gives
-a finitely supported member of $\HP^{\infty}$ and a bounded stopping time whose mean is the
-corresponding average; hence the envelope at $x$ is at least the average, under any finitely
-supported $P \in \HP$, of the envelopes at the extensions $(x, y)$.
+\begin{lemma}[Finite mixtures of continuations]
+\label{lem:mixture}
+\lean{ProbabilityTheory.sum_smul_mem_continuationNull,
+  ProbabilityTheory.prefixLaw_mem_continuationNull}
+\leanok
+\uses{def:contnull}
+If $P = \sum_{y \in s} p_y \delta_y \in \cH$ is a probability measure and $Q_y$ continues the
+history $(x, y)$ for every $y \in s$, then $\sum_{y \in s} p_y Q_y$ continues $x$. The law of the
+sequence equal to $x$ before $n$, with independent coordinates of a law $\nu \in \cH$ from $n$ on,
+continues $x$.
 \end{lemma}
 
 \begin{proof}
-As in LMLExplore's sub-Gaussian file, with \cite[proof of Lemma 4]{Cle26b}.
+\leanok
+Before round $n$, the conditional law is the Dirac mass at the history; at round $n$, it is $P$;
+after round $n$, on the paths through $y$, it is the kernel of $Q_y$.
+\end{proof}
+
+\begin{definition}[Finitary strategies]
+\label{def:finitary}
+\lean{ProbabilityTheory.FinitaryStrategy, ProbabilityTheory.FinitaryStrategy.IsValid,
+  ProbabilityTheory.FinitaryStrategy.value, ProbabilityTheory.FinitaryStrategy.time,
+  ProbabilityTheory.FinitaryStrategy.law}
+\leanok
+\uses{def:contnull}
+A finitary strategy chooses at each round, from the past observations, a finitely supported law of
+the next observation and whether to stop; it is valid for $\cH$ from round $k$ when it plays laws of
+$\cH$ from round $k$ on, with stopping decisions measurable for the past. Its value for a process
+$E$ from round $n$ after a history, with at most $m$ more rounds, is $E_n$ where it stops or if
+$m = 0$, and otherwise the mean, under the law it plays, of its values after one more observation.
+Its time is the round at which it stops, and its tree law is the law of the finite tree it
+describes, continued by independent draws of a fixed law once it stops.
+\end{definition}
+
+\begin{lemma}[Tree laws]
+\label{lem:treelaw}
+\lean{ProbabilityTheory.FinitaryStrategy.law_mem_continuationNull,
+  ProbabilityTheory.FinitaryStrategy.isStoppingTime_time,
+  ProbabilityTheory.FinitaryStrategy.lintegral_law}
+\leanok
+\uses{def:finitary, lem:mixture}
+From a round $n \ge k$, the tree law of a strategy valid for $\cH$ from round $k$ continues the
+history in $\cH$, and its time is a bounded stopping time of the past. For a process $E$ whose
+value at time $n$ only depends on the observations before $n$, the value of the strategy is the
+mean of $E$ at its time under its tree law \cite[Lemmas 12--13]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Induction on the number of rounds, with Lemma~\ref{lem:mixture}.
+\end{proof}
+
+\begin{definition}[Continuation envelope]
+\label{def:envelope}
+\lean{ProbabilityTheory.finitaryEnvelope}
+\leanok
+\uses{def:finitary}
+For a process $E$ and a history $x$ of length $k$, the envelope $W_k(x)$ is the supremum of the
+values at $x$ of the finitary strategies valid for $\cH$ from round $k$: by
+Lemma~\ref{lem:treelaw}, the supremum, over the laws that continue $x$ with finitely supported
+conditional laws in $\cH$ and over the bounded stopping times $\tau$, of the mean of $E_\tau$
+\cite[\S 4]{Cle26b}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:envelope-basic}
+\lean{ProbabilityTheory.finitaryEnvelope_congr, ProbabilityTheory.le_finitaryEnvelope,
+  ProbabilityTheory.finitaryEnvelope_zero_le_one}
+\leanok
+\uses{def:envelope, lem:treelaw}
+Let $E_n$ only depend on the observations before $n$. The envelope after a history only depends on
+the observations before the current round; it dominates $E_k$ as soon as $\cH$ has a finitely
+supported member; and at the root it is at most $1$ when the mean of $E$ at every bounded stopping
+time is at most $1$ under every member of $\cH^{\infty}$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The value of a valid strategy only depends on the past observations. With no more rounds, it is
+$E_k$. At the root, it is the mean of $E$ at a bounded stopping time under its tree law, a member
+of $\cH^{\infty}$ (Lemma~\ref{lem:treelaw}).
+\end{proof}
+
+\begin{lemma}[Grafting]
+\label{lem:graft}
+\lean{ProbabilityTheory.FinitaryStrategy.graft, ProbabilityTheory.FinitaryStrategy.isValid_graft,
+  ProbabilityTheory.FinitaryStrategy.value_graft,
+  ProbabilityTheory.sum_mul_finitaryEnvelope_update_le}
+\leanok
+\uses{def:envelope}
+Grafting strategies valid from round $k + 1$ below a finitely supported law
+$P = \sum_{y \in s} p_y \delta_y \in \cH$ gives a strategy valid from round $k$, whose value is the
+corresponding average. Hence $\sum_{y \in s} p_y W_{k+1}(x, y) \le W_k(x)$
+\cite[proof of Lemma 4]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The grafted strategy plays $P$ at round $k$, then, on the paths through $y \in s$, the strategy
+chosen for $y$, for at most its number of rounds; it stops at once off $s$. The sum over $y \in s$
+of the suprema over the strategies for $y$ is the supremum over the families of such strategies.
+\end{proof}
+
+\begin{lemma}[One step of the domination]
+\label{lem:envelope-ratio}
+\lean{ProbabilityTheory.finitaryEnvelope_update_eq_zero,
+  ProbabilityTheory.sum_mul_finitaryEnvelope_update_div_le_one}
+\leanok
+\uses{lem:graft}
+If $W_k(x) = 0$, then $W_{k+1}(x, y) = 0$ at every point $y$ charged by a finitely supported member
+of $\cH$. If $0 < W_k(x) < \infty$, the ratio $y \mapsto W_{k+1}(x, y) / W_k(x)$ has mean at most
+$1$ under every finitely supported member of $\cH$ \cite[proof of Lemma 4]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Lemma~\ref{lem:graft}.
+\end{proof}
+
+\begin{theorem}[From one-step to sequential complete classes]
+\label{thm:finitary}
+\lean{ProbabilityTheory.exists_le_prod_of_forall_lintegral_le_one,
+  ProbabilityTheory.IsEProcess.exists_le_prod_of_finitary}
+\leanok
+\uses{lem:envelope-basic, lem:envelope-ratio}
+Let $G$ be a set of finite functions on $\cX$. Assume that every point of $\cX$ is charged by a
+finitely supported member of $\cH$, and that every function with mean at most $1$ under the
+finitely supported members of $\cH$ is below a member of $G$. Let $E_n$ only depend on the
+observations before $n$, with mean at most $1$ at every bounded stopping time under every member
+of $\cH^{\infty}$ (an e-process for $\cH^{\infty}$, for instance). Then
+$E_n(\omega) \le \prod_{k < n} g_k(\omega_k)$ at every time and on every path, for members $g_k$ of
+$G$ that depend only on $\omega_0, \dots, \omega_{k-1}$, with no measurability
+\cite[proof of Theorem 1]{Cle26b}.
+\end{theorem}
+
+\begin{proof}
+\leanok
+For each history $x$ of length $k$ with $W_k(x) < \infty$, choose a member of $G$ above the ratio of
+Lemma~\ref{lem:envelope-ratio}, any member if $W_k(x) = 0$. By induction,
+$W_k(\omega) \le \prod_{j < k} g_j(\omega_j)$, which is finite since the members of $G$ are. At the
+root $W_0 \le 1$, and $E_n \le W_n$ (Lemma~\ref{lem:envelope-basic}).
 \end{proof}
 
 \begin{lemma}
 \label{lem:coarse}
-\uses{def:envelope, def:condmeannull}
-For a horizon $T$ and a bound $N$ on the size of the conditional supports, the laws of finite
-trees of depth $T$ with at most $N$ children per node, locations in $\XP$, distinct among siblings,
-and conditional means in $S$, are members of $\HP^{\infty}$ (extended beyond $T$ by a fixed law); if
-$S$ is Borel, their parameter set is Borel \cite[Lemmas 12--13]{Cle26b}.
+\uses{lem:treelaw, def:envelope, def:condmeannull}
+For a horizon $T$ and a bound $N$ on the size of the supports, the finitary strategies with at most
+$T$ rounds and $N$ points per support are described by the locations, weights and stopping
+decisions of the nodes of a tree of depth $T$ with $N$ children per node. If $S$ is Borel, the
+parameters whose node laws are in $\HP$ form a Borel set, and the value is a Borel function of the
+history and of the parameters \cite[Lemmas 12--13]{Cle26b}. A tree with equal locations among
+siblings has a value below that of a strategy, which keeps the best subtree among siblings of equal
+location.
 \end{lemma}
 
 \begin{proof}
@@ -100,9 +238,12 @@ some predictable Borel bets, at every time and on every path \cite[Theorem 1]{Cl
 \end{theorem}
 
 \begin{proof}
-\uses{lem:EePinfeproc, lem:ropen, lem:dom-finite, prop:envelope-usa, cor:feature}
+\uses{lem:EePinfeproc, lem:ropen, lem:dom-finite, prop:envelope-usa, cor:feature,
+  lem:envelope-basic, lem:envelope-ratio}
 The if direction is Lemma~\ref{lem:EePinfeproc}. Conversely, reduce to $\cX = \XP$ and $S$ Borel
-(Lemma~\ref{lem:ropen}), and build the bets by induction on the horizon: given bets up to time
+(Lemma~\ref{lem:ropen}). Theorem~\ref{thm:finitary}, with $\cH = \HP$ and the affine e-variables
+(Lemma~\ref{lem:dom-finite}), gives bets with no measurability; to make them Borel, follow its
+proof and build the bets by induction on the horizon: given bets up to time
 $T-1$, the envelope at $(x^{T-1}, x)$ divided by the wealth at $x^{T-1}$ is, for each history, below
 some affine e-variable (Lemma~\ref{lem:dom-finite}); it is upper semi-analytic
 (Proposition~\ref{prop:envelope-usa}), so Corollary~\ref{cor:feature} applied with

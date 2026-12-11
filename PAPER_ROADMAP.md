@@ -20,7 +20,7 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
 | R12 | The null of a mean in a convex set: effective domain, support function, bets, affine e-variables | target | EValues 1.4 | proved | `ForLMLExplore/EValues/MeanNull/Basic.lean` |
 | R13 | The one-step complete class for a mean in a convex set | target | EValues 1.4 | proved | `ForLMLExplore/EValues/MeanNull/CompleteClass.lean` |
 | R14 | The conditional null of a mean, predictable affine wealths, and their test supermartingale property | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Sequential.lean` |
-| R15 | The continuation envelope of a process and the grafting of finitely supported continuations | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Envelope.lean` |
+| R15 | The continuation envelope of a process and the grafting of finitely supported continuations | target | EValues 4.4 | proved | `ForLMLExplore/EValues/EProcess/TreeLaw.lean`, `ForLMLExplore/EValues/EProcess/Envelope.lean` |
 | R16 | Coarsened tree laws and the upper semi-analyticity of the envelope | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Coarse.lean` |
 | R17 | The sequential complete class for a conditional mean in a convex set, and maximality for an equality constraint | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/SequentialCompleteClass.lean` |
 | R18 | Coin-betting objects: bet interval, coin bets and wealths, Hoeffding e-variables, optimal classes, confidence sets | paper | | proved | `Cle2025/Defs.lean` |
@@ -105,11 +105,24 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   `EValues/SubGaussian/SequentialCompleteClass.lean` are the case of the one-sided sub-Gaussian
   null on `ℝ`. EValues 4.4's "From one-step to sequential complete classes" (the Suggested
   `IsEProcess.exists_le_prod_of_finitary`) needs the same envelope and grafting for any one-step
-  null. The port states them for any one-step null `H` on a standard Borel space, over its
-  finitely supported members, so that both complete classes use them. The envelope is taken over
-  finitely supported continuations only, a deviation from [Cle26b, §4]; it makes
+  null. The port states them for any one-step null `H` on a space with measurable singletons,
+  over its finitely supported members, so that both complete classes use them. The envelope is
+  taken over finitely supported continuations only, a deviation from [Cle26b, §4]; it makes
   [Cle26b, Lemmas 9, 14, Corollary 2] unnecessary.
-- R16: The parameter set of the coarsened laws is Borel only when `S` is. The reduction of
+
+  Proved in the round of 2026-12-11, with `ProbabilityTheory.IsEProcess.exists_le_prod_of_finitary`
+  itself, from the set form `ProbabilityTheory.exists_le_prod_of_forall_lintegral_le_one`. It is
+  stated for `Filtration.piLT`: the Suggested statement uses `Filtration.piLE` as the filtration of
+  `sequentialNull`, whose members then need the Dirac mass at each observation in `H`. It drops the
+  Suggested's compact metrizable `Θ`, the continuity of `h` in `θ` and `IsEVar (h θ) H`, which the
+  domination does not use. The finitary strategies (`ProbabilityTheory.FinitaryStrategy`) are
+  finite trees given by their data at each round, so that values and grafting are finite sums; their
+  tree laws are members of the sequential null (`FinitaryStrategy.law_mem_continuationNull`). The
+  port can make the sub-Gaussian file a case of it. The decisions are in `notes/envelope.md`.
+- R16: The tree laws of the finitary strategies of R15 are members of the sequential null
+  (`ProbabilityTheory.FinitaryStrategy.law_mem_continuationNull`); what remains is their Borel
+  parametrization and the upper semi-analyticity of `ProbabilityTheory.finitaryEnvelope`, see
+  `notes/envelope.md`. The parameter set of the coarsened laws is Borel only when `S` is. The reduction of
   [Cle26b, Lemma 11] (R12) replaces `S` by the relative interior of `S ∩ aff Φ(D)`, which is
   Borel. A backward induction with LMLExplore's `Probability/Martingale/SnellEnvelope.lean` may
   replace the masks of [Cle26b, Lemma 15].

@@ -69,7 +69,11 @@ status:
     class for a mean in a convex set is proved in ForLMLExplore/ (arXiv:2606.06769 Lemmas 1, 2, 7,
     10, the one-step half of Lemma 4, and Proposition 1), for any measurable space with measurable
     singletons. Phase 2, 2026-12-11: chapter onestep.tex is proved (Propositions 1-3, Lemmas 1-3,
-    Theorem 1), with the strict Hoeffding lemma for a Bernoulli law in ForLMLExplore/.
+    Theorem 1), with the strict Hoeffding lemma for a Bernoulli law in ForLMLExplore/. Phase 2,
+    2026-12-11: the continuation envelope of a process, the grafting of finitary strategies and
+    their tree laws, for any one-step null, and the domination of the processes valid under its
+    sequential null by predictable products of a one-step complete class (the pathwise half of
+    arXiv:2606.06769 Theorem 1), are proved in ForLMLExplore/EValues/EProcess/.
   sorry_count: 4
   sorry_in_definitions: 0
 
