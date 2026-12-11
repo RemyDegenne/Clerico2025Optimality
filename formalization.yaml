@@ -65,7 +65,10 @@ status:
     Corollary 1 (sorry). Phase 2: chapter semianalytic.tex is proved (2026-12-11): semi-analytic
     functions, the analytic sandwich, Novikov's separation theorem and the Borel selection of
     dominating hyperplanes of arXiv:2603.19973, in
-    ForLMLExplore/MeasureTheory/Constructions/Polish/.
+    ForLMLExplore/MeasureTheory/Constructions/Polish/. Phase 2, 2026-12-11: the one-step complete
+    class for a mean in a convex set is proved in ForLMLExplore/ (arXiv:2606.06769 Lemmas 1, 2, 7,
+    10, the one-step half of Lemma 4, and Proposition 1), for any measurable space with measurable
+    singletons.
   sorry_count: 11
   sorry_in_definitions: 0
 

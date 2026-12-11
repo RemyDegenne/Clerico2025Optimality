@@ -35,43 +35,87 @@ and $e_\lambda = \infty$ off $\XP$ \cite[\S 3]{Cle26b}.
 
 \begin{lemma}
 \label{lem:convexhull}
+\lean{MeasureTheory.integral_mem_convexHull, MeasureTheory.setAverage_mem_convexHull,
+  MeasureTheory.integral_sum_ofReal_smul_dirac}
+\leanok
 \uses{def:meannull}
 The means of $\Phi$ under the probability measures that integrate it are exactly the points of
-$\conv \Phi(\cX)$ \cite[Lemma 7]{Cle26b}.
+$\conv \Phi(\cX)$ \cite[Lemma 7]{Cle26b}. More generally, the mean of a function with values almost
+surely in a set $T$ lies in $\conv T$, and the means of the finite combinations of Dirac masses are
+the convex combinations of the values.
 \end{lemma}
 
 \begin{proof}
-Finitely supported laws give the convex hull. Conversely, by induction on the dimension: if the
-mean $0$ were not in the convex hull, a separating functional $v$ with $v \cdot z \le 0$ on it
-would force the law to live on $\Phi^{-1}(v^\perp)$, a Borel set mapped into a space of smaller
-dimension.
+\leanok
+Finitely supported laws give the convex hull. Conversely, by strong induction on the dimension of
+the direction of $\aff T$: if the mean $m$ were not in $\conv T$, a nonzero functional $v$ would
+separate $m$ from $\conv T$ thickened by a complement of that direction, a convex set with nonempty
+interior; the function would then live almost surely on $T \cap \{v = v(m)\}$, whose direction has
+a smaller dimension.
+\end{proof}
+
+\begin{lemma}
+\label{lem:face-ae}
+\lean{MeasureTheory.ae_mem_of_integral_mem_of_isExtreme}
+\leanok
+\uses{lem:convexhull}
+Let $f$ be integrable for a probability measure, with values almost surely in $T$, and let $F$ be
+an extreme subset (a face) of $\conv T$ such that $\{f \in F\}$ is measurable. If the mean of $f$
+lies in $F$, then $f \in F$ almost surely.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Otherwise $\{f \notin F\}$ has positive mass, and the average of $f$ on it lies in
+$\conv(T \setminus F)$ (Lemma~\ref{lem:convexhull}). The mean is a convex combination, with a
+positive weight, of this average and of a point of $\conv T$, so the average lies in the face $F$.
+But a point of a face that is a convex combination of points of $T \setminus F$ is a convex
+combination of points of $(T \setminus F) \cap F = \emptyset$.
 \end{proof}
 
 \begin{lemma}
 \label{lem:face}
-For a convex $S$ and a nonempty $T$ with $C = \conv T$ meeting $S$, there is a face $F$ of $C$
-with $C \cap S \subseteq F$, $S \cap \relint F \neq \emptyset$ and $F = \conv(T \cap \aff F)$
-\cite[Lemma 8]{Cle26b}.
+\lean{Convex.faceDirection, Convex.sub_mem_faceDirection_iff,
+  Convex.isExtreme_setOf_sub_mem_faceDirection, Convex.exists_forall_faceDirection_le}
+\leanok
+For a point $y$ of a convex set $C$, the directions $D_C(y)$ in which $y$ can move both ways
+inside $C$ ($y \pm \varepsilon v \in C$ for some $\varepsilon > 0$) form a linear subspace. For
+$z \in C$, $z - y \in D_C(y)$ exactly when $y + \varepsilon(y - z) \in C$ for some
+$\varepsilon > 0$, and the $z \in C$ with $z - y \in D_C(y)$ form a face of $C$, the smallest face
+through $y$. In finite dimension, a nonempty convex $G \subseteq C$ has a point $y_0$ with
+$D_C(y) \subseteq D_C(y_0)$ and $y - y_0 \in D_C(y_0)$ for every $y \in G$. This replaces
+\cite[Lemma 8]{Cle26b}, with no relative interior.
 \end{lemma}
 
 \begin{proof}
-$F$ is the smallest face containing a point of $\relint(C \cap S)$.
+\leanok
+Take $y_0 \in G$ with $D_C(y_0)$ of maximal dimension. For $y \in G$, the midpoint $m$ of $y_0$ and
+$y$ lies in $G$, and $D_C(m)$ contains $D_C(y_0)$, $D_C(y)$ and $y - y_0$; by maximality
+$D_C(m) = D_C(y_0)$.
 \end{proof}
 
 \begin{lemma}
 \label{lem:XP}
-\uses{lem:convexhull, lem:face, def:meannull}
-If $\HP$ is nonempty, $\XP = \Phi^{-1}(\aff F)$ for a face $F$ of $\conv \Phi(\cX)$ meeting $S$ in
-its relative interior; in particular $\XP$ is Borel and carries every member of $\HP$
-\cite[Lemmas 1, 10]{Cle26b}. If moreover $\XP = \cX$, then $S$ meets $\relint \conv \Phi(\cX)$.
+\lean{ProbabilityTheory.mem_effectiveDomain_iff,
+  ProbabilityTheory.exists_mem_meanNull_of_mem_effectiveDomain,
+  ProbabilityTheory.exists_effectiveDomain_eq, ProbabilityTheory.measurableSet_effectiveDomain,
+  ProbabilityTheory.ae_mem_effectiveDomain}
+\leanok
+\uses{lem:convexhull, lem:face, lem:face-ae, def:meannull}
+Let $C = \conv \Phi(\cX)$. A point $x$ lies in $\XP$ exactly when $y + \varepsilon(y - \Phi(x)) \in
+C$ for some $y \in S$ and $\varepsilon > 0$, and it is then charged by a finitely supported member
+of $\HP$. If $C \cap S \neq \emptyset$, let $y_0$ be the point of Lemma~\ref{lem:face} for
+$G = C \cap S$: then $\XP = \Phi^{-1}(y_0 + D_C(y_0))$ \cite[Lemma 10]{Cle26b}. In particular $\XP$
+is Borel and carries every member of $\HP$ \cite[Lemma 1]{Cle26b}.
 \end{lemma}
 
 \begin{proof}
-\cite[proofs of Lemmas 1 and 10]{Cle26b}: a charged point has its value in $F$ since $F$ is a
-face; a point with value in $\aff F$ is charged by a two-point mixture with a law whose mean is in
-$F$, chosen so that the mixture has its mean in $S \cap \relint F$. A member giving mass to the
-complement of $\XP$ could be replaced there by a finitely supported law with the same mean,
-charging a point off $\XP$.
+\leanok
+A member $P$ charging $x$ is $a\delta_x + (1-a)Q$, and the mean of $Q$ lies in $C$
+(Lemma~\ref{lem:convexhull}); conversely such a mixture, with $Q$ finitely supported, has its mean
+in $S$. The description of $\XP$ follows from Lemma~\ref{lem:face}. The set
+$\{z \in C : z - y_0 \in D_C(y_0)\}$ is a face of $C$ containing the mean of every member of $\HP$,
+so it carries the member (Lemma~\ref{lem:face-ae}).
 \end{proof}
 
 \begin{lemma}
@@ -79,7 +123,8 @@ charging a point off $\XP$.
 \uses{lem:XP, def:meanbets}
 If $\HP$ is nonempty, let $A = \aff \Phi(\XP)$ and $S' = \relint(S \cap A)$. Then $S'$ is a
 nonempty convex Borel set, and the null for $S'$ is nonempty and has the same effective domain,
-support function and bets as the null for $S$ \cite[Lemma 11]{Cle26b}.
+support function and bets as the null for $S$ \cite[Lemma 11]{Cle26b}. Not formalized yet: only
+the sequential Theorem~\ref{thm:eprocess-maj} uses it.
 \end{lemma}
 
 \begin{proof}
@@ -89,11 +134,14 @@ face, and a linear functional has the same supremum on a convex set and on its r
 
 \begin{lemma}
 \label{lem:EePevar}
+\lean{ProbabilityTheory.isEVar_affineEVar, ProbabilityTheory.measurable_affineEVar}
+\leanok
 \uses{def:affine, lem:XP}
 For $\lambda \in \LP$, $e_\lambda$ is an e-variable for $\HP$ \cite[Lemma 2]{Cle26b}.
 \end{lemma}
 
 \begin{proof}
+\leanok
 A member is carried by $\XP$, so its mean lies in $S \cap \aff \Phi(\XP)$, where
 $\langle \lambda, \cdot \rangle \le \sP(\lambda)$.
 \end{proof}
@@ -103,7 +151,8 @@ $\langle \lambda, \cdot \rangle \le \sP(\lambda)$.
 \uses{lem:XP, def:meanbets}
 If $\HP$ is nonempty, the bets lying in the direction of $\aff \Phi(\XP)$ form a bounded set: of
 radius $1/r$ if $S$ contains the centre of a ball of radius $r$ of the relative interior of
-$\conv \Phi(\XP)$ \cite[proof of Lemma 6]{Cle26b}.
+$\conv \Phi(\XP)$ \cite[proof of Lemma 6]{Cle26b}. Not formalized: only the minimal complete class
+of \cite[Lemma 6]{Cle26b}, which this project does not formalize, uses it.
 \end{lemma}
 
 \begin{proof}
@@ -112,32 +161,63 @@ $1 + \langle \lambda, z \rangle \ge \sP(\lambda) \ge \langle \lambda, z_\star \r
 \end{proof}
 
 \begin{lemma}
-\label{lem:dom-finite}
-\uses{lem:XP, def:affine}
-Assume $\HP$ nonempty and $\XP = \cX$. If $g : \cX \to [0, \infty]$ has
-$\sum_x P(\{x\}) g(x) \le 1$ for every finitely supported $P \in \HP$, there is $\lambda \in \LP$
-with $g \le e_\lambda$ everywhere. This is the one-step half of \cite[Lemma 4]{Cle26b}; applied to
-the continuation envelope (Lemma~\ref{lem:graft}), it dominates an e-process at level $1$.
+\label{lem:affine-dom}
+\lean{Convex.exists_forall_le_one_add_map_sub}
+\leanok
+Let $\Phi : I \to V$ and $g : I \to [0, \infty)$, with $V$ finite-dimensional, and let $S$ be
+convex. Assume that every point $(y, z)$ of the convex hull of the graph
+$\{(\Phi(i), g(i)) : i \in I\}$ with $y \in S$ has $z \le 1$, and that $S$ contains a point $y_0$
+of $C = \conv \Phi(I)$ such that $y_0 + \varepsilon(y_0 - y) \in C$ for every $y \in C$ and some
+$\varepsilon > 0$. Then there is a linear functional $\varphi$ with
+$g(i) \le 1 + \varphi(\Phi(i) - y)$ for every $i$ and every $y \in S \cap \aff \Phi(I)$: the
+separation step of \cite[proof of Lemma 4]{Cle26b}.
 \end{lemma}
 
 \begin{proof}
-\cite[proof of Lemma 4]{Cle26b}: separate the convex hull of the hypograph
-$\{(\Phi(x), z) : z \le g(x)\}$ from $(S \cap \aff C) \times (1, \infty)$ inside $\aff C \times \R$;
-the vertical coefficient is positive because $S$ meets $\relint C$ (Lemma~\ref{lem:XP}). A point of
-a convex hull is a finite convex combination, so no bound on the number of points is needed.
+\leanok
+Separate $0$ from the convex set $\conv\{(\Phi(i), g(i))\} - (S \cap \aff C) \times (1, \infty)$,
+thickened by a complement $W$ of the direction of $\aff C$, whose interior is nonempty
+(\texttt{geometric\_hahn\_banach\_of\_nonempty\_interior\_point}). The separating functional
+$(v, s) \mapsto \varphi(v) + bs$ vanishes on $W$, and $b > 0$: otherwise $\varphi \le 0$ on
+$C - y_0$, hence $\varphi = 0$ there by the property of $y_0$, so $\varphi = 0$. Take
+$-\varphi / b$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:dom-finite}
+\lean{ProbabilityTheory.exists_mem_meanBets_le_affineEVar}
+\leanok
+\uses{lem:XP, lem:affine-dom, def:affine}
+If $g : \cX \to [0, \infty]$ has $\int g \, dP \le 1$ for every finitely supported $P \in \HP$, there
+is $\lambda \in \LP$ with $g \le e_\lambda$ everywhere. This is the one-step half of
+\cite[Lemma 4]{Cle26b}; applied to the continuation envelope (Lemma~\ref{lem:graft}), it dominates
+an e-process at level $1$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+If $C \cap S = \emptyset$, $\XP$ is empty and every $e_\lambda$ is $\infty$. Otherwise $g$ is finite on
+$\XP$, each point of which is charged by a finitely supported member (Lemma~\ref{lem:XP}). Apply
+Lemma~\ref{lem:affine-dom} to $\Phi$ and $g$ on $I = \XP$, with the point $y_0$ of
+Lemma~\ref{lem:XP}: a point of the convex hull of the graph is the mean of a finitely supported
+member when its first coordinate lies in $S$, and the face of $y_0$ is $\conv \Phi(\XP)$, in which
+every direction can be followed from $y_0$. The functional is $\langle \lambda, \cdot \rangle$ for a
+bet $\lambda$.
 \end{proof}
 
 \begin{proposition}
 \label{prop:evar}
-\uses{lem:EePevar, lem:dom-finite, lem:XP}
+\lean{ProbabilityTheory.isEVar_meanNull_iff, ProbabilityTheory.isCompleteClass_affineEVar}
+\leanok
+\uses{lem:EePevar, lem:dom-finite}
 A measurable $E : \cX \to [0, \infty]$ is an e-variable for $\HP$ if and only if
 $E \le e_\lambda$ everywhere for some $\lambda \in \LP$ \cite[Proposition 1]{Cle26b}.
 \end{proposition}
 
 \begin{proof}
-The if direction is Lemma~\ref{lem:EePevar}. Conversely, if $\HP$ is empty every $e_\lambda$ is
-$\infty$. Otherwise restrict to the effective domain, a Borel set that carries every member
-(Lemma~\ref{lem:XP}): this leaves the support function and the bets unchanged. Then apply
-Lemma~\ref{lem:dom-finite} to $E$; off $\XP$, $e_\lambda = \infty$. The paper derives it instead
-from the sequential Theorem~\ref{thm:eprocess-maj} at time $1$ \cite[\S 3]{Cle26b}.
+\leanok
+The if direction is Lemma~\ref{lem:EePevar}. Conversely, apply Lemma~\ref{lem:dom-finite} to $E$.
+The paper derives it instead from the sequential Theorem~\ref{thm:eprocess-maj} at time $1$
+\cite[\S 3]{Cle26b}. The formal statement needs only measurable singletons on $\cX$, not a standard
+Borel space.
 \end{proof}

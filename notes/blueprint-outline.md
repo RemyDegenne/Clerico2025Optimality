@@ -212,40 +212,50 @@ File `ForLMLExplore/MeasureTheory/Constructions/Polish/HyperplaneSelection.lean`
 
 ### Chapter `meanconstraint.tex` (area E: one-step conditional-mean constraints, [Cle26b, §3])
 
+Proved in phase 2 (2026-12-11). The results need measurable singletons on `𝓧`, not a standard
+Borel space.
+
 File `ForLMLExplore/Analysis/Convex/MeanHull.lean`:
 
-- `lem:convexhull` [Cle26b, Lemma 7]: the means of `Φ` under the probability measures integrating
-  it are exactly `convexHull ℝ (range Φ)`. Induction on the dimension with a separating
-  hyperplane.
-- `lem:face` [Cle26b, Lemma 8] with the faces it needs (`IsExposed`/`IsExtreme` of Mathlib, or a
-  local `IsFace`); `lem:caradown` [Cle26b, Lemma 9] is not needed (see the coarsening below).
+- `lem:convexhull` [Cle26b, Lemma 7]: `MeasureTheory.integral_mem_convexHull` (a function with
+  values almost surely in `T` has its mean in `conv T`), by strong induction on the dimension of the
+  direction of `T`, separating inside `aff T` thickened by a complement of its direction; the
+  converse through finite combinations of Dirac masses (`integral_sum_ofReal_smul_dirac`).
+- `lem:face-ae`: a face (Mathlib's `IsExtreme`) of `conv T` containing the mean contains the
+  function almost surely (with Tau Ceti's `IsExtreme.convexHull_inter_subset`).
+- `lem:affine-dom`: the separation step of [Cle26b, proof of Lemma 4], for any index type, with a
+  continuous linear functional: `Convex.exists_forall_le_one_add_map_sub`.
+
+File `ForLMLExplore/Analysis/Convex/Face.lean`:
+
+- `lem:face`, replacing [Cle26b, Lemma 8]: the submodule `Convex.faceDirection` of the directions
+  in which a point `y` of a convex `C` can move both ways; the `z ∈ C` with `z - y` in it form the
+  smallest face through `y`; a convex `G ⊆ C` has a point whose face direction is maximal and
+  contains `G - y₀`. No relative interior is needed.
 
 File `ForLMLExplore/EValues/MeanNull/Basic.lean`:
 
-- the definitions of the Modelling section: `meanNull`, `chargedSet`, `effectiveDomain`,
-  `meanSupport`, `meanBets`, `affineEVar`, with their API.
-- `lem:exF` [Cle26b, Lemma 10], `lem:XP` [Cle26b, Lemma 1]: the effective domain is
-  `Φ ⁻¹' affineSpan F` for a face `F`, hence Borel, and carries every member of the null.
-- `lem:ropen` [Cle26b, Lemma 11]: the reduction to `S' = intrinsicInterior (S ∩ A)`, Borel.
-- `lem:EePevar` [Cle26b, Lemma 2]: the affine e-variables are e-variables.
-- `lem:bets-bounded`: on the direction space of `affineSpan (Φ '' D)`, the bets form a bounded
-  set (radius `1 / r` with `r` the radius of a ball of `relint C` around a point of `S`); from
-  the proof of [Cle26b, Lemma 6].
+- the definitions of the Modelling section, with their API.
+- `lem:XP` [Cle26b, Lemmas 1, 10]: `mem_effectiveDomain_iff` (the effective domain through the
+  rays in the convex hull of the range), `exists_effectiveDomain_eq` (`X_P = Φ⁻¹(y₀ + D(y₀))` for
+  the point `y₀` of `lem:face` applied to `conv Φ(𝓧) ∩ S`), `measurableSet_effectiveDomain`,
+  `ae_mem_effectiveDomain`.
+- `lem:EePevar` [Cle26b, Lemma 2]: `isEVar_affineEVar`.
+- `lem:ropen` [Cle26b, Lemma 11] is not part of EValues 1.4 and is left to area F, which alone
+  uses it. `lem:bets-bounded` serves only [Cle26b, Lemma 6] and is not formalized.
 
 File `ForLMLExplore/EValues/MeanNull/CompleteClass.lean` (the one-step complete class, EValues
 Layer 1.4; its own file since `Envelope.lean` imports `Sequential.lean`, which imports
-`Basic.lean`, so that neither `Basic.lean` nor `Envelope.lean` can hold `prop:evar`; decided at
-the tagging of `PAPER_ROADMAP.md`, 2026-12-11, item R13):
+`Basic.lean`; decided at the tagging of `PAPER_ROADMAP.md`, 2026-12-11, item R13):
 
-- `lem:dom` [Cle26b, Lemma 4], stated for finitely supported laws (`lem:dom-finite`): if a
-  function `g : 𝓧 → ℝ≥0∞` has `∑ P {x} g x ≤ 1` for every finitely supported `P ∈ meanNull Φ S`
-  and the effective domain is everything, it is below some `affineEVar Φ S λ` (separation of the
-  convex hull of the hypograph from `(S ∩ aff C) × (1, ∞)`; no Carathéodory bound is needed,
-  since a point of a convex hull is a finite convex combination).
-- `prop:evar` [Cle26b, Proposition 1]: a measurable `E` is an e-variable for `meanNull Φ S`
-  exactly when it is below some `affineEVar Φ S λ`, `λ ∈ meanBets Φ S`. Derived directly from
-  `lem:dom-finite`, through the restriction to the effective domain (`lem:XP`, `lem:ropen`), not
-  from `thm:eprocess-maj`, so that the one-step result does not wait on the sequential one.
+- `lem:dom-finite` (the one-step half of [Cle26b, Lemma 4]):
+  `exists_mem_meanBets_le_affineEVar`. A function `g : 𝓧 → ℝ≥0∞` with `∫⁻ g ∂P ≤ 1` for every
+  finitely supported `P ∈ meanNull Φ S` (`∃ t : Finset 𝓧, P tᶜ = 0`) is below some
+  `affineEVar Φ S λ` with `λ ∈ meanBets Φ S`, with no assumption on the effective domain:
+  `lem:affine-dom` is applied on the subtype of the effective domain.
+- `prop:evar` [Cle26b, Proposition 1]: `isEVar_meanNull_iff` and `isCompleteClass_affineEVar`,
+  derived directly from `lem:dom-finite`, not from `thm:eprocess-maj`.
+- `meanNull_subtypeVal_singleton`: on `[0, 1]`, `meanNull (↑) {m} = meanEqNull m`.
 
 ### Chapter `sequentialmean.tex` (area F: the sequential complete class, [Cle26b, §§4–5])
 

@@ -16,9 +16,9 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
 | R8 | Upper and lower semi-analytic functions, their API, and the analytic sandwich | target | EValues 4.4 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemiAnalytic.lean` |
 | R9 | Novikov's separation theorem and Borel majorants of upper semi-analytic functions | target | EValues 4.4 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/Novikov.lean` |
 | R10 | Borel selection of dominating hyperplanes | target | EValues 4.4 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/HyperplaneSelection.lean` |
-| R11 | The means of a vector statistic fill the convex hull of its range, and faces of that hull | target | EValues 1.4 | todo | `ForLMLExplore/Analysis/Convex/MeanHull.lean` |
-| R12 | The null of a mean in a convex set: effective domain, support function, bets, affine e-variables | target | EValues 1.4 | todo | `ForLMLExplore/EValues/MeanNull/Basic.lean` |
-| R13 | The one-step complete class for a mean in a convex set | target | EValues 1.4 | todo | `ForLMLExplore/EValues/MeanNull/CompleteClass.lean` |
+| R11 | The means of a vector statistic fill the convex hull of its range, and faces of that hull | target | EValues 1.4 | proved | `ForLMLExplore/Analysis/Convex/MeanHull.lean`, `ForLMLExplore/Analysis/Convex/Face.lean` |
+| R12 | The null of a mean in a convex set: effective domain, support function, bets, affine e-variables | target | EValues 1.4 | proved | `ForLMLExplore/EValues/MeanNull/Basic.lean` |
+| R13 | The one-step complete class for a mean in a convex set | target | EValues 1.4 | proved | `ForLMLExplore/EValues/MeanNull/CompleteClass.lean` |
 | R14 | The conditional null of a mean, predictable affine wealths, and their test supermartingale property | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Sequential.lean` |
 | R15 | The continuation envelope of a process and the grafting of finitely supported continuations | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Envelope.lean` |
 | R16 | Coarsened tree laws and the upper semi-analyticity of the envelope | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Coarse.lean` |
@@ -67,13 +67,23 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
 - R11: [Cle26b, Lemma 7] removes the closedness that `Convex.integral_mem` needs. Its proof needs
   no inner product: state it for any finite-dimensional real normed space with its Borel
   σ-algebra. Faces are Mathlib's `IsExtreme` convex subsets, or `IsExposed` where that suffices;
-  add no local `IsFace` unless both fail.
+  add no local `IsFace` unless both fail. The smallest face through a point is described by the
+  submodule `Convex.faceDirection` of the directions in which the point can move both ways
+  (`Face.lean`), with Mathlib's `IsExtreme` for the face itself; this replaces the relative
+  interiors of [Cle26b, Lemmas 8, 10]. `MeanHull.lean` also holds the separation step of
+  [Cle26b, proof of Lemma 4] (`Convex.exists_forall_le_one_add_map_sub`), stated with a
+  continuous linear functional and no inner product.
 - R12: EValues 1.4 states [Cle26b, Proposition 1] for `Φ : 𝓧 → ℝ^m` on a standard Borel space.
   Here `V` is any finite-dimensional real inner product space, which contains that case. The
   e-variables are written `{E | IsEVar E (meanNull Φ S)}`, with no name of their own (Conventions,
   "Nulls"). For `𝓧 = unitInterval`, `Φ = (↑)` and `S = {m}`, `meanNull` is LMLExplore's
   `ProbabilityTheory.meanEqNull m`. Prove that identification in the port, so that
-  `ProbabilityTheory.isEVar_meanEqNull_iff` reads as a case of R13.
+  `ProbabilityTheory.isEVar_meanEqNull_iff` reads as a case of R13
+  (`ProbabilityTheory.meanNull_subtypeVal_singleton`, in `CompleteClass.lean`). The results need
+  measurable singletons on `𝓧`, not a standard Borel space. [Cle26b, Lemma 11] (`lem:ropen`) is not
+  part of EValues 1.4: only the sequential complete class uses it, and it is formalized with
+  R16–R17. `lem:bets-bounded` serves only [Cle26b, Lemma 6], which this project does not
+  formalize.
 - R13: [Cle26b, Proposition 1] is a one-step result of EValues 1.4. It is proved from the one-step
   half of [Cle26b, Lemma 4] (`lem:dom-finite`, the domination of functions whose mean is at most
   `1` under the finitely supported members), through the restriction to the effective domain. It

@@ -15,7 +15,10 @@ public import Clerico2025Optimality.Cle2025.RemarkIIDNotOptimal
 public import Clerico2025Optimality.Cle2025.Theorem1
 public import Clerico2025Optimality.Cle2025.Theorem2
 public import Clerico2025Optimality.Cle2025.Theorem3
+public import Clerico2025Optimality.ForLMLExplore.Analysis.Convex.Face
+public import Clerico2025Optimality.ForLMLExplore.Analysis.Convex.MeanHull
 public import Clerico2025Optimality.ForLMLExplore.EValues.MeanNull.Basic
+public import Clerico2025Optimality.ForLMLExplore.EValues.MeanNull.CompleteClass
 public import Clerico2025Optimality.ForLMLExplore.EValues.MeanNull.Sequential
 public import Clerico2025Optimality.ForLMLExplore.MeasureTheory.Constructions.Polish.HyperplaneSelection
 public import Clerico2025Optimality.ForLMLExplore.MeasureTheory.Constructions.Polish.Novikov
