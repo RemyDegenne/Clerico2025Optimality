@@ -24,9 +24,10 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
 | R16 | Coarsened tree laws and the upper semi-analyticity of the envelope | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Coarse.lean` |
 | R17 | The sequential complete class for a conditional mean in a convex set, and maximality for an equality constraint | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/SequentialCompleteClass.lean` |
 | R18 | Coin-betting objects: bet interval, coin bets and wealths, Hoeffding e-variables, optimal classes, confidence sets | paper | | proved | `Cle2025/Defs.lean` |
-| R19 | One round: the testing-by-betting game, the Hoeffding comparison, optimal e-classes, the optimality of coin betting, confidence sequences | paper | | todo | `Cle2025/Proposition1.lean`, `Cle2025/Proposition2.lean`, `Cle2025/Lemma1.lean`, `Cle2025/Lemma2.lean`, `Cle2025/Lemma3.lean`, `Cle2025/Theorem1.lean`, `Cle2025/Proposition3.lean` |
+| R19 | One round: the testing-by-betting game, the Hoeffding comparison, optimal e-classes, the optimality of coin betting, confidence sequences | paper | | proved | `Cle2025/Proposition1.lean`, `Cle2025/Proposition2.lean`, `Cle2025/Lemma1.lean`, `Cle2025/Lemma2.lean`, `Cle2025/Lemma3.lean`, `Cle2025/Theorem1.lean`, `Cle2025/Proposition3.lean` |
 | R20 | Multi-round coin-betting e-variables and e-processes | paper | | todo | `Cle2025/Theorem2.lean`, `Cle2025/Theorem3.lean` |
 | R21 | The i.i.d. remark of §5.2 and its example of Appendix B | paper | | proved | `Cle2025/CoinBettingWealth.lean`, `Cle2025/RemarkIIDMaximal.lean`, `Cle2025/RemarkIIDNotOptimal.lean`, `Cle2025/AppendixBIsEVarIff.lean`, `Cle2025/AppendixBExample.lean` |
+| R22 | Hoeffding's lemma for a Bernoulli law, with strict inequality away from `0` | staged | S1 | proved | `ForLMLExplore/Analysis/SpecialFunctions/Exp.lean` |
 
 ## Notes
 
@@ -125,12 +126,32 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   of the Suggested statement. The phase-1 statements `isEProcess_condMeanNull_iff` and
   `isAdmissible_affineWealth_singleton` sit at the end of `Sequential.lean` (R14), and move to
   `SequentialCompleteClass.lean` when that file is created.
-- R19: `theorem_1` waits on R13; the other results of R19 need no new library material.
+- R19: `theorem_1` is the one-step domination of R13 (`exists_mem_meanBets_le_affineEVar`) for
+  `Φ = (↑)`, `S = {μ}`, with the coin bets maximal. `proposition_2` uses R22 and not Theorem 1 of
+  [Cle25].
 - R20: waits on R17.
 - R21: independent of R8–R17. `Cle2025/CoinBettingWealth.lean` holds the facts on coin bets
   that R19 and R20 can reuse: coin bets are exact e-variables for `H_μ`, coin-betting wealths are
   test martingales for the null of a constant conditional mean, and finitely many points are
   charged by one law of mean `μ`. Its `smul_add_smul_mem_meanNull` is a case of the convexity of
   `meanNull Φ S` for convex `S` (R12), which may replace it.
+- R22: the second claim of [Cle25, Proposition 2], at the points `0` and `1` as erratum E1
+  corrects it, needs the strict inequality. LMLExplore has the non-strict Bernoulli case through
+  Tau Ceti's `TauCeti.Probability.chord_le_exp`, in the form of a two-point law on `{a, b}`, and
+  Mathlib's `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc`; the port puts the strict lemma in
+  `LMLExplore/Analysis/SpecialFunctions/Exp.lean`, and its non-strict corollary
+  `Real.one_sub_mul_exp_add_mul_exp_le_exp_sq_div_eight` may be derived from `chord_le_exp`
+  instead.
 
 ## Proposed targets
+
+### S1. Hoeffding's lemma, strict form
+
+For a real random variable `X` with values in `[a, b]` almost surely, `a < b`, and `t ≠ 0`,
+`mgf (X - 𝔼[X]) t < exp (t ^ 2 (b - a) ^ 2 / 8)`, the strict form of Mathlib's
+`ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc`. The second derivative of the log-moment
+generating function is the variance of a tilted law, at most `(b - a) ^ 2 / 4`, with equality only
+when that law is the symmetric two-point law on `{a, b}`, which happens for at most one tilt. The
+Bernoulli case `(1 - p) e^{-p t} + p e^{(1 - p) t} < e^{t ^ 2 / 8}` for `p ∈ (0, 1)` (R22) comes
+first. References: W. Hoeffding, *Probability inequalities for sums of bounded random variables*,
+J. Amer. Statist. Assoc. 58 (1963); [Cle25, Appendix A].

@@ -15,6 +15,10 @@ For a null `H` on a measurable space, a class `𝓒` of e-variables majorises th
 e-variable `E` is maximal (`Filter.IsAdmissible ⊤`: no e-variable is strictly above it). Then
 `E ∈ 𝓒` [Cle25, Lemma 1]. The paper's space is a Borel subset of `ℝ^d`.
 
+The proof is LMLExplore's `Filter.IsCompleteClass.exists_eventuallyEq_of_isAdmissible`: a complete
+class contains a version of every admissible bet, and for the filter `⊤` a version is the bet
+itself.
+
 ## References
 
 * [Cle25] E. Clerico, *On the optimality of coin-betting for mean estimation*,
@@ -32,6 +36,7 @@ namespace Clerico2025Optimality
 theorem lemma_1 {Z : Type*} [MeasurableSpace Z] (H : Set (Measure Z)) {𝓒 : Set (Z → ℝ≥0∞)}
     (h𝓒 : IsCompleteClass ⊤ {E | IsEVar E H} 𝓒) {E : Z → ℝ≥0∞}
     (hE : IsAdmissible ⊤ {E | IsEVar E H} E) : E ∈ 𝓒 := by
-  sorry
+  obtain ⟨g, hg, hgE⟩ := h𝓒.exists_eventuallyEq_of_isAdmissible hE
+  rwa [← funext fun x ↦ eventually_top.1 hgE x]
 
 end Clerico2025Optimality

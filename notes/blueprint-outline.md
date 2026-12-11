@@ -143,13 +143,17 @@ One Lean file per result in `Clerico2025Optimality/Cle2025/`; headline statement
 |---|---|---|---|
 | `def:game`, `prop:game` | Definition 1, Proposition 1: the reward of a testing-by-betting game with i.i.d. data stays below `log (1/δ)` forever with probability `≥ 1 - δ` | `proposition_1` | product of conditional e-variables is a test supermartingale (`isTestSupermartingale_prod`), Ville |
 | `def:coin` | Definition 2, the coin-betting game and `I_μ` | `betInterval`, `coinBet` | definitions |
-| `prop:hoef` | Proposition 2: the coin-betting class majorises the Hoeffding class, strictly | `proposition_2` | first part: the Hoeffding function is an e-variable (Hoeffding's lemma) hence below a bet by Theorem 1, or the convexity proof of Appendix A; second part: evaluate at `μ`, or at `0`/`1` when `α = 0` |
+| `lem:hoeffding-bernoulli` | Hoeffding's lemma for a Bernoulli law, strict away from `0` (library-shaped, R22) | `Real.one_sub_mul_exp_add_mul_exp_lt_exp_sq_div_eight` | `t ^ 2 / 8 - ψ` has a strictly increasing derivative vanishing at `0` |
+| `prop:hoef` | Proposition 2: the coin-betting class majorises the Hoeffding class, strictly | `proposition_2` | first part: the convexity proof of Appendix A, with Hoeffding's lemma for the Bernoulli law of parameter `μ` (not Theorem 1); second part: at `0` and `1`, the strict Hoeffding lemma for a Bernoulli law (erratum E1) |
 | `def:maximal`, `def:majorises`, `def:optimal` | Definitions 3–5 | `Filter.IsAdmissible ⊤`, `Filter.IsCompleteClass ⊤`, `IsOptimalClass` | definitions |
 | `lem:maj` | Lemma 1: a majorising class contains every maximal e-variable | `lemma_1` | `IsCompleteClass.exists_eventuallyEq_of_isAdmissible` at `⊤` |
-| `lem:maxopt` | Lemma 2: an optimal class exists iff the maximal e-variables form a majorising class; it is then unique, equal to the set of maximal e-variables, and the only majorising class of maximal e-variables | `lemma_2` | `exists_isMinimalCompleteClass_iff`, `setOf_isAdmissible` at `⊤`, and `IsOptimalClass ↔ IsMinimalCompleteClass ⊤` |
+| `lem:maxopt` | Lemma 2: an optimal class exists iff the maximal e-variables form a majorising class; it is then unique, equal to the set of maximal e-variables, and the only majorising class of maximal e-variables | `lemma_2` | the members of an optimal class are maximal (`IsOptimalClass.isAdmissible`: swap one for a larger e-variable), then Lemma 1 |
 | `lem:F` | Lemma 3: the two-point laws charge every point; `F_μ` majorises every e-variable | `lemma_3` | explicit two-point laws |
-| `thm:main` | Theorem 1: `coinBettingClass μ` is the optimal e-class for `H_μ` | `theorem_1` | [Cle26b, Proposition 1] and Corollary 1 for `Φ = (↑)`, `S = {μ}`; then `lemma_2` |
+| `thm:main` | Theorem 1: `coinBettingClass μ` is the optimal e-class for `H_μ` | `theorem_1` | the one-step domination of [Cle26b, Lemma 4] (`lem:dom-finite`) for `Φ = (↑)`, `S = {μ}`, whose affine e-variables are below the coin bets (`lem:coin-instance`); the coin bets are maximal (`lem:coin-maximal`); then `lemma_1` |
 | `prop:conf` | Proposition 3: the sets `{μ | R_n(μ) ≤ log (1/δ)}` form a confidence sequence | `proposition_3` | Proposition 1 at the true mean; `IsConfSeq` |
+
+`lem:hoeffding-bernoulli` is library-shaped (R22, in `ForLMLExplore/Analysis/SpecialFunctions/Exp.lean`)
+but sits in this chapter, beside its only use.
 
 ### Chapter `sequential.tex` (area B: multi-round e-variables and e-processes, §5.1, §5.3)
 

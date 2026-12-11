@@ -26,8 +26,10 @@ $1 - \delta$ the wealth $\prod_{t < n} E_t(Z_t)$ is at most $1/\delta$ for every
 \end{proposition}
 
 \begin{proof}
+\leanok
 The wealth is a product of conditional e-variables, hence a test supermartingale for the product
-law (LMLExplore's \texttt{isTestSupermartingale\_prod}); Ville's inequality
+law (LMLExplore's \texttt{isTestSupermartingale\_prod\_sequentialNull}, since the product law
+belongs to the sequential null of the constant one-step null $\cH$); Ville's inequality
 (\texttt{IsTestSupermartingale.measure\_exists\_inv\_le\_le}) bounds by $\delta$ the probability
 that it ever reaches $1/\delta$.
 \end{proof}
@@ -43,6 +45,25 @@ $\Ecb = \{E_\lambda : \lambda \in \Imu\}$ \cite[Definition 2]{Cle25}. The Hoeffd
 are $E^H_\alpha(x) = \exp(\alpha (x - \mu) - \alpha^2/8)$, $\alpha \in \R$.
 \end{definition}
 
+\begin{lemma}[Hoeffding's lemma for a Bernoulli law]
+\label{lem:hoeffding-bernoulli}
+\lean{Real.one_sub_mul_exp_add_mul_exp_le_exp_sq_div_eight,
+  Real.one_sub_mul_exp_add_mul_exp_lt_exp_sq_div_eight}
+\leanok
+For $p \in [0,1]$ and $t \in \R$, $(1-p) e^{-pt} + p e^{(1-p)t} \le e^{t^2/8}$, and the inequality
+is strict when $p \in (0,1)$ and $t \neq 0$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Let $\psi(t) = \log(1 - p + p e^t) - p t$ for $p \in (0,1)$. Then $\psi(0) = \psi'(0) = 0$ and
+$\psi'' = q (1 - q) \le 1/4$ with $q = p e^t / (1 - p + p e^t)$, with equality only where
+$q = 1/2$, at a single point. So $t/4 - \psi'(t)$ is strictly increasing and vanishes at $0$, and
+$t^2/8 - \psi(t)$ is strictly decreasing on $(-\infty, 0]$, strictly increasing on $[0, \infty)$
+and vanishes at $0$. The cases $p \in \{0, 1\}$ and $t = 0$ are equalities or $1 \le e^{t^2/8}$.
+This is library material, in \texttt{ForLMLExplore/}.
+\end{proof}
+
 \begin{proposition}
 \label{prop:hoef}
 \lean{Clerico2025Optimality.proposition_2}
@@ -54,14 +75,19 @@ $E^H_\alpha(x) < E_\lambda(x)$ \cite[Proposition 2]{Cle25}.
 \end{proposition}
 
 \begin{proof}
-\uses{thm:main}
-First claim: $E^H_\alpha$ is an e-variable for $\cH_\mu$ by Hoeffding's lemma, hence it is below a
-member of $\Ecb$ by Theorem~\ref{thm:main}; alternatively, the convexity argument of
-\cite[Appendix A]{Cle25}. Second claim: if $E^H_\alpha \ge E_\lambda$ on $\{0, 1\}$, the law of
-mean $\mu$ on $\{0,1\}$ gives $\E[E^H_\alpha] \ge 1$, contradicting the strict form of Hoeffding's
-lemma for a Bernoulli law when $\alpha \neq 0$; when $\alpha = 0$, $E^H_0 = 1$ and
-$E_\lambda > 1$ at $0$ or at $1$. The paper evaluates at $x = \mu$, which need not lie in $\cX$
-(erratum E1).
+\uses{lem:hoeffding-bernoulli}
+\leanok
+The convexity argument of \cite[Appendix A]{Cle25}, which does not need Theorem~\ref{thm:main}.
+Let $c_0 = E^H_\alpha(0)$ and $c_1 = E^H_\alpha(1)$. First claim: $E^H_\alpha$ is convex, so on
+$[0,1]$ it is below its chord $c_0 + (c_1 - c_0) x = m + \lambda (x - \mu)$, where
+$\lambda = c_1 - c_0$ and $m = (1 - \mu) c_0 + \mu c_1$. By Lemma~\ref{lem:hoeffding-bernoulli},
+$m \le 1$, so $E^H_\alpha \le E_\lambda$ on $\cX$; and $\lambda \in \Imu$, since
+$E_\lambda(0) \ge c_0 > 0$ and $E_\lambda(1) \ge c_1 > 0$. Second claim: if
+$E^H_\alpha \ge E_\lambda$ on $\{0, 1\}$, averaging with the weights $1 - \mu$ and $\mu$ gives
+$m \ge 1$, which contradicts the strict form of Lemma~\ref{lem:hoeffding-bernoulli} when
+$\alpha \neq 0$; when $\alpha = 0$, $E^H_0 = 1$ and $E_\lambda(0), E_\lambda(1) \le 1$ force
+$\lambda = 0$. The paper evaluates at $x = \mu$, which need not lie in $\cX$ (erratum E1). The
+second claim does not use $\lambda \in \Imu$.
 \end{proof}
 
 \begin{definition}[Maximal, majorising and optimal classes]
@@ -83,13 +109,15 @@ Every majorising class contains every maximal e-variable \cite[Lemma 1]{Cle25}.
 \end{lemma}
 
 \begin{proof}
+\leanok
 LMLExplore's \texttt{IsCompleteClass.exists\_eventuallyEq\_of\_isAdmissible} for the filter $\top$,
 under which eventual equality is equality.
 \end{proof}
 
 \begin{lemma}
 \label{lem:maxopt}
-\lean{Clerico2025Optimality.lemma_2}
+\lean{Clerico2025Optimality.lemma_2, Clerico2025Optimality.IsOptimalClass.isAdmissible,
+  Clerico2025Optimality.IsOptimalClass.eq_setOf_isAdmissible}
 \leanok
 \uses{def:optimal, lem:maj}
 An optimal class exists if and only if the maximal e-variables form a majorising class. Every
@@ -98,10 +126,13 @@ members are all maximal \cite[Lemma 2]{Cle25}.
 \end{lemma}
 
 \begin{proof}
-An optimal class is a minimal complete class for $\top$ in LMLExplore's sense (its members are
-maximal: replace one by a larger e-variable), and conversely a majorising class of maximal
-e-variables is contained in every majorising class by Lemma~\ref{lem:maj}. Then
-\texttt{exists\_isMinimalCompleteClass\_iff} and \texttt{IsMinimalCompleteClass.setOf\_isAdmissible}.
+\leanok
+The members of an optimal class are maximal: if an e-variable $F$ were strictly above a member
+$E$, the class with $F$ in place of $E$ would be majorising, so it would contain $E$. With
+Lemma~\ref{lem:maj}, an optimal class is then the set of maximal e-variables. Conversely, when
+the maximal e-variables form a majorising class, it is contained in every majorising class by
+Lemma~\ref{lem:maj}, so it is optimal. A majorising class $\cE'$ of maximal e-variables is
+contained in the set of maximal e-variables and contains it by Lemma~\ref{lem:maj}.
 \end{proof}
 
 \begin{lemma}
@@ -114,22 +145,54 @@ $\cH_\mu$ \cite[Lemma 3]{Cle25}.
 \end{lemma}
 
 \begin{proof}
+\uses{lem:two-point}
+\leanok
 For $x \ge \mu$, $P_x = \frac{\mu}{x}\delta_x + (1 - \frac{\mu}{x})\delta_0$; for $x < \mu$, the
-law of mean $\mu$ on $\{x, 1\}$. Then $1 \ge \E_{P_x}[E] \ge E(x) / F_\mu(x)$.
+law of mean $\mu$ on $\{x, 1\}$ (Lemma~\ref{lem:two-point}; its masses are exact, since they add
+up to $1$). Then $1 \ge \E_{P_x}[E] \ge E(x) / F_\mu(x)$.
 \end{proof}
 
 \begin{lemma}
 \label{lem:coin-instance}
+\lean{Clerico2025Optimality.mem_effectiveDomain_subtypeVal,
+  Clerico2025Optimality.mem_affineSpan_subtypeVal,
+  Clerico2025Optimality.exists_mem_betInterval_le_coinBet}
+\leanok
 \uses{def:coin, def:affine, def:meanbets, lem:F}
-For $\Phi(x) = x$ on $\cX$ and $S = \{\mu\}$: the effective domain is $\cX$, the support function
-is $\lambda \mapsto \lambda \mu$, the bets are $\Imu$, and the affine e-variables are the
-coin-betting e-variables.
+For $\Phi(x) = x$ on $\cX$ and $S = \{\mu\}$: the effective domain is $\cX$, $\mu$ lies in the
+affine span of $\cX$, the support function at $\lambda$ is at least $\lambda \mu$, the bets lie in
+$\Imu$, and each affine e-variable is below the coin-betting e-variable of the same bet. So every
+e-variable for $\cH_\mu$ is below a member of $\Ecb$.
 \end{lemma}
 
 \begin{proof}
-Every point is charged by a two-point law of mean $\mu$ (Lemma~\ref{lem:F}). Since
-$0, 1 \in \cX \subseteq [0,1]$, $1 + \lambda (x - \mu) \ge 0$ on $\cX$ exactly when it holds at $0$
-and $1$, that is, when $\lambda \in \Imu$.
+\uses{lem:dom-finite, lem:two-point}
+\leanok
+Every point is charged by a two-point law of mean $\mu$ (Lemma~\ref{lem:two-point}), and
+$\mu = (1 - \mu) \cdot 0 + \mu \cdot 1$ with $0, 1 \in \cX$. So the support function at
+$\lambda$ is at least $\lambda \mu$, and the bets satisfy $\lambda \mu \le 1 + \lambda x$ for
+$x \in \{0, 1\}$, that is, $\lambda \in \Imu$; and the affine e-variable of $\lambda$ is
+$(1 + \lambda x - \sigma(\lambda))_+ \le 1 + \lambda (x - \mu)$ on $\cX$. An e-variable for
+$\cH_\mu$ has mean at most $1$ under the finitely supported members, so it is below an affine
+e-variable (Lemma~\ref{lem:dom-finite}).
+\end{proof}
+
+\begin{lemma}
+\label{lem:coin-maximal}
+\lean{Clerico2025Optimality.isAdmissible_coinBet}
+\leanok
+\uses{def:coin, def:optimal}
+For $\lambda \in \Imu$, the coin-betting e-variable $E_\lambda$ is a maximal e-variable for
+$\cH_\mu$.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:cb-exact, lem:two-point}
+\leanok
+$E_\lambda$ has mean $1$ under every member of $\cH_\mu$ (Lemma~\ref{lem:cb-exact}). An
+e-variable $E \ge E_\lambda$ then has $\E_P[E] \le 1 = \E_P[E_\lambda]$, so $E = E_\lambda$
+$P$-almost surely, for every $P \in \cH_\mu$; and every point is charged by some
+$P \in \cH_\mu$ (Lemma~\ref{lem:two-point}).
 \end{proof}
 
 \begin{theorem}
@@ -141,11 +204,11 @@ The coin-betting class $\Ecb$ is the optimal e-class for $\cH_\mu$ \cite[Theorem
 \end{theorem}
 
 \begin{proof}
-\uses{prop:evar, cor:mcc, lem:maxopt, lem:coin-instance}
-The one-step complete class (Proposition~\ref{prop:evar}) for $\Phi(x) = x$ and $S = \{\mu\}$,
-whose objects are those of $\Ecb$ (Lemma~\ref{lem:coin-instance}), shows that $\Ecb$ majorises the
-e-variables; each $E_\lambda$ has mean $1$ under every member of $\cH_\mu$, and every point is
-charged (Lemma~\ref{lem:F}), so each is maximal. Conclude with Lemma~\ref{lem:maxopt}.
+\uses{lem:coin-instance, lem:coin-maximal, lem:maj}
+\leanok
+$\Ecb$ majorises the e-variables (Lemma~\ref{lem:coin-instance}), and its members are maximal
+(Lemma~\ref{lem:coin-maximal}), so by Lemma~\ref{lem:maj} they belong to every majorising class.
+The proof does not use the measurability of $\cX$.
 \end{proof}
 
 \begin{proposition}
@@ -162,5 +225,8 @@ first $n$ observations, and it holds for every $n$ with probability at least $1 
 
 \begin{proof}
 \uses{prop:game}
-Proposition~\ref{prop:game} at $\mu = \mu^\star$.
+\leanok
+Proposition~\ref{prop:game} at $\mu = \mu^\star$, for the null $\cH_{\mu^\star}$, which contains
+the law of the observations. The wealth after $n$ rounds is a function of the first $n$
+observations.
 \end{proof}

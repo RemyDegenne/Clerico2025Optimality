@@ -18,7 +18,8 @@ are numbered `E1`, `E2`, … and never renumbered.
   `ψ'' = p (1 - p) ≤ 1/4` with equality at a single point, so `ψ(α) < α²/8`. For `α = 0`,
   `E^H_0 = 1 < max(E_λ(0), E_λ(1))` since `λ ≠ 0`.
 - **Lean:** `Clerico2025Optimality.proposition_2` states the proposition as in the paper; its proof
-  follows the correction.
+  follows the correction, with the strict Hoeffding lemma
+  `Real.one_sub_mul_exp_add_mul_exp_lt_exp_sq_div_eight`.
 - **Kind:** gap in the proof.
 - **Found:** phase-1 statement check, 2026-12-11.
 
