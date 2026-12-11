@@ -1,110 +1,204 @@
 \chapter{Semi-analytic functions and Borel selection of hyperplanes}
 \label{chap:semianalytic}
 
-This chapter follows \cite[\S\S 2--4]{Cle26c}. Spaces are standard Borel; a set is analytic if it
-is the projection of a Borel subset of a product with a standard Borel space (Mathlib's
-\texttt{MeasureTheory.AnalyticSet}). Lusin's separation theorem
+This chapter follows \cite[\S\S 2--4]{Cle26c}. A set is analytic if it is a continuous image of a
+Polish space (Mathlib's \texttt{MeasureTheory.AnalyticSet}). Lusin's separation theorem
 (\texttt{AnalyticSet.measurablySeparable}) and the closure properties of analytic sets (Mathlib,
 and Tau Ceti's \texttt{TauCeti/MeasureTheory/Constructions/Polish/Analytic.lean}) are available.
-The Lean files go to \texttt{ForLMLExplore/MeasureTheory/Constructions/Polish/}; the
-measurable-selection material of the \texttt{brownian-motion} project
-(\texttt{BrownianMotion/Choquet/}) may be reused.
+The spaces of \cite{Cle26c} are standard Borel; the Lean statements take a Polish space with its
+Borel $\sigma$-algebra, which a standard Borel space becomes once given a compatible Polish
+topology (\texttt{upgradeStandardBorel}). The Lean files are in
+\texttt{ForLMLExplore/MeasureTheory/Constructions/Polish/}.
+
+\begin{lemma}
+\label{lem:analytic-borel}
+\lean{MeasureTheory.AnalyticSet.image_of_measurable, MeasureTheory.AnalyticSet.preimage_of_measurable}
+\leanok
+The image of an analytic set under a Borel map into a second-countable space is analytic. The
+preimage of an analytic subset of a second-countable Hausdorff space under a Borel map from a
+Polish space is analytic.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Write the analytic set $A$ as the range of a continuous map $h$ from a Polish space. The image of
+$A$ under $g$ is the range of the Borel map $g \circ h$, analytic by the measurable projection
+theorem (\texttt{MeasurableSet.analyticSet\_image}). The preimage of $A$ under $g$ is the
+projection of the Borel set $\{(z, w) : g(z) = h(w)\}$.
+\end{proof}
 
 \begin{definition}[Semi-analytic functions]
 \label{def:usa}
-A function $f : A \to [-\infty, \infty]$ is upper semi-analytic if $\{f > c\}$ is analytic for
-every real $c$, and lower semi-analytic if $\{f < c\}$ is analytic for every real $c$
-\cite[\S 2]{Cle26c}.
+\lean{MeasureTheory.UpperSemiAnalytic, MeasureTheory.LowerSemiAnalytic}
+\leanok
+A function $f$ into an ordered set is upper semi-analytic if $\{f > c\}$ is analytic for every
+$c$, and lower semi-analytic if $\{f < c\}$ is analytic for every $c$ \cite[\S 2]{Cle26c}. For
+functions into $[-\infty, \infty]$ it suffices to ask it for real $c$.
 \end{definition}
 
 \begin{lemma}
 \label{lem:usa-api}
-\uses{def:usa}
-Borel functions are upper and lower semi-analytic; a function that is both is Borel (Souslin's
-theorem). Upper semi-analytic functions are stable under precomposition by Borel maps, finite
-maxima, sums of nonnegative ones, products by nonnegative Borel functions and countable suprema;
-if $f : A \times B \to [-\infty, \infty]$ is upper semi-analytic and $C \subseteq B$ is analytic,
-then $a \mapsto \sup_{b \in C} f(a, b)$ is upper semi-analytic \cite[\S 2]{Cle26c}. Symmetrically
-for lower semi-analytic functions and infima.
+\uses{def:usa, lem:analytic-borel}
+\lean{Measurable.upperSemiAnalytic, Measurable.lowerSemiAnalytic,
+  MeasureTheory.UpperSemiAnalytic.comp_continuous, MeasureTheory.UpperSemiAnalytic.comp_measurable,
+  MeasureTheory.UpperSemiAnalytic.sup, MeasureTheory.UpperSemiAnalytic.inf,
+  MeasureTheory.UpperSemiAnalytic.iSup, MeasureTheory.UpperSemiAnalytic.iSup_right,
+  MeasureTheory.UpperSemiAnalytic.biSup_right, MeasureTheory.LowerSemiAnalytic.biInf_right,
+  MeasureTheory.UpperSemiAnalytic.analyticSet_lt, MeasureTheory.UpperSemiAnalytic.add,
+  MeasureTheory.UpperSemiAnalytic.mul_left_of_nonneg, MeasureTheory.UpperSemiAnalytic.neg,
+  MeasureTheory.upperSemiAnalytic_iff_forall_coe, MeasureTheory.upperSemiAnalytic_coe_ereal_iff}
+\leanok
+Borel functions on a Polish space are upper and lower semi-analytic. Upper semi-analytic
+functions are stable under precomposition by continuous maps from Polish spaces and by Borel maps
+from Polish spaces, finite maxima and minima, countable suprema, sums of real ones and products of
+real ones by nonnegative Borel functions; if $f : A \times B \to [-\infty, \infty]$ is upper
+semi-analytic and $C \subseteq B$ is analytic, then $a \mapsto \sup_{b \in C} f(a, b)$ is upper
+semi-analytic \cite[\S 2]{Cle26c}. For $f$ upper semi-analytic and $g$ Borel, $\{g < f\}$ is
+analytic. Symmetrically for lower semi-analytic functions and infima.
 \end{lemma}
 
 \begin{proof}
-Superlevel sets of sums and maxima are countable unions of finite intersections of superlevel
-sets; the superlevel set of the supremum over $C$ is the projection of the analytic set
-$\{f > c\} \cap (A \times C)$.
+\leanok
+Superlevel sets of maxima and countable suprema are unions of superlevel sets, those of minima
+are intersections. The superlevel set of the supremum over $C$ is the projection of the analytic
+set $\{f > c\} \cap (A \times C)$. For $g$ Borel, $\{g < f\}$ is the union over the rationals $q$
+of $\{g < q\} \cap \{q < f\}$, and $\{f + g > c\}$ that of $\{f > q\} \cap \{g > c - q\}$.
+\end{proof}
+
+\begin{lemma}[Rational separation]
+\label{lem:rat-sep}
+\uses{lem:usa-api}
+\lean{MeasureTheory.exists_measurable_ereal_rat_le_le_of_analyticSet,
+  MeasureTheory.exists_measurable_rat_le_le_of_analyticSet}
+\leanok
+Let $(P_q)$ and $(N_q)$, for rational $q$, be analytic sets, with $P_q \cap N_q = \emptyset$ and
+$q \mapsto N_q$ increasing. There is a Borel $F : X \to [-\infty, \infty]$ with $F \ge q$ on $P_q$
+and $F \le q$ on $N_q$ for every $q$. If every point lies in some $P_q$ and in some $N_q$, $F$ is
+real.
+\end{lemma}
+
+\begin{proof}
+\leanok
+By Lusin's separation theorem there is a Borel $B_q \supseteq P_q$ disjoint from $N_q$. Let
+$F(x) = \sup \{q : x \in B_q\}$, a countable supremum of Borel functions. A point of $N_r$ is in
+$N_q$ for every $q \ge r$, hence in no $B_q$ with $q > r$.
 \end{proof}
 
 \begin{lemma}[Analytic sandwich]
 \label{lem:sandwich}
-\uses{lem:usa-api}
-If $u$ is upper semi-analytic, $l$ lower semi-analytic, both real-valued, and $u \le l$, there is
-a Borel $f$ with $u \le f \le l$ \cite[Lemma 1]{Cle26c}, which extends
-\cite[Proposition 4]{Cle25}.
+\uses{lem:rat-sep}
+\lean{MeasureTheory.UpperSemiAnalytic.exists_measurable_between,
+  MeasureTheory.UpperSemiAnalytic.exists_measurable_between_ereal,
+  MeasureTheory.UpperSemiAnalytic.measurable_of_lowerSemiAnalytic}
+\leanok
+If $u$ is upper semi-analytic, $l$ lower semi-analytic and $u \le l$, there is a Borel $f$ with
+$u \le f \le l$ \cite[Lemma 1]{Cle26c}, real if $u$ and $l$ are. This extends
+\cite[Proposition 4]{Cle25}. In particular a function both upper and lower semi-analytic is Borel.
 \end{lemma}
 
 \begin{proof}
-For indicators, Lusin separation of the analytic $\{u > 1/2\}$ from the analytic complement of
-$\{l > 1/2\}$. For simple functions with values $y_1 < \dots < y_N$, separate each
-$\{u \ge y_i\}$ from the complement of $\{l \ge y_i\}$ and take the decreasing unions. For bounded
-functions, dyadic simple approximations from below for $u$ and from above for $l$, and the
-$\limsup$ of the Borel interpolants. In general, truncate at $\pm n$ and take the $\limsup$.
+\leanok
+Lemma~\ref{lem:rat-sep} with $P_q = \{u > q\}$ and $N_q = \{l < q\}$, which are disjoint since
+$u \le l$. Between two values lies a rational, so $u \le F \le l$. This replaces the successive
+reductions of \cite{Cle26c} to indicators, simple functions and bounded functions.
 \end{proof}
 
 \begin{lemma}[Novikov's separation]
 \label{lem:novikov-sep}
-If $(A_n)$ are analytic with $\bigcap_n A_n = \emptyset$, there are Borel $B_n \supseteq A_n$ with
-$\bigcap_n B_n = \emptyset$ \cite[Theorem 28.5]{Kec95}.
+\lean{MeasureTheory.exists_measurableSet_superset_iInter_eq_empty}
+\leanok
+If $(A_n)$ are analytic subsets of a Hausdorff space with $\bigcap_n A_n = \emptyset$, there are
+Borel $B_n \supseteq A_n$ with $\bigcap_n B_n = \emptyset$ \cite[Theorem 28.5]{Kec95}.
 \end{lemma}
 
 \begin{proof}
-As Mathlib's proof of Lusin separation: a family is separable if Borel supersets with empty
+\leanok
+As Mathlib's proof of Lusin separation. Call a family separable if Borel supersets with empty
 intersection exist; separability is preserved when one coordinate is a countable union of
-separable pieces. Writing each $A_n$ as a continuous image of $\N^{\N}$, a non-separable family
-yields, by refining all coordinates diagonally, sequences $x_n \in \N^{\N}$ with the images of the
-cylinders around them non-separable at every depth; since $\bigcap A_n = \emptyset$, two of the
-limit points differ, and disjoint neighbourhoods separate, a contradiction.
+separable pieces. Write each nonempty $A_n$ as the range of a continuous $f_n : \N^{\N} \to X$. A
+sequence $z \in \N^{\N}$ codes the points $k \mapsto z(\langle n, k \rangle)$ of $\N^{\N}$, and
+its first $m$ values fix a cylinder around each of them. If $(A_n)$ is not separable, fixing the
+values of $z$ one at a time keeps the family of images of these cylinders non-separable. Since
+$\bigcap_n A_n = \emptyset$, the limit points $f_n(k \mapsto z(\langle n, k\rangle))$ are not all
+equal, and disjoint neighbourhoods of two of them separate the images of long enough cylinders,
+a contradiction.
 \end{proof}
 
 \begin{lemma}
 \label{lem:novikov}
 \uses{lem:novikov-sep, def:usa}
-Every real-valued upper semi-analytic function has a real-valued Borel majorant
-\cite[Lemma 2]{Cle26c}.
+\lean{MeasureTheory.UpperSemiAnalytic.exists_measurable_ge}
+\leanok
+Every real upper semi-analytic function has a real Borel majorant \cite[Lemma 2]{Cle26c}.
 \end{lemma}
 
 \begin{proof}
-Apply Lemma~\ref{lem:novikov-sep} to $A_n = \{u > n\}$, make the $B_n$ decreasing, and take
-$f(x) = \min\{n : x \notin B_n\}$.
+\leanok
+Apply Lemma~\ref{lem:novikov-sep} to $A_n = \{u > n\}$ and take $f(x) = \min\{n : x \notin B_n\}$.
 \end{proof}
 
 \begin{theorem}[Hyperplane selection]
 \label{thm:hyperplane}
-\uses{lem:sandwich, lem:novikov, lem:usa-api}
-Let $Y \subseteq \R^{n}$ be Borel and $f : A \times Y \to \R$ upper semi-analytic, with
-$f(a, y) \le b(a) \cdot y + c(a)$ for some maps $b$, $c$. Then there are Borel maps $B$, $C$ with
-$f(a, y) \le B(a) \cdot y + C(a)$ for all $a$, $y$ \cite[Theorem 1]{Cle26c}.
+\uses{lem:rat-sep, lem:novikov, lem:usa-api}
+\lean{MeasureTheory.exists_measurable_le_dotProduct_add}
+\leanok
+Let $X$ be Polish and $f : X \times \R^n \to [-\infty, \infty]$ upper semi-analytic, with
+$f(x, y) \le b(x) \cdot y + c(x)$ for some maps $b$, $c$. Then there are Borel maps $B$, $C$ with
+$f(x, y) \le B(x) \cdot y + C(x)$ for all $x$, $y$ \cite[Theorem 1, Corollary 1]{Cle26c}. A real
+upper semi-analytic function on $X \times Y$, for an analytic $Y \subseteq \R^n$, is the case of
+$f$ extended by $-\infty$ off $X \times Y$.
 \end{theorem}
 
 \begin{proof}
-Extend $f$ by $-\|y\|^2$ off $Y$. Induction on $n$: for $n = 0$ use Lemma~\ref{lem:novikov}. For
-$n \ge 1$, the concave envelope $F$ of $f(a, \cdot)$ on the hyperplane $y_n = 0$ (a supremum over
-pairs of points on both sides) is upper semi-analytic with the same affine bound; the induction
-hypothesis gives Borel coefficients $B_1, \dots, B_{n-1}, C$ there, and the last coefficient is
-sandwiched (Lemma~\ref{lem:sandwich}) between the supremum over $y_n > 0$ and the infimum over
-$y_n < 0$ of the corresponding slopes.
+\leanok
+Replace $f$ by the real function $\max(f, -y \cdot y)$, which keeps an affine bound since
+$-y \cdot y \le b \cdot y + b \cdot b / 4$. Induction on $n$. For $n = 0$ use
+Lemma~\ref{lem:novikov}. For $n + 1$, write $t = y_{n+1}$. For $y$, $y'$ with $t' \le 0 \le t$,
+not both zero, the segment between them crosses the hyperplane $t = 0$ at a point $\tilde y$,
+and the weighted average $(t f(x, y') - t' f(x, y)) / (t - t')$ lies below any affine bound at
+$\tilde y$. The supremum $F(x, \tilde y)$ of these averages above $\tilde y$ is upper
+semi-analytic, real, bounded by $b(x) \cdot \tilde y + c(x)$, and at least $f(x, \tilde y)$ (the
+pairs with $t = 0$). The induction hypothesis gives Borel coefficients $B_1, \dots, B_n, C$ for
+$F$. The last coefficient $s$ must lie above the slopes
+$(f(x, y) - \sum_{i \le n} B_i(x) y_i - C(x)) / t$ for $t > 0$ and below those for $t < 0$, and
+the averages show that every slope of the first kind is at most every slope of the second.
+Lemma~\ref{lem:rat-sep}, with $P_q$ the points where some $y$ with $t > 0$ has slope above $q$ and
+$N_q$ those where some $y$ with $t < 0$ has slope below $q$, chooses $s$ Borel.
 \end{proof}
 
-\begin{corollary}
-\label{cor:feature}
-\uses{thm:hyperplane, lem:usa-api}
-Let $B$ be standard Borel, $f : A \times B \to \R$ upper semi-analytic and $\phi : B \to V$ Borel,
-with $V$ a finite-dimensional real inner product space. If $f(a, b) \le \langle \gamma(a),
-\phi(b) \rangle$ for some map $\gamma$, there is a Borel $\Gamma$ with
-$f(a, b) \le \langle \Gamma(a), \phi(b) \rangle$ \cite[Corollary 3]{Cle26c}.
+\begin{corollary}[Linear functional selection]
+\label{cor:linfunc}
+\uses{thm:hyperplane}
+\lean{MeasureTheory.exists_measurable_le_dotProduct}
+\leanok
+Let $X$ be Polish and $f : X \times \R^n \to [-\infty, \infty]$ upper semi-analytic. If
+$f(x, y) \le a(x) \cdot y$ for some map $a$, there is a Borel $A$ with $f(x, y) \le A(x) \cdot y$
+\cite[Corollary 2]{Cle26c}.
 \end{corollary}
 
 \begin{proof}
-Through the analytic image of $\phi$ and the cone it generates \cite[Corollaries 1--2]{Cle26c}:
-the supremum over the cone is positively homogeneous, so the constant of
-Theorem~\ref{thm:hyperplane} can be dropped. Transfer to $V$ by an orthonormal basis.
+\leanok
+The function $h(x, z) = \sup_{t > 0} t f(x, z / t)$ is upper semi-analytic, below $a(x) \cdot z$,
+and $t f(x, y) \le h(x, t y)$. Theorem~\ref{thm:hyperplane} gives $h(x, z) \le B(x) \cdot z + C(x)$,
+so $f(x, y) \le B(x) \cdot y + C(x) / t$ for every $t > 0$.
+\end{proof}
+
+\begin{corollary}[Feature selection]
+\label{cor:feature}
+\uses{cor:linfunc, lem:usa-api}
+\lean{MeasureTheory.exists_measurable_le_inner, MeasureTheory.exists_measurable_le_inner_real}
+\leanok
+Let $X$, $Y$ be Polish, $f : X \times Y \to [-\infty, \infty]$ upper semi-analytic and
+$\phi : Y \to V$ Borel, with $V$ a finite-dimensional real inner product space. If
+$f(x, y) \le \langle \gamma(x), \phi(y) \rangle$ for some map $\gamma$, there is a Borel $\Gamma$
+with $f(x, y) \le \langle \Gamma(x), \phi(y) \rangle$ \cite[Corollary 3]{Cle26c}.
+\end{corollary}
+
+\begin{proof}
+\leanok
+In the coordinates $\kappa$ of an orthonormal basis, $\langle u, v \rangle = \kappa(u) \cdot
+\kappa(v)$. The function $g(x, z) = \sup \{f(x, y) : \kappa(\phi(y)) = z\}$ is upper
+semi-analytic, as its superlevel sets are Borel images of those of $f$
+(Lemma~\ref{lem:analytic-borel}), and below $\kappa(\gamma(x)) \cdot z$. Corollary~\ref{cor:linfunc}
+gives a Borel $A$, and $\Gamma(x) = \sum_i A_i(x) e_i$.
 \end{proof}

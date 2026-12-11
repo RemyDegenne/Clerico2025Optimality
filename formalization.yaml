@@ -62,7 +62,10 @@ status:
     (lem:iid-example), appendix_b_example (ex:iid-example). The library-shaped definitions of
     the null of a mean in a set and of its conditional version are in
     ForLMLExplore/EValues/MeanNull/, with the statements of arXiv:2606.06769 Theorem 1 and
-    Corollary 1 (sorry).
+    Corollary 1 (sorry). Phase 2: chapter semianalytic.tex is proved (2026-12-11): semi-analytic
+    functions, the analytic sandwich, Novikov's separation theorem and the Borel selection of
+    dominating hyperplanes of arXiv:2603.19973, in
+    ForLMLExplore/MeasureTheory/Constructions/Polish/.
   sorry_count: 11
   sorry_in_definitions: 0
 

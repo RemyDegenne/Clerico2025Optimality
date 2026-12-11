@@ -13,9 +13,9 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
 | R5 | Confidence sequences from families of e-processes | exists | `ProbabilityTheory.isConfSeq_of_isEProcess` | – | |
 | R6 | Hoeffding's lemma | exists | `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc` | – | |
 | R7 | Analytic sets: closure properties, Lusin separation, measurable projection | exists | `MeasureTheory.AnalyticSet.measurablySeparable` | – | |
-| R8 | Upper and lower semi-analytic functions, their API, and the analytic sandwich | target | EValues 4.4 | todo | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemiAnalytic.lean` |
-| R9 | Novikov's separation theorem and Borel majorants of upper semi-analytic functions | target | EValues 4.4 | todo | `ForLMLExplore/MeasureTheory/Constructions/Polish/Novikov.lean` |
-| R10 | Borel selection of dominating hyperplanes | target | EValues 4.4 | todo | `ForLMLExplore/MeasureTheory/Constructions/Polish/HyperplaneSelection.lean` |
+| R8 | Upper and lower semi-analytic functions, their API, and the analytic sandwich | target | EValues 4.4 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemiAnalytic.lean` |
+| R9 | Novikov's separation theorem and Borel majorants of upper semi-analytic functions | target | EValues 4.4 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/Novikov.lean` |
+| R10 | Borel selection of dominating hyperplanes | target | EValues 4.4 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/HyperplaneSelection.lean` |
 | R11 | The means of a vector statistic fill the convex hull of its range, and faces of that hull | target | EValues 1.4 | todo | `ForLMLExplore/Analysis/Convex/MeanHull.lean` |
 | R12 | The null of a mean in a convex set: effective domain, support function, bets, affine e-variables | target | EValues 1.4 | todo | `ForLMLExplore/EValues/MeanNull/Basic.lean` |
 | R13 | The one-step complete class for a mean in a convex set | target | EValues 1.4 | todo | `ForLMLExplore/EValues/MeanNull/CompleteClass.lean` |
@@ -54,11 +54,16 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   on the direct path of the target, with no other route. They belong in
   `LMLExplore/MeasureTheory/Constructions/Polish/`, in the namespace `MeasureTheory`, at the
   generality of [Cle26c] and [Kec95]:
-  - semi-analytic functions on any measurable space, valued in `EReal`, with analytic sets in
-    Mathlib's sense (`MeasureTheory.AnalyticSet`);
-  - Novikov's theorem for any countable family of analytic sets;
-  - [Cle26c, Theorem 1] for any standard Borel parameter space and any Borel `Y ⊆ ℝⁿ`;
+  - semi-analytic functions on any topological space, valued in any order, with analytic sets in
+    Mathlib's sense (`MeasureTheory.AnalyticSet`, which needs a topology); a standard Borel space
+    is used through a compatible Polish topology (`upgradeStandardBorel`);
+  - Novikov's theorem for any sequence of analytic sets in a Hausdorff space;
+  - [Cle26c, Theorem 1] for any Polish parameter space, on `Fin n → ℝ` with `EReal`-valued
+    functions, so that a function on an analytic `Y ⊆ ℝⁿ` is the case of its extension by `⊥`
+    ([Cle26c, Corollary 1]);
   - [Cle26c, Corollary 3] for any finite-dimensional real inner product space.
+
+  Proved in the round of 2026-12-11; the decisions are in `notes/semianalytic.md`.
 - R11: [Cle26b, Lemma 7] removes the closedness that `Convex.integral_mem` needs. Its proof needs
   no inner product: state it for any finite-dimensional real normed space with its Borel
   σ-algebra. Faces are Mathlib's `IsExtreme` convex subsets, or `IsExposed` where that suffices;

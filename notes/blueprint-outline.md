@@ -177,6 +177,9 @@ In `Clerico2025Optimality/ForLMLExplore/`, at LMLExplore's paths and namespaces,
 
 ### Chapter `semianalytic.tex` (area D: semi-analytic functions and Borel selection)
 
+Proved on 2026-12-11. The Lean forms, and where they differ from the plan below, are in
+`notes/semianalytic.md`.
+
 File `ForLMLExplore/MeasureTheory/Constructions/Polish/SemiAnalytic.lean` (namespace
 `MeasureTheory`):
 

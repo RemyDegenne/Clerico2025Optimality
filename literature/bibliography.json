@@ -35,5 +35,19 @@
     },
     "identifiers": {"arxiv": "2603.19973"},
     "version": "v2"
+  },
+  "Kec95": {
+    "uri": "https://doi.org/10.1007/978-1-4612-4190-4",
+    "citation": {
+      "id": "Kec95",
+      "type": "book",
+      "title": "Classical Descriptive Set Theory",
+      "author": [{"family": "Kechris", "given": "Alexander S."}],
+      "collection-title": "Graduate Texts in Mathematics",
+      "volume": "156",
+      "publisher": "Springer New York",
+      "DOI": "10.1007/978-1-4612-4190-4",
+      "issued": {"date-parts": [[1995]]}
+    }
   }
 }
