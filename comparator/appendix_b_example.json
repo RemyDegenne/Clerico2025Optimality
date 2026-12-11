@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_appendix_b_example",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Clerico2025Optimality.appendix_b_example"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

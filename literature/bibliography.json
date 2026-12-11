@@ -1,14 +1,39 @@
 {
-  "PAPERKEY": {
-    "uri": "",
+  "Cle25": {
+    "uri": "https://arxiv.org/abs/2412.02640",
     "citation": {
-      "id": "PAPERKEY",
+      "id": "Cle25",
+      "type": "article-journal",
+      "title": "On the optimality of coin-betting for mean estimation",
+      "author": [{"family": "Clerico", "given": "Eugenio"}],
+      "container-title": "International Journal of Approximate Reasoning",
+      "issued": {"date-parts": [[2025]]}
+    },
+    "identifiers": {"arxiv": "2412.02640"},
+    "version": "v4"
+  },
+  "Cle26b": {
+    "uri": "https://arxiv.org/abs/2606.06769",
+    "citation": {
+      "id": "Cle26b",
       "type": "article",
-      "title": "<title of the paper>",
-      "author": [{"family": "<family name>", "given": "<given name>"}],
+      "title": "Sequential testing of conditionally constrained hypotheses",
+      "author": [{"family": "Clerico", "given": "Eugenio"}],
       "issued": {"date-parts": [[2026]]}
     },
-    "identifiers": {},
-    "version": ""
+    "identifiers": {"arxiv": "2606.06769"},
+    "version": "v2"
+  },
+  "Cle26c": {
+    "uri": "https://arxiv.org/abs/2603.19973",
+    "citation": {
+      "id": "Cle26c",
+      "type": "article",
+      "title": "Borel selection of dominating hyperplanes",
+      "author": [{"family": "Clerico", "given": "Eugenio"}],
+      "issued": {"date-parts": [[2026]]}
+    },
+    "identifiers": {"arxiv": "2603.19973"},
+    "version": "v2"
   }
 }

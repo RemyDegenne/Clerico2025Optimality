@@ -1,7 +1,7 @@
 # A paper project on top of LMLExplore. LMLExplore brings Mathlib, Tau Ceti and LML at the versions
 # it pins: never require them here, or at other revisions (`scripts/check-pins.sh` checks).
-name = "PaperLib"
-defaultTargets = ["PaperLib"]
+name = "Clerico2025Optimality"
+defaultTargets = ["Clerico2025Optimality"]
 lintDriver = "batteries/runLinter"
 
 [leanOptions]
@@ -25,7 +25,7 @@ name = "checkdecls"
 git = "https://github.com/PatrickMassot/checkdecls.git"
 
 [[lean_lib]]
-name = "PaperLib"
+name = "Clerico2025Optimality"
 
 # Comparator (https://github.com/leanprover/comparator) challenge and solution modules for the
 # headline results listed in formalization.yaml; see comparator/README.md. One library with a stub
@@ -39,4 +39,17 @@ leanOptions = { weak.linter.mathlibStandardSet = false, weak.linter.style.header
 globs = [
   "Comparator",
   "Solution",
+  "Challenge_proposition_1",
+  "Challenge_proposition_2",
+  "Challenge_lemma_1",
+  "Challenge_lemma_2",
+  "Challenge_lemma_3",
+  "Challenge_theorem_1",
+  "Challenge_proposition_3",
+  "Challenge_theorem_2",
+  "Challenge_theorem_3",
+  "Challenge_remark_iid_maximal",
+  "Challenge_remark_iid_not_optimal",
+  "Challenge_appendix_b_isEVar_iff",
+  "Challenge_appendix_b_example",
 ]

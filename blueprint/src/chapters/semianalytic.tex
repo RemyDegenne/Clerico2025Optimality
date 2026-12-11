@@ -1,0 +1,110 @@
+\chapter{Semi-analytic functions and Borel selection of hyperplanes}
+\label{chap:semianalytic}
+
+This chapter follows \cite[\S\S 2--4]{Cle26c}. Spaces are standard Borel; a set is analytic if it
+is the projection of a Borel subset of a product with a standard Borel space (Mathlib's
+\texttt{MeasureTheory.AnalyticSet}). Lusin's separation theorem
+(\texttt{AnalyticSet.measurablySeparable}) and the closure properties of analytic sets (Mathlib,
+and Tau Ceti's \texttt{TauCeti/MeasureTheory/Constructions/Polish/Analytic.lean}) are available.
+The Lean files go to \texttt{ForLMLExplore/MeasureTheory/Constructions/Polish/}; the
+measurable-selection material of the \texttt{brownian-motion} project
+(\texttt{BrownianMotion/Choquet/}) may be reused.
+
+\begin{definition}[Semi-analytic functions]
+\label{def:usa}
+A function $f : A \to [-\infty, \infty]$ is upper semi-analytic if $\{f > c\}$ is analytic for
+every real $c$, and lower semi-analytic if $\{f < c\}$ is analytic for every real $c$
+\cite[\S 2]{Cle26c}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:usa-api}
+\uses{def:usa}
+Borel functions are upper and lower semi-analytic; a function that is both is Borel (Souslin's
+theorem). Upper semi-analytic functions are stable under precomposition by Borel maps, finite
+maxima, sums of nonnegative ones, products by nonnegative Borel functions and countable suprema;
+if $f : A \times B \to [-\infty, \infty]$ is upper semi-analytic and $C \subseteq B$ is analytic,
+then $a \mapsto \sup_{b \in C} f(a, b)$ is upper semi-analytic \cite[\S 2]{Cle26c}. Symmetrically
+for lower semi-analytic functions and infima.
+\end{lemma}
+
+\begin{proof}
+Superlevel sets of sums and maxima are countable unions of finite intersections of superlevel
+sets; the superlevel set of the supremum over $C$ is the projection of the analytic set
+$\{f > c\} \cap (A \times C)$.
+\end{proof}
+
+\begin{lemma}[Analytic sandwich]
+\label{lem:sandwich}
+\uses{lem:usa-api}
+If $u$ is upper semi-analytic, $l$ lower semi-analytic, both real-valued, and $u \le l$, there is
+a Borel $f$ with $u \le f \le l$ \cite[Lemma 1]{Cle26c}, which extends
+\cite[Proposition 4]{Cle25}.
+\end{lemma}
+
+\begin{proof}
+For indicators, Lusin separation of the analytic $\{u > 1/2\}$ from the analytic complement of
+$\{l > 1/2\}$. For simple functions with values $y_1 < \dots < y_N$, separate each
+$\{u \ge y_i\}$ from the complement of $\{l \ge y_i\}$ and take the decreasing unions. For bounded
+functions, dyadic simple approximations from below for $u$ and from above for $l$, and the
+$\limsup$ of the Borel interpolants. In general, truncate at $\pm n$ and take the $\limsup$.
+\end{proof}
+
+\begin{lemma}[Novikov's separation]
+\label{lem:novikov-sep}
+If $(A_n)$ are analytic with $\bigcap_n A_n = \emptyset$, there are Borel $B_n \supseteq A_n$ with
+$\bigcap_n B_n = \emptyset$ \cite[Theorem 28.5]{Kec95}.
+\end{lemma}
+
+\begin{proof}
+As Mathlib's proof of Lusin separation: a family is separable if Borel supersets with empty
+intersection exist; separability is preserved when one coordinate is a countable union of
+separable pieces. Writing each $A_n$ as a continuous image of $\N^{\N}$, a non-separable family
+yields, by refining all coordinates diagonally, sequences $x_n \in \N^{\N}$ with the images of the
+cylinders around them non-separable at every depth; since $\bigcap A_n = \emptyset$, two of the
+limit points differ, and disjoint neighbourhoods separate, a contradiction.
+\end{proof}
+
+\begin{lemma}
+\label{lem:novikov}
+\uses{lem:novikov-sep, def:usa}
+Every real-valued upper semi-analytic function has a real-valued Borel majorant
+\cite[Lemma 2]{Cle26c}.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:novikov-sep} to $A_n = \{u > n\}$, make the $B_n$ decreasing, and take
+$f(x) = \min\{n : x \notin B_n\}$.
+\end{proof}
+
+\begin{theorem}[Hyperplane selection]
+\label{thm:hyperplane}
+\uses{lem:sandwich, lem:novikov, lem:usa-api}
+Let $Y \subseteq \R^{n}$ be Borel and $f : A \times Y \to \R$ upper semi-analytic, with
+$f(a, y) \le b(a) \cdot y + c(a)$ for some maps $b$, $c$. Then there are Borel maps $B$, $C$ with
+$f(a, y) \le B(a) \cdot y + C(a)$ for all $a$, $y$ \cite[Theorem 1]{Cle26c}.
+\end{theorem}
+
+\begin{proof}
+Extend $f$ by $-\|y\|^2$ off $Y$. Induction on $n$: for $n = 0$ use Lemma~\ref{lem:novikov}. For
+$n \ge 1$, the concave envelope $F$ of $f(a, \cdot)$ on the hyperplane $y_n = 0$ (a supremum over
+pairs of points on both sides) is upper semi-analytic with the same affine bound; the induction
+hypothesis gives Borel coefficients $B_1, \dots, B_{n-1}, C$ there, and the last coefficient is
+sandwiched (Lemma~\ref{lem:sandwich}) between the supremum over $y_n > 0$ and the infimum over
+$y_n < 0$ of the corresponding slopes.
+\end{proof}
+
+\begin{corollary}
+\label{cor:feature}
+\uses{thm:hyperplane, lem:usa-api}
+Let $B$ be standard Borel, $f : A \times B \to \R$ upper semi-analytic and $\phi : B \to V$ Borel,
+with $V$ a finite-dimensional real inner product space. If $f(a, b) \le \langle \gamma(a),
+\phi(b) \rangle$ for some map $\gamma$, there is a Borel $\Gamma$ with
+$f(a, b) \le \langle \Gamma(a), \phi(b) \rangle$ \cite[Corollary 3]{Cle26c}.
+\end{corollary}
+
+\begin{proof}
+Through the analytic image of $\phi$ and the cone it generates \cite[Corollaries 1--2]{Cle26c}:
+the supremum over the cone is positively homogeneous, so the constant of
+Theorem~\ref{thm:hyperplane} can be dropped. Transfer to $V$ by an orthonormal basis.
+\end{proof}

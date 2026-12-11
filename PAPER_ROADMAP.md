@@ -1,6 +1,6 @@
-# Paper roadmap: <title of the paper>
+# Paper roadmap: On the optimality of coin-betting for mean estimation
 
-Paper: PAPEROWNER/PAPERREPO · LMLExplore none · LMLRoadmaps none · Refreshed never
+Paper: RemyDegenne/Clerico2025Optimality · LMLExplore none · LMLRoadmaps none · Refreshed never
 
 ## Items
 

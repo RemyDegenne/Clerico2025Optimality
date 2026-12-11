@@ -1,0 +1,126 @@
+\chapter{One-step conditional mean constraints}
+\label{chap:meanconstraint}
+
+This chapter follows \cite[\S 3, Appendices B--C]{Cle26b}. Let $\cX$ be a standard Borel space,
+$V$ a finite-dimensional real inner product space, $\Phi : \cX \to V$ Borel and $S \subseteq V$
+convex (not necessarily Borel). The Lean files go to \texttt{ForLMLExplore/EValues/MeanNull/} and
+\texttt{ForLMLExplore/Analysis/Convex/}.
+
+\begin{definition}[The null of a mean in a set]
+\label{def:meannull}
+\lean{ProbabilityTheory.meanNull, ProbabilityTheory.chargedSet, ProbabilityTheory.effectiveDomain}
+\leanok
+$\HP$ is the set of the probability measures under which $\Phi$ is integrable with mean in $S$.
+Its effective domain $\XP$ is the set of the points charged by some member \cite[\S 3]{Cle26b}.
+\end{definition}
+
+\begin{definition}[Support function and bets]
+\label{def:meanbets}
+\lean{ProbabilityTheory.meanSupport, ProbabilityTheory.meanBets}
+\leanok
+\uses{def:meannull}
+$\sP(\lambda) = \sup \{ \langle \lambda, y \rangle : y \in S \cap \aff \Phi(\XP) \}$, and the bets
+$\LP$ are the $\lambda$ with $\sP(\lambda) \le 1 + \langle \lambda, \Phi(x) \rangle$ for every
+$x \in \XP$ \cite[\S 3]{Cle26b}.
+\end{definition}
+
+\begin{definition}[Affine e-variables]
+\label{def:affine}
+\lean{ProbabilityTheory.affineEVar}
+\leanok
+\uses{def:meanbets}
+For $\lambda \in \LP$, $e_\lambda(x) = 1 + \langle \lambda, \Phi(x) \rangle - \sP(\lambda)$ on $\XP$
+and $e_\lambda = \infty$ off $\XP$ \cite[\S 3]{Cle26b}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:convexhull}
+\uses{def:meannull}
+The means of $\Phi$ under the probability measures that integrate it are exactly the points of
+$\conv \Phi(\cX)$ \cite[Lemma 7]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+Finitely supported laws give the convex hull. Conversely, by induction on the dimension: if the
+mean $0$ were not in the convex hull, a separating functional $v$ with $v \cdot z \le 0$ on it
+would force the law to live on $\Phi^{-1}(v^\perp)$, a Borel set mapped into a space of smaller
+dimension.
+\end{proof}
+
+\begin{lemma}
+\label{lem:face}
+For a convex $S$ and a nonempty $T$ with $C = \conv T$ meeting $S$, there is a face $F$ of $C$
+with $C \cap S \subseteq F$, $S \cap \relint F \neq \emptyset$ and $F = \conv(T \cap \aff F)$
+\cite[Lemma 8]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+$F$ is the smallest face containing a point of $\relint(C \cap S)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:XP}
+\uses{lem:convexhull, lem:face, def:meannull}
+If $\HP$ is nonempty, $\XP = \Phi^{-1}(\aff F)$ for a face $F$ of $\conv \Phi(\cX)$ meeting $S$ in
+its relative interior; in particular $\XP$ is Borel and carries every member of $\HP$
+\cite[Lemmas 1, 10]{Cle26b}. If moreover $\XP = \cX$, then $S$ meets $\relint \conv \Phi(\cX)$.
+\end{lemma}
+
+\begin{proof}
+\cite[proofs of Lemmas 1 and 10]{Cle26b}: a charged point has its value in $F$ since $F$ is a
+face; a point with value in $\aff F$ is charged by a two-point mixture with a law whose mean is in
+$F$, chosen so that the mixture has its mean in $S \cap \relint F$. A member giving mass to the
+complement of $\XP$ could be replaced there by a finitely supported law with the same mean,
+charging a point off $\XP$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:ropen}
+\uses{lem:XP, def:meanbets}
+If $\HP$ is nonempty, let $A = \aff \Phi(\XP)$ and $S' = \relint(S \cap A)$. Then $S'$ is a
+nonempty convex Borel set, and the null for $S'$ is nonempty and has the same effective domain,
+support function and bets as the null for $S$ \cite[Lemma 11]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+\cite[proof of Lemma 11]{Cle26b}: both effective domains are $\Phi^{-1}(\aff F)$ for the same
+face, and a linear functional has the same supremum on a convex set and on its relative interior.
+\end{proof}
+
+\begin{lemma}
+\label{lem:EePevar}
+\uses{def:affine, lem:XP}
+For $\lambda \in \LP$, $e_\lambda$ is an e-variable for $\HP$ \cite[Lemma 2]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+A member is carried by $\XP$, so its mean lies in $S \cap \aff \Phi(\XP)$, where
+$\langle \lambda, \cdot \rangle \le \sP(\lambda)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:bets-bounded}
+\uses{lem:XP, def:meanbets}
+If $\HP$ is nonempty, the bets lying in the direction of $\aff \Phi(\XP)$ form a bounded set: of
+radius $1/r$ if $S$ contains the centre of a ball of radius $r$ of the relative interior of
+$\conv \Phi(\XP)$ \cite[proof of Lemma 6]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+For such a bet $\lambda$ and the point $z = z_\star - r \lambda/\|\lambda\|$ of the convex hull,
+$1 + \langle \lambda, z \rangle \ge \sP(\lambda) \ge \langle \lambda, z_\star \rangle$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:evar}
+\uses{lem:EePevar, thm:eprocess-maj}
+A measurable $E : \cX \to [0, \infty]$ is an e-variable for $\HP$ if and only if
+$E \le e_\lambda$ everywhere for some $\lambda \in \LP$ \cite[Proposition 1]{Cle26b}.
+\end{proposition}
+
+\begin{proof}
+The if direction is Lemma~\ref{lem:EePevar}. Conversely, the process equal to $E$ of the first
+observation at every positive time is an e-process for the conditional null, and
+Theorem~\ref{thm:eprocess-maj} at time $1$ gives the bet \cite[\S 3]{Cle26b}; alternatively apply
+Lemma~\ref{lem:dom-finite} directly.
+\end{proof}

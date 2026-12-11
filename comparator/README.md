@@ -3,22 +3,34 @@
 Machine-checkable verification, with comparator (Lean's `lake comparator`, formerly
 [leanprover/comparator](https://github.com/leanprover/comparator)),
 that this repository proves the headline results claimed in [`formalization.yaml`](../formalization.yaml)
-without having to read or trust the Lean development in `PaperLib/`.
+without having to read or trust the Lean development in `Clerico2025Optimality/`.
 
-**Status.** <Which challenges are proved, when `scripts/comparator-verify.sh` last passed and how
-(`--insecure` or sandboxed).>
+**Status.** Phase 1 (2026-12-11): every challenge is generated and compiles; none is proved yet,
+and `scripts/comparator-verify.sh` has not been run.
 
 Each challenge is one file that imports modules of LMLExplore, LML, Tau Ceti and Mathlib only (those
 the project uses), no project modules and no sibling helpers.
 
 ## The trust story
 
-For each headline theorem `PaperLib.<name>` there is a challenge file `Challenge_<name>.lean` and a
+For each headline theorem `Clerico2025Optimality.<name>` there is a challenge file `Challenge_<name>.lean` and a
 config `<name>.json`; the list is `targets.txt`:
 
 | paper result | challenge(s) |
 |---|---|
-| Theorem 1 (<what it says>) | `<name>` |
+| Proposition 1 (testing by betting with i.i.d. data, Ville) | `proposition_1` |
+| Proposition 2 (coin betting strictly majorises the Hoeffding class) | `proposition_2` |
+| Lemma 1 (a majorising class contains every maximal e-variable) | `lemma_1` |
+| Lemma 2 (existence and uniqueness of the optimal e-class) | `lemma_2` |
+| Lemma 3 (the majorant F_μ) | `lemma_3` |
+| Theorem 1 (the coin-betting e-class is optimal) | `theorem_1` |
+| Proposition 3 (confidence sequences) | `proposition_3` |
+| Theorem 2 (the T-round coin-betting class is optimal) | `theorem_2` |
+| Theorem 3 (the coin-betting e-processes are the optimal e-process class) | `theorem_3` |
+| §5.2 (coin betting is maximal for the i.i.d. null) | `remark_iid_maximal` |
+| §5.2 (coin betting is not optimal for the i.i.d. null, T ≥ 2; erratum E2) | `remark_iid_not_optimal` |
+| Appendix B (e-variables for two i.i.d. observations on three points) | `appendix_b_isEVar_iff` |
+| §5.2 (an i.i.d. e-variable that is not a conditional one; corrected, erratum E4) | `appendix_b_example` |
 
 Each challenge states the theorem with `sorry`, with every definition of the project that the
 statement rests on copied verbatim from its source by

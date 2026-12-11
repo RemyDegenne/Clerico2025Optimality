@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_remark_iid_maximal",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Clerico2025Optimality.remark_iid_maximal"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

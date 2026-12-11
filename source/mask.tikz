@@ -1,0 +1,35 @@
+\begin{tikzpicture}[
+  grow=right,
+  sibling distance=8mm,
+  level distance=20mm,
+  edge from parent/.style={draw},
+  every node/.style={inner sep=1pt},
+  circ/.style={circle, draw, minimum size=4mm, inner sep=0pt}
+]
+  \node {$\bullet$}
+    child { node {$\bullet$}
+      child { node[circ] {}
+        child { node {$\bullet$} }
+        child { node {$\bullet$} }
+      }
+      child [missing]
+      child { node {$\bullet$}
+        child { node[circ] {} }
+        child { node[circ] {} }
+      }
+    }
+    child [missing]
+    child [missing]
+    child [missing]
+    child { node[circ] {}
+      child { node {$\bullet$}
+        child { node {$\bullet$} }
+        child { node {$\bullet$} }
+      }
+      child [missing]
+      child { node {$\bullet$}
+        child { node {$\bullet$} }
+        child { node {$\bullet$} }
+      }
+    };
+\end{tikzpicture}

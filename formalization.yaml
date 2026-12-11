@@ -5,55 +5,71 @@
 version: "v0.4"
 
 project:
-  name: "PAPERREPO"
+  name: "Clerico2025Optimality"
   description: >-
-    <One paragraph: which paper, which results, on which libraries (LMLExplore, and through it
-    LML, Tau Ceti and Mathlib), in which generality, and the two-phase plan (phase 1 sorry-ed
-    headline statements with comparator challenges, phase 2 proofs).>
+    A formalization of E. Clerico, "On the optimality of coin-betting for mean estimation"
+    (arXiv:2412.02640v4), on top of LMLExplore and through it LML, Tau Ceti and Mathlib: the
+    testing-by-betting game and its confidence sequences, the comparison with the Hoeffding
+    e-class, optimal e-classes, the optimality of coin betting for single-round e-variables,
+    multi-round e-variables and e-processes, and the i.i.d. counterexamples. As LMLRoadmaps
+    EValues Layer 4.4 prescribes, Theorems 2-3 are derived from the general sequential complete
+    class for conditional mean constraints of Clerico, "Sequential testing of conditionally
+    constrained hypotheses" (arXiv:2606.06769v2), formalized in ForLMLExplore/ with the Borel
+    hyperplane selection of Clerico, "Borel selection of dominating hyperplanes"
+    (arXiv:2603.19973v2). Phase 1: sorry-ed headline statements with comparator challenges;
+    phase 2: proofs.
   authors:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   responsible_maintainers:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   license: "Apache-2.0"
-  repository: "https://github.com/PAPEROWNER/PAPERREPO"
-  blueprint: "https://PAPEROWNER.github.io/PAPERREPO/blueprint/"
+  repository: "https://github.com/RemyDegenne/Clerico2025Optimality"
+  blueprint: "https://RemyDegenne.github.io/Clerico2025Optimality/blueprint/"
 
 repository:
   role: "substantive-development"
 
 sources:
-  - title: "<Paper title>"
+  - title: "On the optimality of coin-betting for mean estimation"
     authors:
-      - "<Paper author>"
-    id: "<Venue year, paper number or arXiv id, with the revision whose numbering the citations use>"
-    type: "conference-paper"
-    location: "<Which results of the paper are formalized; see status.scope>"
+      - "Eugenio Clerico"
+    id: "arXiv:2412.02640v4 (International Journal of Approximate Reasoning, 2025); citations use the numbering of v4"
+    type: "journal-article"
+    location: "Definitions 1-6, Propositions 1-3, Lemmas 1-3, Theorems 1-3, the i.i.d. remark of Section 5.2 and Appendix B; Lemmas 4-7, Theorem 4 and Proposition 4 are replaced by the general results of arXiv:2606.06769 and arXiv:2603.19973"
     relationship: "formalizes"
     license: ""
     author_endorsement: "not-contacted"
     note: >-
-      <Where the paper source lives (source/), that the blueprint is a derived artifact of this
-      project, and whether the formalizer is an author. Errors found in the paper are in
-      notes/paper-errata.md.>
+      The arXiv TeX source of v4 is in source/. The blueprint is a derived artifact of this
+      project. The formalizer is not an author of the paper. Errors found in the paper are in
+      notes/paper-errata.md.
 
 related_formalizations: []   # earlier or parallel formalizations of this paper, if any
 
 classification:
-  arxiv: ["<primary arXiv category>"]
+  arxiv: ["math.ST"]
   msc2020:
-    - "<MSC code>"   # <meaning>
+    - "62L10"   # Sequential statistical analysis
+    - "62C07"   # Complete class results
 
 status:
   scope: >-
-    <Phase 1: list every headline result with its Lean name and blueprint label.
-    Phase 2: what is proved, what is not, and the dated history of major changes.>
-  sorry_count: 0
+    Phase 1 (2026-12-11): the headline results are stated with sorry, one file each in
+    Clerico2025Optimality/Cle2025/: proposition_1 (prop:game), proposition_2 (prop:hoef), lemma_1
+    (lem:maj), lemma_2 (lem:maxopt), lemma_3 (lem:F), theorem_1 (thm:main), proposition_3
+    (prop:conf), theorem_2 (thm:multi), theorem_3 (thm:proc), remark_iid_maximal
+    (rem:iid-maximal), remark_iid_not_optimal (rem:iid-not-optimal), appendix_b_isEVar_iff
+    (lem:iid-example), appendix_b_example (ex:iid-example). The library-shaped definitions of
+    the null of a mean in a set and of its conditional version are in
+    ForLMLExplore/EValues/MeanNull/, with the statements of arXiv:2606.06769 Theorem 1 and
+    Corollary 1 (sorry).
+  sorry_count: 15
   sorry_in_definitions: 0
 
 automation:
   methods:
     - method: "agent"
-      models: ["<the Claude models that wrote the code, e.g. claude-opus-5-5>"]
+      models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: >-
         The formalize-paper skill of the lml plugin
@@ -65,14 +81,15 @@ review:
   # unchecked until the phase-1 statement check; then self-assessed once the user has checked the
   # statements (author-verified when the user is an author of the paper), agent-reviewed while only
   # an agent has.
-  status: "unchecked"
-  reviewers: []
+  status: "agent-reviewed"
+  reviewers: ["claude-opus-5-5"]
   notes: >-
-    <Who checked the headline statements against the paper, and when. Comparator checks that the
-    project proves exactly them.>
+    The headline statements were checked against arXiv:2412.02640v4 by the agent that wrote them
+    (claude-opus-5-5), on 2026-12-11; the user chose agent review. The check found the errata
+    E1-E4 of notes/paper-errata.md. Comparator checks that the project proves exactly them.
 
 alignment:
-  namespace: "PaperLib"
+  namespace: "Clerico2025Optimality"
   note: >-
     The full source-to-Lean map is the blueprint: each environment of blueprint/src/chapters/*.tex
     carries a \lean{} tag. Only the headline statements are repeated here. Each has its Literature
@@ -80,9 +97,84 @@ alignment:
     statement is more general), narrowMatch (the paper's is) or hasPart; and its entry in
     notes/paper-errata.md when the paper had to be corrected.
   statements:
-    - source: "<blueprint label> — <Theorem 1 of the paper>"
-      lean: "PaperLib.<name>"
-      module: "PaperLib.PaperResults.<File>"
+    - source: "prop:game — Proposition 1"
+      lean: "Clerico2025Optimality.proposition_1"
+      module: "Clerico2025Optimality.Cle2025.Proposition1"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any measurable observation space (the paper: a Borel subset of R^d); the reward bound log(1/δ) is stated as the wealth bound 1/δ."
+    - source: "prop:hoef — Proposition 2"
+      lean: "Clerico2025Optimality.proposition_2"
+      module: "Clerico2025Optimality.Cle2025.Proposition2"
       status: "stated"
       relation: "exactMatch"
-      # erratum: "E1"
+      erratum: "E1"
+    - source: "lem:maj — Lemma 1"
+      lean: "Clerico2025Optimality.lemma_1"
+      module: "Clerico2025Optimality.Cle2025.Lemma1"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any measurable space and any set of measures."
+    - source: "lem:maxopt — Lemma 2"
+      lean: "Clerico2025Optimality.lemma_2"
+      module: "Clerico2025Optimality.Cle2025.Lemma2"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any measurable space and any set of measures."
+    - source: "lem:F — Lemma 3"
+      lean: "Clerico2025Optimality.lemma_3"
+      module: "Clerico2025Optimality.Cle2025.Lemma3"
+      status: "stated"
+      relation: "broadMatch"
+      note: "X need not be Borel; F_mu is written as max(x/mu, (1-x)/(1-mu))."
+    - source: "thm:main — Theorem 1"
+      lean: "Clerico2025Optimality.theorem_1"
+      module: "Clerico2025Optimality.Cle2025.Theorem1"
+      status: "stated"
+      relation: "exactMatch"
+      note: "E-variables take values in [0, ∞] (LMLExplore's IsEVar); every point is charged, so they are finite."
+    - source: "prop:conf — Proposition 3"
+      lean: "Clerico2025Optimality.proposition_3"
+      module: "Clerico2025Optimality.Cle2025.Proposition3"
+      status: "stated"
+      relation: "closeMatch"
+      note: "The confidence sets are written with wealths instead of rewards; F_n is the σ-algebra of the first n observations."
+    - source: "thm:multi — Theorem 2"
+      lean: "Clerico2025Optimality.theorem_2"
+      module: "Clerico2025Optimality.Cle2025.Theorem2"
+      status: "stated"
+      relation: "closeMatch"
+      note: "E-variables for H_mu^T are stated on sequences as functions measurable for the first T observations, for the null of a constant conditional mean at every round; also T = 0."
+    - source: "thm:proc — Theorem 3"
+      lean: "Clerico2025Optimality.theorem_3"
+      module: "Clerico2025Optimality.Cle2025.Theorem3"
+      status: "stated"
+      relation: "closeMatch"
+      note: "E-processes are LMLExplore's IsEProcess (values in [0, ∞], bounded stopping times); under H_mu^∞ they are the paper's."
+    - source: "rem:iid-maximal — Section 5.2"
+      lean: "Clerico2025Optimality.remark_iid_maximal"
+      module: "Clerico2025Optimality.Cle2025.RemarkIIDMaximal"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Stated on sequences, as Theorem 2, with LMLExplore's iidNull."
+    - source: "rem:iid-not-optimal — Section 5.2"
+      lean: "Clerico2025Optimality.remark_iid_not_optimal"
+      module: "Clerico2025Optimality.Cle2025.RemarkIIDNotOptimal"
+      status: "stated"
+      relation: "narrowMatch"
+      erratum: "E2"
+      note: "Assumes T ≥ 2, which the paper leaves implicit."
+    - source: "lem:iid-example — Appendix B"
+      lean: "Clerico2025Optimality.appendix_b_isEVar_iff"
+      module: "Clerico2025Optimality.Cle2025.AppendixBIsEVarIff"
+      status: "stated"
+      relation: "exactMatch"
+      erratum: "E3"
+      note: "X = {0, 1/2, 1} is indexed by Fin 3; two observations are pairs."
+    - source: "ex:iid-example — Section 5.2"
+      lean: "Clerico2025Optimality.appendix_b_example"
+      module: "Clerico2025Optimality.Cle2025.AppendixBExample"
+      status: "stated"
+      relation: "closeMatch"
+      erratum: "E4"
+      note: "The paper's function 4·1{(1,1/2)} is not maximal; the statement adds the corrected maximal example 8·1{(1,1/2)}."

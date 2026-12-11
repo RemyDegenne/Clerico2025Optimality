@@ -1,0 +1,69 @@
+\chapter{Optimality beyond single-round e-variables}
+\label{chap:sequential}
+
+This chapter follows \cite[\S 5.1, \S 5.3]{Cle25}. The observations form a sequence
+$\omega : \N \to \cX$, observed one at a time; the filtration of the past makes the observations
+$\omega_0, \dots, \omega_{k-1}$ known at time $k$. The null $\cH_\mu^{\infty}$ of a constant
+conditional mean is the case $\Phi(x) = x$, $S = \{\mu\}$ of the conditional null of
+Definition~\ref{def:condmeannull}.
+
+\begin{definition}[Coin-betting strategies]
+\label{def:cbstrategy}
+\lean{Clerico2025Optimality.IsCoinBettingStrategy, Clerico2025Optimality.coinBettingWealth,
+  Clerico2025Optimality.coinBettingClassT, Clerico2025Optimality.coinBettingProcesses}
+\leanok
+\uses{def:coin}
+A coin-betting strategy chooses before round $k$ a bet $\lambda_k \in \Imu$, a Borel function of
+the past observations. Its wealth after $n$ rounds is $\prod_{k < n} (1 + \lambda_k (\omega_k -
+\mu))$. The $T$-round coin-betting class is the set of the wealths after $T$ rounds, and the
+coin-betting e-process class the set of the wealth processes \cite[\S 5.1, \S 5.3]{Cle25}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:coin-wealth}
+\uses{def:cbstrategy, def:affinewealth, lem:coin-instance}
+For $\Phi(x) = x$ on $\cX$ and $S = \{\mu\}$, the predictable affine products of
+Definition~\ref{def:affinewealth} are the coin-betting wealths, and the predictable bets with values
+in the bets are the coin-betting strategies.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:coin-instance}: the effective domain is $\cX$, so the wealth is the product of the
+affine factors, which are the coin-betting factors.
+\end{proof}
+
+\begin{theorem}
+\label{thm:proc}
+\lean{Clerico2025Optimality.theorem_3}
+\leanok
+\uses{def:cbstrategy}
+The coin-betting e-processes majorise every e-process for $\cH_\mu^{\infty}$, and each of them is a
+maximal e-process: they form the optimal e-process class \cite[Theorem 3]{Cle25}.
+\end{theorem}
+
+\begin{proof}
+\uses{thm:eprocess-maj, cor:mcc, lem:coin-wealth}
+The sequential complete class (Theorem~\ref{thm:eprocess-maj}) and the maximality of predictable
+affine products under an equality constraint (Corollary~\ref{cor:mcc}), read through
+Lemma~\ref{lem:coin-wealth}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:multi}
+\lean{Clerico2025Optimality.theorem_2}
+\leanok
+\uses{def:cbstrategy, def:optimal}
+For every horizon $T$, the $T$-round coin-betting class is the optimal e-class for the null
+$\cH_\mu^T$ of a constant conditional mean over $T$ rounds \cite[Theorem 2]{Cle25}. E-variables
+for $\cH_\mu^T$ are the functions of the first $T$ observations that are e-variables for
+$\cH_\mu^{\infty}$.
+\end{theorem}
+
+\begin{proof}
+\uses{thm:proc, lem:maxopt}
+Given an e-variable $E$, the process equal to $E$ at time $T$ and to $0$ at other times is an
+e-process; Theorem~\ref{thm:proc} gives a coin-betting wealth above it, hence above $E$ at time $T$
+\cite[proof of Theorem 2]{Cle25}. Each $T$-round wealth is maximal by the argument of
+Corollary~\ref{cor:mcc} at the constant time $T$; conclude with the argument of
+Lemma~\ref{lem:maxopt}.
+\end{proof}

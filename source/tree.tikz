@@ -1,0 +1,35 @@
+\begin{tikzpicture}[
+  grow=right,
+  sibling distance=8mm,
+  level distance=20mm,
+  edge from parent/.style={draw}
+]
+  \node {$\bullet$}
+    child { node {$a_2$}
+      child { node {$a_2, b_4$}
+        child { node {$a_2, b_4, c_8$} }
+        child { node {$a_2, b_4, c_7$} }
+      }
+      child [missing]
+      child { node {$a_2, b_3$}
+        child { node {$a_2, b_3, c_6$} }
+        child { node {$a_2, b_3, c_5$} }
+      }
+    }
+    child [missing]
+    child [missing]
+    child [missing]
+    child { node {$a_1$}
+      child { node {$a_1, b_2$}
+        child { node {$a_1, b_2, c_4$} }
+        child { node {$a_1, b_2, c_3$} }
+      }
+      child [missing]
+      child { node {$a_1, b_1$}
+        child { node {$a_1, b_1, c_2$} }
+        child { node {$a_1, b_1, c_1$} }
+      }
+    };
+\end{tikzpicture}
+
+

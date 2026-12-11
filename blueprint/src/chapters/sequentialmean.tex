@@ -1,0 +1,144 @@
+\chapter{The sequential complete class for conditional mean constraints}
+\label{chap:sequentialmean}
+
+This chapter follows \cite[\S\S 4--5, Appendices D--E]{Cle26b}, with one deviation: the
+continuation envelope is taken over finitely supported continuations only, as LMLExplore's
+\texttt{EValues/SubGaussian/SequentialCompleteClass.lean} does, so that the equality of suprema
+\cite[Lemma 14, Corollary 2]{Cle26b} and the refined Carathéodory theorem \cite[Lemma 9]{Cle26b}
+are not needed. Observations form a sequence $\omega : \N \to \cX$ with the filtration of the past.
+The Lean files go to \texttt{ForLMLExplore/EValues/MeanNull/}.
+
+\begin{definition}[The conditional null]
+\label{def:condmeannull}
+\lean{ProbabilityTheory.condMeanNull}
+\leanok
+\uses{def:meannull}
+$\HP^{\infty}$ is the set of the probability measures on $\cX^{\N}$ under which every $\Phi(\omega_k)$
+is integrable and has its conditional mean given $\omega_0, \dots, \omega_{k-1}$ in $S$, almost
+surely \cite[\S 2]{Cle26b}.
+\end{definition}
+
+\begin{definition}[Predictable affine products]
+\label{def:affinewealth}
+\lean{ProbabilityTheory.affineWealth}
+\leanok
+\uses{def:affine}
+For bets $\lambda_k$, Borel functions of $\omega_0, \dots, \omega_{k-1}$ with values in $\LP$, the
+wealth after $n$ rounds is $\prod_{k < n} e_{\lambda_k}(\omega_k)$ while the path stays in $\XP$,
+and $\infty$ once it leaves it (the convention $0 \cdot \infty = \infty$ of \cite[\S 4]{Cle26b}).
+\end{definition}
+
+\begin{lemma}
+\label{lem:EePinfeproc}
+\uses{def:affinewealth, def:condmeannull, lem:EePevar}
+The wealth of predictable bets is a test supermartingale, hence an e-process, for $\HP^{\infty}$
+\cite[Lemma 3]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+Paths stay in $\XP$ almost surely (Lemma~\ref{lem:XP}), and each factor is a conditional
+e-variable given the past (Lemma~\ref{lem:EePevar} applied to the conditional law); LMLExplore's
+\texttt{isTestSupermartingale\_prod} and optional stopping at bounded times.
+\end{proof}
+
+\begin{definition}[Continuation envelope]
+\label{def:envelope}
+\uses{def:condmeannull}
+For a process $E$ and a history $x$ of length $k$, the envelope is the supremum, over the members
+of $\HP^{\infty}$ whose conditional laws are finitely supported and over the bounded stopping times
+$\tau$, of the mean of the shifted process $E^x_\tau$ \cite[\S 4]{Cle26b}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:graft}
+\uses{def:envelope}
+Grafting finitely supported continuations below a finitely supported one-step law of $\HP$ gives
+a finitely supported member of $\HP^{\infty}$ and a bounded stopping time whose mean is the
+corresponding average; hence the envelope at $x$ is at least the average, under any finitely
+supported $P \in \HP$, of the envelopes at the extensions $(x, y)$.
+\end{lemma}
+
+\begin{proof}
+As in LMLExplore's sub-Gaussian file, with \cite[proof of Lemma 4]{Cle26b}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:dom-finite}
+\uses{lem:graft, lem:XP, def:affine}
+Assume $\HP$ nonempty and $\XP = \cX$. If $g : \cX \to [0, \infty]$ has
+$\sum_x P(\{x\}) g(x) \le 1$ for every finitely supported $P \in \HP$, there is $\lambda \in \LP$
+with $g \le e_\lambda$ everywhere. Applied to the envelope, an e-process is dominated at level $1$
+\cite[Lemma 4]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+\cite[proof of Lemma 4]{Cle26b}: separate the convex hull of the hypograph
+$\{(\Phi(x), z) : z \le g(x)\}$ from $(S \cap \aff C) \times (1, \infty)$ inside $\aff C \times \R$;
+the vertical coefficient is positive because $S$ meets $\relint C$ (Lemma~\ref{lem:XP}). A point of
+a convex hull is a finite convex combination, so no bound on the number of points is needed.
+\end{proof}
+
+\begin{lemma}
+\label{lem:coarse}
+\uses{def:envelope, def:condmeannull}
+For a horizon $T$ and a bound $N$ on the size of the conditional supports, the laws of finite
+trees of depth $T$ with at most $N$ children per node, locations in $\XP$, distinct among siblings,
+and conditional means in $S$, are members of $\HP^{\infty}$ (extended beyond $T$ by a fixed law); if
+$S$ is Borel, their parameter set is Borel \cite[Lemmas 12--13]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+\cite[proofs of Lemmas 12--13]{Cle26b}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:envelope-usa}
+\uses{lem:coarse, lem:usa-api}
+If $S$ is Borel, the envelope is an upper semi-analytic function of the history
+\cite[Proposition 3]{Cle26b}.
+\end{proposition}
+
+\begin{proof}
+For a horizon $T$ and support bound $N$, the supremum over stopping times bounded by $T$ is a
+finite maximum over masks of suprema over a Borel parameter set of a Borel function
+\cite[Lemma 15]{Cle26b}; the envelope is the countable supremum over $T$ and $N$. A backward
+induction over the horizon (a Snell envelope over the finitely supported laws) is an acceptable
+alternative to masks.
+\end{proof}
+
+\begin{theorem}
+\label{thm:eprocess-maj}
+\lean{ProbabilityTheory.isEProcess_condMeanNull_iff}
+\leanok
+\uses{def:affinewealth, def:condmeannull}
+An adapted process $E$ is an e-process for $\HP^{\infty}$ if and only if $E_n \le$ the wealth of
+some predictable Borel bets, at every time and on every path \cite[Theorem 1]{Cle26b}.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:EePinfeproc, lem:ropen, lem:dom-finite, prop:envelope-usa, cor:feature}
+The if direction is Lemma~\ref{lem:EePinfeproc}. Conversely, reduce to $\cX = \XP$ and $S$ Borel
+(Lemma~\ref{lem:ropen}), and build the bets by induction on the horizon: given bets up to time
+$T-1$, the envelope at $(x^{T-1}, x)$ divided by the wealth at $x^{T-1}$ is, for each history, below
+some affine e-variable (Lemma~\ref{lem:dom-finite}); it is upper semi-analytic
+(Proposition~\ref{prop:envelope-usa}), so Corollary~\ref{cor:feature} applied with
+$\phi(x, z) = \Phi(x) - z$ on $\cX \times (S \cap \aff \Phi(\cX))$ gives a Borel choice. Histories
+where the wealth vanishes have envelope $0$ at every extension.
+\end{proof}
+
+\begin{corollary}
+\label{cor:mcc}
+\lean{ProbabilityTheory.isAdmissible_affineWealth_singleton}
+\leanok
+\uses{def:affinewealth, def:condmeannull}
+If $S = \{m\}$ and $\HP$ is nonempty, the wealth of predictable Borel bets is a maximal e-process
+for $\HP^{\infty}$ \cite[Corollary 1]{Cle26b}.
+\end{corollary}
+
+\begin{proof}
+\uses{lem:EePinfeproc, lem:XP}
+Each history in $\XP$ is charged by a finitely supported member, under which the wealth has mean
+$1$ at every constant time; a larger e-process then equals it there. Off $\XP$ the wealth is
+$\infty$. \cite[proof of Corollary 1]{Cle26b}; the general minimal complete class
+\cite[Lemma 6, Proposition 2]{Cle26b} is not needed.
+\end{proof}

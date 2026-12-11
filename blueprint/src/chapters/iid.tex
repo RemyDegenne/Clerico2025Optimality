@@ -1,0 +1,83 @@
+\chapter{The i.i.d.\ case}
+\label{chap:iid}
+
+This chapter follows \cite[\S 5.2, Appendix B]{Cle25}. The i.i.d.\ null $\hat{\cH}_\mu^T$ is the set
+of the laws of $T$ independent observations with a common law of mean $\mu$; it is contained in
+$\cH_\mu^T$. As in Theorem~\ref{thm:multi}, e-variables are functions of the first $T$
+observations of a sequence, and the i.i.d.\ null is LMLExplore's \texttt{iidNull}.
+
+\begin{proposition}
+\label{rem:iid-maximal}
+\lean{Clerico2025Optimality.remark_iid_maximal}
+\leanok
+\uses{def:cbstrategy}
+Every $T$-round coin-betting wealth is a maximal e-variable for $\hat{\cH}_\mu^T$
+\cite[\S 5.2]{Cle25}.
+\end{proposition}
+
+\begin{proof}
+\uses{lem:F}
+Each history $x_0, \dots, x_{T-1}$ is charged by $Q^{\otimes \N}$ with $Q$ the average of laws of
+mean $\mu$ charging the $x_t$ (Lemma~\ref{lem:F}), and the wealth has mean $1$ under it. A larger
+e-variable $E'$ then has $Q^{\otimes T}(\{x\}) (E'(x) - E(x)) \le \E[E'] - 1 \le 0$.
+\end{proof}
+
+\begin{proposition}
+\label{rem:iid-not-optimal}
+\lean{Clerico2025Optimality.remark_iid_not_optimal}
+\leanok
+\uses{def:cbstrategy, def:optimal}
+If $\cX$ is finite with at least three points and $T \ge 2$, the $T$-round coin-betting class is
+not the optimal e-class for $\hat{\cH}_\mu^T$ \cite[\S 5.2]{Cle25}. The paper leaves $T \ge 2$
+implicit (erratum E2).
+\end{proposition}
+
+\begin{proof}
+\uses{thm:multi}
+If it were, every e-variable for $\hat{\cH}_\mu^T$ would be below a coin-betting wealth, hence an
+e-variable for $\cH_\mu^T$. On a finite space the e-variables of a null are those of its closed
+convex hull, and $\cH_\mu^T$ is not contained in the closed convex hull of $\hat{\cH}_\mu^T$ when
+$\cX$ has three points and $T \ge 2$: the latter is the hull of a curve whose coordinates are
+polynomials of degree at most $T$ in the law of one observation. A separating hyperplane gives an
+e-variable for $\hat{\cH}_\mu^T$ that is not one for $\cH_\mu^T$. The example of
+Proposition~\ref{ex:iid-example} does it explicitly for three points and $T = 2$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:iid-example}
+\lean{Clerico2025Optimality.appendix_b_isEVar_iff}
+\leanok
+Let $\cX = \{0, 1/2, 1\}$, $\mu = 1/2$ and $T = 2$, and for a function $E$ of two observations let
+$\xi_0 = E(1/2, 1/2)$, $\xi_1$ the average of $E$ at $(1, 1/2), (1/2, 1), (1/2, 0), (0, 1/2)$ and
+$\xi_2$ the average at $(1,1), (1,0), (0,1), (0,0)$. Then $E$ is an e-variable for
+$\hat{\cH}_{1/2}^2$ if and only if $\xi_0 \le 1$, $\xi_2 \le 1$ and
+$\xi_1 \le 1 + \sqrt{(1 - \xi_0)(1 - \xi_2)}$ \cite[Appendix B]{Cle25}.
+\end{lemma}
+
+\begin{proof}
+The laws of mean $1/2$ on $\cX$ are parametrized by $q = Q(\{1/2\}) \in [0,1]$, and
+$\E_{Q \otimes Q}[E] = q^2 \xi_0 + 2 q (1-q) \xi_1 + (1-q)^2 \xi_2$. Its maximum over $[0,1]$ is at
+most $1$ exactly under the three conditions: at $q = 0$ and $q = 1$, and, when $\xi_1 > 1$, at the
+interior maximizer, where the condition reads $(\xi_1 - 1)^2 \le (1 - \xi_0)(1 - \xi_2)$. The
+paper's intermediate formulas have typos (erratum E3).
+\end{proof}
+
+\begin{proposition}
+\label{ex:iid-example}
+\lean{Clerico2025Optimality.appendix_b_example}
+\leanok
+\uses{lem:iid-example}
+On $\cX = \{0, 1/2, 1\}$ with $\mu = 1/2$ and $T = 2$, the function $4 \cdot \indic_{(1, 1/2)}$ is
+an e-variable for $\hat{\cH}_{1/2}^2$, not maximal, and not an e-variable for $\cH_{1/2}^2$; the
+function $8 \cdot \indic_{(1, 1/2)}$ is a maximal e-variable for $\hat{\cH}_{1/2}^2$ and not an
+e-variable for $\cH_{1/2}^2$ \cite[\S 5.2]{Cle25}. The paper calls the first function maximal
+(erratum E4).
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:iid-example}: the first function has $\xi_0 = \xi_2 = 0$ and $\xi_1 = 1 < 2$, and
+adding $4$ at $(1/2, 1)$ keeps an e-variable; the second has $\xi_1 = 2 = 1 + \sqrt{1 \cdot 1}$,
+and raising any value breaks one of the three conditions. Under the law with first observation
+uniform on $\{0, 1\}$ and second observation $1/2$, which has conditional mean $1/2$ at both
+rounds, the two functions have means $2$ and $4$.
+\end{proof}

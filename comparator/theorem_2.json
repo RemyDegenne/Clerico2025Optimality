@@ -1,0 +1,13 @@
+{
+    "challenge_module": "Challenge_theorem_2",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Clerico2025Optimality.theorem_2",
+        "ProbabilityTheory.condMeanNull._proof_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}
