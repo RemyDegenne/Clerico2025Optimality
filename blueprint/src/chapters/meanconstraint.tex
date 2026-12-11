@@ -111,16 +111,33 @@ For such a bet $\lambda$ and the point $z = z_\star - r \lambda/\|\lambda\|$ of 
 $1 + \langle \lambda, z \rangle \ge \sP(\lambda) \ge \langle \lambda, z_\star \rangle$.
 \end{proof}
 
+\begin{lemma}
+\label{lem:dom-finite}
+\uses{lem:XP, def:affine}
+Assume $\HP$ nonempty and $\XP = \cX$. If $g : \cX \to [0, \infty]$ has
+$\sum_x P(\{x\}) g(x) \le 1$ for every finitely supported $P \in \HP$, there is $\lambda \in \LP$
+with $g \le e_\lambda$ everywhere. This is the one-step half of \cite[Lemma 4]{Cle26b}; applied to
+the continuation envelope (Lemma~\ref{lem:graft}), it dominates an e-process at level $1$.
+\end{lemma}
+
+\begin{proof}
+\cite[proof of Lemma 4]{Cle26b}: separate the convex hull of the hypograph
+$\{(\Phi(x), z) : z \le g(x)\}$ from $(S \cap \aff C) \times (1, \infty)$ inside $\aff C \times \R$;
+the vertical coefficient is positive because $S$ meets $\relint C$ (Lemma~\ref{lem:XP}). A point of
+a convex hull is a finite convex combination, so no bound on the number of points is needed.
+\end{proof}
+
 \begin{proposition}
 \label{prop:evar}
-\uses{lem:EePevar, thm:eprocess-maj}
+\uses{lem:EePevar, lem:dom-finite, lem:XP}
 A measurable $E : \cX \to [0, \infty]$ is an e-variable for $\HP$ if and only if
 $E \le e_\lambda$ everywhere for some $\lambda \in \LP$ \cite[Proposition 1]{Cle26b}.
 \end{proposition}
 
 \begin{proof}
-The if direction is Lemma~\ref{lem:EePevar}. Conversely, the process equal to $E$ of the first
-observation at every positive time is an e-process for the conditional null, and
-Theorem~\ref{thm:eprocess-maj} at time $1$ gives the bet \cite[\S 3]{Cle26b}; alternatively apply
-Lemma~\ref{lem:dom-finite} directly.
+The if direction is Lemma~\ref{lem:EePevar}. Conversely, if $\HP$ is empty every $e_\lambda$ is
+$\infty$. Otherwise restrict to the effective domain, a Borel set that carries every member
+(Lemma~\ref{lem:XP}): this leaves the support function and the bets unchanged. Then apply
+Lemma~\ref{lem:dom-finite} to $E$; off $\XP$, $e_\lambda = \infty$. The paper derives it instead
+from the sequential Theorem~\ref{thm:eprocess-maj} at time $1$ \cite[\S 3]{Cle26b}.
 \end{proof}

@@ -63,22 +63,6 @@ As in LMLExplore's sub-Gaussian file, with \cite[proof of Lemma 4]{Cle26b}.
 \end{proof}
 
 \begin{lemma}
-\label{lem:dom-finite}
-\uses{lem:graft, lem:XP, def:affine}
-Assume $\HP$ nonempty and $\XP = \cX$. If $g : \cX \to [0, \infty]$ has
-$\sum_x P(\{x\}) g(x) \le 1$ for every finitely supported $P \in \HP$, there is $\lambda \in \LP$
-with $g \le e_\lambda$ everywhere. Applied to the envelope, an e-process is dominated at level $1$
-\cite[Lemma 4]{Cle26b}.
-\end{lemma}
-
-\begin{proof}
-\cite[proof of Lemma 4]{Cle26b}: separate the convex hull of the hypograph
-$\{(\Phi(x), z) : z \le g(x)\}$ from $(S \cap \aff C) \times (1, \infty)$ inside $\aff C \times \R$;
-the vertical coefficient is positive because $S$ meets $\relint C$ (Lemma~\ref{lem:XP}). A point of
-a convex hull is a finite convex combination, so no bound on the number of points is needed.
-\end{proof}
-
-\begin{lemma}
 \label{lem:coarse}
 \uses{def:envelope, def:condmeannull}
 For a horizon $T$ and a bound $N$ on the size of the conditional supports, the laws of finite

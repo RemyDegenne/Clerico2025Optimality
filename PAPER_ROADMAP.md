@@ -1,12 +1,117 @@
 # Paper roadmap: On the optimality of coin-betting for mean estimation
 
-Paper: RemyDegenne/Clerico2025Optimality · LMLExplore none · LMLRoadmaps none · Refreshed never
+Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadmaps 46bbb375594b · Refreshed 2026-12-11
 
 ## Items
 
 | Id | Item | Tag | Link | Status | Files |
 |---|---|---|---|---|---|
+| R1 | Admissible elements, complete classes and minimal complete classes in an order | exists | `Filter.IsCompleteClass` | – | |
+| R2 | E-processes, test supermartingales of products of conditional e-variables, and Ville's inequality | exists | `ProbabilityTheory.IsEProcess` | – | |
+| R3 | The filtration of the past observations on sequences | exists | `MeasureTheory.Filtration.piLT` | – | |
+| R4 | The i.i.d. null of a one-step null | exists | `ProbabilityTheory.iidNull` | – | |
+| R5 | Confidence sequences from families of e-processes | exists | `ProbabilityTheory.isConfSeq_of_isEProcess` | – | |
+| R6 | Hoeffding's lemma | exists | `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc` | – | |
+| R7 | Analytic sets: closure properties, Lusin separation, measurable projection | exists | `MeasureTheory.AnalyticSet.measurablySeparable` | – | |
+| R8 | Upper and lower semi-analytic functions, their API, and the analytic sandwich | target | EValues 4.4 | todo | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemiAnalytic.lean` |
+| R9 | Novikov's separation theorem and Borel majorants of upper semi-analytic functions | target | EValues 4.4 | todo | `ForLMLExplore/MeasureTheory/Constructions/Polish/Novikov.lean` |
+| R10 | Borel selection of dominating hyperplanes | target | EValues 4.4 | todo | `ForLMLExplore/MeasureTheory/Constructions/Polish/HyperplaneSelection.lean` |
+| R11 | The means of a vector statistic fill the convex hull of its range, and faces of that hull | target | EValues 1.4 | todo | `ForLMLExplore/Analysis/Convex/MeanHull.lean` |
+| R12 | The null of a mean in a convex set: effective domain, support function, bets, affine e-variables | target | EValues 1.4 | todo | `ForLMLExplore/EValues/MeanNull/Basic.lean` |
+| R13 | The one-step complete class for a mean in a convex set | target | EValues 1.4 | todo | `ForLMLExplore/EValues/MeanNull/CompleteClass.lean` |
+| R14 | The conditional null of a mean, predictable affine wealths, and their test supermartingale property | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Sequential.lean` |
+| R15 | The continuation envelope of a process and the grafting of finitely supported continuations | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Envelope.lean` |
+| R16 | Coarsened tree laws and the upper semi-analyticity of the envelope | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Coarse.lean` |
+| R17 | The sequential complete class for a conditional mean in a convex set, and maximality for an equality constraint | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/SequentialCompleteClass.lean` |
+| R18 | Coin-betting objects: bet interval, coin bets and wealths, Hoeffding e-variables, optimal classes, confidence sets | paper | | proved | `Cle2025/Defs.lean` |
+| R19 | One round: the testing-by-betting game, the Hoeffding comparison, optimal e-classes, the optimality of coin betting, confidence sequences | paper | | todo | `Cle2025/Proposition1.lean`, `Cle2025/Proposition2.lean`, `Cle2025/Lemma1.lean`, `Cle2025/Lemma2.lean`, `Cle2025/Lemma3.lean`, `Cle2025/Theorem1.lean`, `Cle2025/Proposition3.lean` |
+| R20 | Multi-round coin-betting e-variables and e-processes | paper | | todo | `Cle2025/Theorem2.lean`, `Cle2025/Theorem3.lean` |
+| R21 | The i.i.d. remark of §5.2 and its example of Appendix B | paper | | todo | `Cle2025/RemarkIIDMaximal.lean`, `Cle2025/RemarkIIDNotOptimal.lean`, `Cle2025/AppendixBIsEVarIff.lean`, `Cle2025/AppendixBExample.lean` |
 
 ## Notes
+
+- R1: [Cle25]'s *maximal* e-variable is `Filter.IsAdmissible ⊤` and its *majorising* e-class is
+  `Filter.IsCompleteClass ⊤`. [Cle25, Lemmas 1–2] are
+  `Filter.IsCompleteClass.exists_eventuallyEq_of_isAdmissible`,
+  `Filter.exists_isMinimalCompleteClass_iff` and `Filter.IsMinimalCompleteClass.setOf_isAdmissible`
+  at `⊤`, once the paper's *optimal* class (`IsOptimalClass`, R18) is shown to be
+  `Filter.IsMinimalCompleteClass ⊤`.
+- R2: also `ProbabilityTheory.isTestSupermartingale_prod`,
+  `ProbabilityTheory.isTestSupermartingale_prod_sequentialNull`,
+  `ProbabilityTheory.IsTestSupermartingale.isEProcess` and Ville's inequality
+  `ProbabilityTheory.IsTestSupermartingale.measure_exists_inv_le_le`.
+- R7: Tau Ceti adds the closure properties of analytic sets
+  (`TauCeti/MeasureTheory/Constructions/Polish/Analytic.lean`), Choquet's capacitability theorem
+  (`TauCeti.IsChoquetCapacity.analyticSet_eq_biSup_isCompact`) and the Jankov–von Neumann
+  uniformization (`MeasureTheory.AnalyticSet.exists_measurable_uniformization`). Decision 3 of
+  `notes/blueprint-outline.md` planned to copy capacitability from the `brownian-motion` project;
+  use Tau Ceti's instead.
+- R8–R10: EValues 4.4 asks for the complete class [Cle26b, Theorem 1] with Borel bets of the past
+  observations. The proof selects them with [Cle26c, Corollary 3] (R10), applied to the envelope,
+  which is upper semi-analytic (R16). [Cle26c, Theorem 1] rests on the analytic sandwich
+  [Cle26c, Lemma 1] (R8, which extends [Cle25, Proposition 4]) and on Borel majorants
+  [Cle26c, Lemma 2] (R9, from Novikov's separation theorem [Kec95, Theorem 28.5]). So R8–R10 are
+  on the direct path of the target, with no other route. They belong in
+  `LMLExplore/MeasureTheory/Constructions/Polish/`, in the namespace `MeasureTheory`, at the
+  generality of [Cle26c] and [Kec95]:
+  - semi-analytic functions on any measurable space, valued in `EReal`, with analytic sets in
+    Mathlib's sense (`MeasureTheory.AnalyticSet`);
+  - Novikov's theorem for any countable family of analytic sets;
+  - [Cle26c, Theorem 1] for any standard Borel parameter space and any Borel `Y ⊆ ℝⁿ`;
+  - [Cle26c, Corollary 3] for any finite-dimensional real inner product space.
+- R11: [Cle26b, Lemma 7] removes the closedness that `Convex.integral_mem` needs. Its proof needs
+  no inner product: state it for any finite-dimensional real normed space with its Borel
+  σ-algebra. Faces are Mathlib's `IsExtreme` convex subsets, or `IsExposed` where that suffices;
+  add no local `IsFace` unless both fail.
+- R12: EValues 1.4 states [Cle26b, Proposition 1] for `Φ : 𝓧 → ℝ^m` on a standard Borel space.
+  Here `V` is any finite-dimensional real inner product space, which contains that case. The
+  e-variables are written `{E | IsEVar E (meanNull Φ S)}`, with no name of their own (Conventions,
+  "Nulls"). For `𝓧 = unitInterval`, `Φ = (↑)` and `S = {m}`, `meanNull` is LMLExplore's
+  `ProbabilityTheory.meanEqNull m`. Prove that identification in the port, so that
+  `ProbabilityTheory.isEVar_meanEqNull_iff` reads as a case of R13.
+- R13: [Cle26b, Proposition 1] is a one-step result of EValues 1.4. It is proved from the one-step
+  half of [Cle26b, Lemma 4] (`lem:dom-finite`, the domination of functions whose mean is at most
+  `1` under the finitely supported members), through the restriction to the effective domain. It
+  does not use the sequential theorem, through which [Cle26b, §3] derives it. Both statements live
+  in their own file, `CompleteClass.lean`. `Envelope.lean` imports `Sequential.lean`, which
+  imports `Basic.lean`, so neither of those can hold them. The outline and the blueprint were
+  changed to match at this tagging.
+- R14: The Conventions of EValues ("Nulls") ask that nulls be built with the named operations,
+  and that validity be stated for the largest null. So the port states the test supermartingale
+  property and R17 for `sequentialNull (fun _ _ ↦ meanNull Φ S) (fun k ω ↦ ω k) Filtration.piLT`
+  (LMLExplore's `ProbabilityTheory.sequentialNull`, whose conditional laws are given by
+  `HasCondDistrib`). For a standard Borel `𝓧` that null contains `condMeanNull Φ S`: the paper's
+  statements use `condMeanNull Φ S`, the integrable form of [Cle26b, §2], which the port keeps
+  only as a lemma of inclusion. [Cle26b, Lemma 3] is then
+  `ProbabilityTheory.isTestSupermartingale_prod_sequentialNull` with [Cle26b, Lemma 2] (R12):
+  every member is carried by the effective domain, so the wealth is almost surely the product.
+- R15: The private `envelope`, `graftLaw` and `graftTime` of LMLExplore's
+  `EValues/SubGaussian/SequentialCompleteClass.lean` are the case of the one-sided sub-Gaussian
+  null on `ℝ`. EValues 4.4's "From one-step to sequential complete classes" (the Suggested
+  `IsEProcess.exists_le_prod_of_finitary`) needs the same envelope and grafting for any one-step
+  null. The port states them for any one-step null `H` on a standard Borel space, over its
+  finitely supported members, so that both complete classes use them. The envelope is taken over
+  finitely supported continuations only, a deviation from [Cle26b, §4]; it makes
+  [Cle26b, Lemmas 9, 14, Corollary 2] unnecessary.
+- R16: The parameter set of the coarsened laws is Borel only when `S` is. The reduction of
+  [Cle26b, Lemma 11] (R12) replaces `S` by the relative interior of `S ∩ aff Φ(D)`, which is
+  Borel. A backward induction with LMLExplore's `Probability/Martingale/SnellEnvelope.lean` may
+  replace the masks of [Cle26b, Lemma 15].
+- R17: EValues 4.4 also asks for:
+  - the minimal complete class [Cle26b, Lemma 6, Proposition 2], which needs the Arsenin–Kunugui
+    uniformization. This project does not formalize it, so the port leaves that part of the
+    target open.
+  - the inequality constraints `Φ = g`, `S = (-∞, 0]^ι` (the Suggested
+    `IsEProcess.exists_betting_dominates`, with LMLExplore's `sequentialConstraintNull`), and
+    [WSR24, Proposition 2]: derive both from Theorem 1 in the port.
+  - [Cle25, Theorems 2–3] (R20): derive them, with no separate proofs, as this project does.
+
+  Theorem 1 here dominates everywhere, on every path, which is stronger than the almost-sure form
+  of the Suggested statement. The phase-1 statements `isEProcess_condMeanNull_iff` and
+  `isAdmissible_affineWealth_singleton` sit at the end of `Sequential.lean` (R14), and move to
+  `SequentialCompleteClass.lean` when that file is created.
+- R19: `theorem_1` waits on R13; the other results of R19 need no new library material.
+- R20: waits on R17.
+- R21: independent of R8–R17.
 
 ## Proposed targets

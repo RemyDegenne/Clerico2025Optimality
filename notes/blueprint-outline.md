@@ -228,9 +228,21 @@ File `ForLMLExplore/EValues/MeanNull/Basic.lean`:
 - `lem:bets-bounded`: on the direction space of `affineSpan (Φ '' D)`, the bets form a bounded
   set (radius `1 / r` with `r` the radius of a ball of `relint C` around a point of `S`); from
   the proof of [Cle26b, Lemma 6].
+
+File `ForLMLExplore/EValues/MeanNull/CompleteClass.lean` (the one-step complete class, EValues
+Layer 1.4; its own file since `Envelope.lean` imports `Sequential.lean`, which imports
+`Basic.lean`, so that neither `Basic.lean` nor `Envelope.lean` can hold `prop:evar`; decided at
+the tagging of `PAPER_ROADMAP.md`, 2026-12-11, item R13):
+
+- `lem:dom` [Cle26b, Lemma 4], stated for finitely supported laws (`lem:dom-finite`): if a
+  function `g : 𝓧 → ℝ≥0∞` has `∑ P {x} g x ≤ 1` for every finitely supported `P ∈ meanNull Φ S`
+  and the effective domain is everything, it is below some `affineEVar Φ S λ` (separation of the
+  convex hull of the hypograph from `(S ∩ aff C) × (1, ∞)`; no Carathéodory bound is needed,
+  since a point of a convex hull is a finite convex combination).
 - `prop:evar` [Cle26b, Proposition 1]: a measurable `E` is an e-variable for `meanNull Φ S`
-  exactly when it is below some `affineEVar Φ S λ`, `λ ∈ meanBets Φ S`. Derived from
-  `thm:eprocess-maj` (the paper's route), or directly from `lem:dom-finite`.
+  exactly when it is below some `affineEVar Φ S λ`, `λ ∈ meanBets Φ S`. Derived directly from
+  `lem:dom-finite`, through the restriction to the effective domain (`lem:XP`, `lem:ropen`), not
+  from `thm:eprocess-maj`, so that the one-step result does not wait on the sequential one.
 
 ### Chapter `sequentialmean.tex` (area F: the sequential complete class, [Cle26b, §§4–5])
 
@@ -247,11 +259,9 @@ File `ForLMLExplore/EValues/MeanNull/Envelope.lean` (the pathwise half, generali
   means in `S`) and bounded stopping times `τ` of `∫⁻ E^{x}_τ ∂Q`.
 - `lem:graft`: grafting finitely many continuations below a finitely supported one-step law gives
   a finitely supported member and a bounded stopping time.
-- `lem:dom` [Cle26b, Lemma 4], stated for finitely supported laws (`lem:dom-finite`): if a
-  function `g : 𝓧 → ℝ≥0∞` has `∑ P {x} g x ≤ 1` for every finitely supported `P ∈ meanNull Φ S`
-  and the effective domain is everything, it is below some `affineEVar Φ S λ` (separation of the
-  convex hull of the hypograph from `(S ∩ aff C) × (1, ∞)`; no Carathéodory bound is needed,
-  since a point of a convex hull is a finite convex combination).
+- the envelope of an e-process at the root is at most `1`, and the ratio of consecutive
+  envelopes satisfies the hypothesis of `lem:dom-finite` (in `CompleteClass.lean`), from
+  `lem:graft`: the sequential half of [Cle26b, Lemma 4].
 - **Deviation from [Cle26b]:** the envelope is taken over finitely supported continuations only,
   as LMLExplore's sub-Gaussian file does. The e-process property under `condMeanNull` gives it,
   and it is all the domination argument uses; so [Cle26b, Lemma 14 and Corollary 2] (equality of
@@ -279,6 +289,9 @@ File `ForLMLExplore/EValues/MeanNull/SequentialCompleteClass.lean`:
   has mean `1` at every bounded time).
 - [Cle26b, Lemma 6, Proposition 2] (minimal complete class for general `S`) need the
   Arsenin–Kunugui uniformization and are not used by [Cle25]: not formalized.
+- The phase-1 statements of `thm:eprocess-maj` and `cor:mcc` (`isEProcess_condMeanNull_iff`,
+  `isAdmissible_affineWealth_singleton`) sit at the end of `Sequential.lean`; they move to this
+  file when it is created.
 
 ## Dependencies between areas
 
