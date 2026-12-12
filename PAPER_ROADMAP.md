@@ -14,9 +14,9 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
 | R6 | Hoeffding's lemma | exists | `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc` | – | |
 | R7 | Analytic sets: closure properties, Lusin separation, measurable projection | exists | `MeasureTheory.AnalyticSet.measurablySeparable` | – | |
 | R8 | Upper and lower semi-analytic functions, their API, and the analytic sandwich | target | EValues 4.4 | PR #901 | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemiAnalytic.lean` |
-| R9 | Novikov's separation theorem and Borel majorants of upper semi-analytic functions | target | EValues 4.4 | PR #911 | `ForLMLExplore/MeasureTheory/Constructions/Polish/Novikov.lean` |
-| R10 | Borel selection of dominating hyperplanes | target | EValues 4.4 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/HyperplaneSelection.lean` |
-| R11 | The means of a vector statistic fill the convex hull of its range, and faces of that hull | target | EValues 1.4 | PR #906 | `ForLMLExplore/Analysis/Convex/MeanHull.lean`, `ForLMLExplore/Analysis/Convex/Face.lean` |
+| R9 | Novikov's separation theorem and Borel majorants of upper semi-analytic functions | target | EValues 4.4 | merged #911 | `ForLMLExplore/MeasureTheory/Constructions/Polish/Novikov.lean` |
+| R10 | Borel selection of dominating hyperplanes | target | EValues 4.4 | PR #913 | `ForLMLExplore/MeasureTheory/Constructions/Polish/HyperplaneSelection.lean` |
+| R11 | The means of a vector statistic fill the convex hull of its range, and faces of that hull | target | EValues 1.4 | merged #906 | `ForLMLExplore/Analysis/Convex/MeanHull.lean`, `ForLMLExplore/Analysis/Convex/Face.lean` |
 | R12 | The null of a mean in a convex set: effective domain, support function, bets, affine e-variables | target | EValues 1.4 | PR #912 | `ForLMLExplore/EValues/MeanNull/Basic.lean` |
 | R13 | The one-step complete class for a mean in a convex set | target | EValues 1.4 | proved | `ForLMLExplore/EValues/MeanNull/CompleteClass.lean` |
 | R14 | The conditional null of a mean, predictable affine wealths, and their test supermartingale property | target | EValues 4.4 | proved | `ForLMLExplore/EValues/MeanNull/Sequential.lean` |
@@ -51,8 +51,9 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   observations. The proof selects them with [Cle26c, Corollary 3] (R10), applied to the envelope,
   which is upper semi-analytic (R16). [Cle26c, Theorem 1] rests on the analytic sandwich
   [Cle26c, Lemma 1] (R8, which extends [Cle25, Proposition 4]) and on Borel majorants
-  [Cle26c, Lemma 2] (R9, from Novikov's separation theorem [Kec95, Theorem 28.5]). So R8–R10 are
-  on the direct path of the target, with no other route. They belong in
+  [Cle26c, Lemma 2] (R9, from Novikov's separation theorem [Kec95, Theorem 28.5]). So R8–R10 were
+  tagged as being on the direct path of the target; PR #913 has since found a route to R10 without
+  the sandwich, see below. They belong in
   `LMLExplore/MeasureTheory/Constructions/Polish/`, in the namespace `MeasureTheory`, at the
   generality of [Cle26c] and [Kec95]:
   - semi-analytic functions on any topological space, valued in any order, with analytic sets in
@@ -66,18 +67,37 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
 
   Proved in the round of 2026-12-11; the decisions are in `notes/semianalytic.md`.
 
-  PR #901 (R8) was taken from commit `adeeeff5ab68`, before the round of 2026-12-12 added to
+  PR #901 (R8) now names the classes `MeasureTheory.UpperSemianalytic` and `LowerSemianalytic`, in
+  `Semianalytic.lean`, and the lemmas with them (`UpperSemianalytic.biSup_right`,
+  `upperSemianalytic_coe_real_ereal_iff` for `upperSemiAnalytic_coe_ereal_iff`). The definitions are
+  not exposed: their level sets are reached through `UpperSemianalytic.analyticSet` and
+  `upperSemianalytic_iff`. The ports of R16 and R17 start from these names.
+
+  PR #901 was taken from commit `adeeeff5ab68`, before the round of 2026-12-12 added to
   `SemiAnalytic.lean` the lemmas `UpperSemiAnalytic.ennreal_add`, `ennreal_finsetSum`,
   `ennreal_mul_left`, `coe_ereal`, `sub_const_ereal` and `ite_bot`. It does not have them: the port
   of R16 brings the first three, which R16 uses, and the port of R17 the last three, unless #901
   gains them first.
 
-  PR #911 (R9) does not depend on #901. Novikov's theorem is
+  PR #911 (R9, merged) does not depend on #901. Novikov's theorem is
   `MeasureTheory.AnalyticSet.exists_measurableSet_superset_iInter_eq_empty`, for any countable
   family. The majorant is `MeasureTheory.exists_measurable_ge_of_analyticSet`, which assumes that the
-  sets `{x | n < u x}`, `n : ℕ`, are analytic, in place of `UpperSemiAnalytic.exists_measurable_ge`:
-  the port of R10 uses it in dimension `0`, as `exists_measurable_ge_of_analyticSet fun n ↦ hu n`
-  for `hu : UpperSemiAnalytic u`. So the port of R10 needs #901 and #911.
+  sets `{x | n < u x}`, `n : ℕ`, are analytic, in place of `UpperSemiAnalytic.exists_measurable_ge`.
+
+  PR #913 (R10) depends on neither #901 nor the induction on the dimension of [Cle26c]: it derives
+  both selections from a Borel selection of closed-valued maps, proved with Novikov's theorem. So the
+  analytic sandwich of R8 is no longer on the path to EValues 4.4; R16 still uses the semi-analytic
+  functions of R8. The form that R17 uses is
+  `MeasureTheory.exists_measurable_le_inner_of_analyticSet`, in place of
+  `exists_measurable_le_inner`:
+  - it assumes `∀ c, AnalyticSet {p | c < f p}`, which is `hf.analyticSet` for
+    `hf : UpperSemianalytic f`;
+  - it assumes the bound pointwise, `∀ x, ∃ b, ∀ y, f (x, y) ≤ ⟪b, φ y⟫`, with no function `γ`
+    chosen beforehand;
+  - `X` is any Hausdorff space whose open sets are measurable, and `Y` any topological space with its
+    Borel σ-algebra.
+
+  The dot-product forms on `Fin n → ℝ` and the forms for real `f` are not there: they are cases.
 - R11: [Cle26b, Lemma 7] removes the closedness that `Convex.integral_mem` needs. Its proof needs
   no inner product: state it for any finite-dimensional real normed space with its Borel
   σ-algebra. Faces are Mathlib's `IsExtreme` convex subsets, or `IsExposed` where that suffices;
@@ -88,7 +108,7 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   [Cle26b, proof of Lemma 4] (`Convex.exists_forall_le_one_add_map_sub`), stated with a
   continuous linear functional and no inner product.
 
-  PR #906 (R11) changes the statements that R12 and R13 use, and their ports start from its forms:
+  PR #906 (R11, merged) changes the statements that R13 uses, whose port starts from its forms:
   `MeasureTheory.mem_convexHull_range_iff` for [Cle26b, Lemma 7],
   `Convex.ae_mem_of_integral_mem_of_isExtreme` with no measurability of the face,
   `Convex.isLeast_setOf_sub_mem_faceDirection` and `Convex.exists_forall_sub_mem_faceDirection` for
@@ -138,7 +158,7 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   imports `Basic.lean`, so neither of those can hold them. The outline and the blueprint were
   changed to match at this tagging.
 
-  The port needs #906 and #912. The separation step of #906
+  #906 is merged, so the port waits only for #912. The separation step of #906
   (`Convex.exists_forall_snd_le_add_map_sub`) takes a point of `S` in the intrinsic interior of the
   convex hull of `Φ '' effectiveDomain (meanNull Φ S)`. Here that point comes from the face of
   `exists_effectiveDomain_eq`, which #912 does not have, so the port has to prove that it exists when
@@ -174,6 +194,11 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   finite trees given by their data at each round, so that values and grafting are finite sums; their
   tree laws are members of the sequential null (`FinitaryStrategy.law_mem_continuationNull`). The
   decisions are in `notes/envelope.md`.
+
+  LMLExplore's #890, merged on 2026-12-12, does not replace any part of R15. It derives the one-step
+  domination of the one-sided sub-Gaussian null from its sub-ψ complete class, and leaves the private
+  envelope and grafting of `EValues/SubGaussian/SequentialCompleteClass.lean` in place. PR #910
+  deletes those, so it conflicts with `main` in that file and has to be rebased.
 
   PR #910 (R15) makes the sub-Gaussian file a case of the general theorem, and changes the forms
   that R16 and R17 use. Their ports start from its forms:
