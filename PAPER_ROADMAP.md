@@ -14,10 +14,10 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
 | R6 | Hoeffding's lemma | exists | `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc` | – | |
 | R7 | Analytic sets: closure properties, Lusin separation, measurable projection | exists | `MeasureTheory.AnalyticSet.measurablySeparable` | – | |
 | R8 | Upper and lower semi-analytic functions, their API, and the analytic sandwich | target | EValues 4.4 | PR #901 | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemiAnalytic.lean` |
-| R9 | Novikov's separation theorem and Borel majorants of upper semi-analytic functions | target | EValues 4.4 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/Novikov.lean` |
+| R9 | Novikov's separation theorem and Borel majorants of upper semi-analytic functions | target | EValues 4.4 | PR #911 | `ForLMLExplore/MeasureTheory/Constructions/Polish/Novikov.lean` |
 | R10 | Borel selection of dominating hyperplanes | target | EValues 4.4 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/HyperplaneSelection.lean` |
 | R11 | The means of a vector statistic fill the convex hull of its range, and faces of that hull | target | EValues 1.4 | PR #906 | `ForLMLExplore/Analysis/Convex/MeanHull.lean`, `ForLMLExplore/Analysis/Convex/Face.lean` |
-| R12 | The null of a mean in a convex set: effective domain, support function, bets, affine e-variables | target | EValues 1.4 | proved | `ForLMLExplore/EValues/MeanNull/Basic.lean` |
+| R12 | The null of a mean in a convex set: effective domain, support function, bets, affine e-variables | target | EValues 1.4 | PR #912 | `ForLMLExplore/EValues/MeanNull/Basic.lean` |
 | R13 | The one-step complete class for a mean in a convex set | target | EValues 1.4 | proved | `ForLMLExplore/EValues/MeanNull/CompleteClass.lean` |
 | R14 | The conditional null of a mean, predictable affine wealths, and their test supermartingale property | target | EValues 4.4 | proved | `ForLMLExplore/EValues/MeanNull/Sequential.lean` |
 | R15 | The continuation envelope of a process and the grafting of finitely supported continuations | target | EValues 4.4 | PR #910 | `ForLMLExplore/EValues/EProcess/TreeLaw.lean`, `ForLMLExplore/EValues/EProcess/Envelope.lean` |
@@ -71,6 +71,13 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   `ennreal_mul_left`, `coe_ereal`, `sub_const_ereal` and `ite_bot`. It does not have them: the port
   of R16 brings the first three, which R16 uses, and the port of R17 the last three, unless #901
   gains them first.
+
+  PR #911 (R9) does not depend on #901. Novikov's theorem is
+  `MeasureTheory.AnalyticSet.exists_measurableSet_superset_iInter_eq_empty`, for any countable
+  family. The majorant is `MeasureTheory.exists_measurable_ge_of_analyticSet`, which assumes that the
+  sets `{x | n < u x}`, `n : ℕ`, are analytic, in place of `UpperSemiAnalytic.exists_measurable_ge`:
+  the port of R10 uses it in dimension `0`, as `exists_measurable_ge_of_analyticSet fun n ↦ hu n`
+  for `hu : UpperSemiAnalytic u`. So the port of R10 needs #901 and #911.
 - R11: [Cle26b, Lemma 7] removes the closedness that `Convex.integral_mem` needs. Its proof needs
   no inner product: state it for any finite-dimensional real normed space with its Borel
   σ-algebra. Faces are Mathlib's `IsExtreme` convex subsets, or `IsExposed` where that suffices;
@@ -100,6 +107,29 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   part of EValues 1.4: only the sequential complete class uses it, and it is formalized with
   R16–R17. `lem:bets-bounded` serves only [Cle26b, Lemma 6], which this project does not
   formalize.
+
+  PR #912 (R12) does not depend on #906: it derives the effective domain from LMLExplore's theory of
+  finitely many constraints, with no face. The ports of R13, R14, R16 and R17 start from its forms:
+  - the effective domain is defined for any set of measures, as
+    `ProbabilityTheory.effectiveDomain (meanNull Φ S)` in `LMLExplore/Probability/QuasiSure.lean`, in
+    place of `chargedSet` and `effectiveDomain Φ S`. `mem_effectiveDomain_iff` is now membership, not
+    the description by rays, which is not there;
+  - `ProbabilityTheory.meanSpan Φ S` names the affine span of the values of `Φ` on it, and
+    `preimage_meanSpan` writes the effective domain as its preimage, in place of
+    `exists_effectiveDomain_eq`. `integral_mem_meanSpan` is the step that R17's
+    `exists_mem_inter_affineSpan` proves;
+  - no measurable singletons are assumed on `𝓧`, and no convexity of `S` for
+    `ae_mem_effectiveDomain_of_mem_meanNull`;
+  - it already has some lemmas of the later files: `measurable_meanSupport` and
+    `measurable_uncurry_affineEVar` (R14), `meanNull_mono` (R16), `meanSupport_singleton` and
+    `zero_mem_meanBets` (R17);
+  - the definitions are not exposed: their members are reached through `mem_meanNull_iff`,
+    `mem_meanBets_iff`, `meanSupport_eq_iSup` and `affineEVar_of_mem`.
+
+  It does not have the finitely supported members of the null
+  (`sum_ofReal_smul_dirac_mem_meanNull`, `exists_mem_meanNull_of_mem_effectiveDomain`), which R13,
+  R16 and R17 use: the port of R13 brings them. It does not have the identification with
+  `meanEqNull` either, which also comes with R13.
 - R13: [Cle26b, Proposition 1] is a one-step result of EValues 1.4. It is proved from the one-step
   half of [Cle26b, Lemma 4] (`lem:dom-finite`, the domination of functions whose mean is at most
   `1` under the finitely supported members), through the restriction to the effective domain. It
@@ -107,6 +137,12 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   in their own file, `CompleteClass.lean`. `Envelope.lean` imports `Sequential.lean`, which
   imports `Basic.lean`, so neither of those can hold them. The outline and the blueprint were
   changed to match at this tagging.
+
+  The port needs #906 and #912. The separation step of #906
+  (`Convex.exists_forall_snd_le_add_map_sub`) takes a point of `S` in the intrinsic interior of the
+  convex hull of `Φ '' effectiveDomain (meanNull Φ S)`. Here that point comes from the face of
+  `exists_effectiveDomain_eq`, which #912 does not have, so the port has to prove that it exists when
+  the null is not empty.
 - R14: The Conventions of EValues ("Nulls") ask that nulls be built with the named operations,
   and that validity be stated for the largest null. So the port states the test supermartingale
   property and R17 for `sequentialNull (fun _ _ ↦ meanNull Φ S) (fun k ω ↦ ω k) Filtration.piLT`
