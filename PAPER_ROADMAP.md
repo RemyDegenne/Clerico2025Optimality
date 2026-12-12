@@ -20,7 +20,7 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
 | R12 | The null of a mean in a convex set: effective domain, support function, bets, affine e-variables | target | EValues 1.4 | proved | `ForLMLExplore/EValues/MeanNull/Basic.lean` |
 | R13 | The one-step complete class for a mean in a convex set | target | EValues 1.4 | proved | `ForLMLExplore/EValues/MeanNull/CompleteClass.lean` |
 | R14 | The conditional null of a mean, predictable affine wealths, and their test supermartingale property | target | EValues 4.4 | proved | `ForLMLExplore/EValues/MeanNull/Sequential.lean` |
-| R15 | The continuation envelope of a process and the grafting of finitely supported continuations | target | EValues 4.4 | proved | `ForLMLExplore/EValues/EProcess/TreeLaw.lean`, `ForLMLExplore/EValues/EProcess/Envelope.lean` |
+| R15 | The continuation envelope of a process and the grafting of finitely supported continuations | target | EValues 4.4 | PR #910 | `ForLMLExplore/EValues/EProcess/TreeLaw.lean`, `ForLMLExplore/EValues/EProcess/Envelope.lean` |
 | R16 | The envelope by backward induction and its upper semi-analyticity | target | EValues 4.4 | proved | `ForLMLExplore/EValues/EProcess/SemiAnalyticEnvelope.lean`, `ForLMLExplore/EValues/MeanNull/SemiAnalytic.lean` |
 | R17 | The sequential complete class for a conditional mean in a convex set, and maximality for an equality constraint | target | EValues 4.4 | proved | `ForLMLExplore/EValues/MeanNull/SequentialCompleteClass.lean` |
 | R18 | Coin-betting objects: bet interval, coin bets and wealths, Hoeffding e-variables, optimal classes, confidence sets | paper | | proved | `Cle2025/Defs.lean` |
@@ -137,7 +137,22 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   domination does not use. The finitary strategies (`ProbabilityTheory.FinitaryStrategy`) are
   finite trees given by their data at each round, so that values and grafting are finite sums; their
   tree laws are members of the sequential null (`FinitaryStrategy.law_mem_continuationNull`). The
-  port can make the sub-Gaussian file a case of it. The decisions are in `notes/envelope.md`.
+  decisions are in `notes/envelope.md`.
+
+  PR #910 (R15) makes the sub-Gaussian file a case of the general theorem, and changes the forms
+  that R16 and R17 use. Their ports start from its forms:
+  - there are no strategies. The envelope is the recursion
+    `ProbabilityTheory.finitaryEnvelopeWithin H E m n ω` over at most `m` more rounds, which is
+    R16's `finitarySnell H E m n ω` with the one-step supremum written over a support `s` and
+    weights `p`, and `finitaryEnvelope` is its supremum over `m` (`finitaryEnvelope_def`);
+  - `le_finitaryEnvelope` and the recursion `finitaryEnvelope_eq_sup` need no finitely supported
+    member of `H`;
+  - the laws are the inductive predicate `ProbabilityTheory.IsTreeLaw H ν n ω`, in place of
+    `FinitaryStrategy.law` and `continuationNull`, with `IsTreeLaw.mem_sequentialNull`;
+  - the bound at the root is `finitaryEnvelope_le_of_forall_lintegral_le`, for any bound `C` and any
+    time `n`;
+  - `finitaryEnvelope_congr` is `dependsOn_finitaryEnvelope`, and `finitaryEnvelope_update_eq_zero`,
+    which R17 uses, is not there: it follows from `sum_mul_finitaryEnvelope_update_le`.
 - R16: Proved in the round of 2026-12-12, by backward induction instead of the coarsened tree laws
   and masks of [Cle26b, Lemmas 12–13, 15]: `ProbabilityTheory.finitaryEnvelope_eq_iSup_finitarySnell`
   writes the envelope of R15 as the supremum of one-step recursions over finitely supported members,
@@ -148,6 +163,13 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   `ProbabilityTheory.upperSemiAnalytic_finitaryEnvelope_meanNull` holds for every convex `S`. The
   sums and products of `ℝ≥0∞`-valued upper semi-analytic functions it needs were added to R8's
   `SemiAnalytic.lean`. See `notes/sequential-complete-class.md`.
+
+  With PR #910, `finitarySnell` is `finitaryEnvelopeWithin` and
+  `finitaryEnvelope_eq_iSup_finitarySnell` is the definition of the envelope. So the port adds no
+  second recursion and drops the comparison with strategies. What remains is the one-step supremum
+  over the weights and locations of `N` atoms (`finitaryStep_eq_iSup`), the upper semi-analyticity
+  by induction on `m`, and `MeanNull/SemiAnalytic.lean`. It needs #901 and #910, and for
+  `MeanNull/SemiAnalytic.lean` also R12.
 - R17: EValues 4.4 also asks for:
   - the minimal complete class [Cle26b, Lemma 6, Proposition 2], which needs the Arsenin–Kunugui
     uniformization. This project does not formalize it, so the port leaves that part of the
@@ -167,6 +189,13 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   proof uses the e-process property only under the tree laws of R15, which lie in both
   `condMeanNull Φ S` and the sequential null, so the port can state it for the sequential null as
   R14 asks.
+
+  With the tree laws of PR #910, the root bound (`finitaryEnvelope_meanNull_zero_le_one`) is
+  `finitaryEnvelope_le_of_forall_lintegral_le` with `IsTreeLaw.mem_sequentialNull`, for `ν` a
+  finitely supported member of `meanNull Φ S`. The form for `condMeanNull Φ S` also needs every
+  `Φ (ω k)` integrable under a tree law, by induction on `IsTreeLaw`, which replaces
+  `FinitaryStrategy.integrable_law`. `IsTreeLaw.exists_measure_compl_finset_eq_zero` does not give
+  it in general: it takes `ν = δ x`, which is in `meanNull Φ S` only when `Φ x ∈ S`.
 - R19: `theorem_1` is the one-step domination of R13 (`exists_mem_meanBets_le_affineEVar`) for
   `Φ = (↑)`, `S = {μ}`, with the coin bets maximal. `proposition_2` uses R22 and not Theorem 1 of
   [Cle25].

@@ -79,8 +79,8 @@ status:
     envelope (Proposition 3, by backward induction), the sequential complete class with Borel bets
     (Theorem 1, for a nonempty null) and the maximality for an equality constraint (Corollary 1).
     Phase 2, 2026-12-12: chapter sequential.tex is proved (Theorems 2 and 3), from the sequential
-    complete class. All the headline results are proved, with no sorry; comparator has not been run
-    yet.
+    complete class. All the headline results are proved, with no sorry, and comparator verifies the
+    13 of them (2026-12-12, at commit c4b35e669dd7).
   sorry_count: 0
   sorry_in_definitions: 0
 
