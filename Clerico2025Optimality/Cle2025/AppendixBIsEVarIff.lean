@@ -10,13 +10,13 @@ public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!
-# Appendix B: the e-variables for two i.i.d. observations on three points
+# Appendix A.2: the e-variables for two i.i.d. observations on three points
 
 Take `X = {0, 1/2, 1}`, indexed by `Fin 3` through `![0, 1/2, 1]`, `μ = 1/2` and `T = 2`. A
 function `E` of two observations is an e-variable for the null `Ĥ_{1/2}^2` of two i.i.d.
 observations of mean `1/2` exactly when `ξ₀ ≤ 1`, `ξ₂ ≤ 1` and `ξ₁ ≤ 1 + √((1 - ξ₀)(1 - ξ₂))`,
 where `ξ₀ = E (1/2, 1/2)`, `ξ₁` is the average of `E` at the four pairs with exactly one
-coordinate `1/2`, and `ξ₂` the average at the four pairs in `{0, 1}²` [Cle25, Appendix B]. The
+coordinate `1/2`, and `ξ₂` the average at the four pairs in `{0, 1}²` [Cle25, Appendix A.2]. The
 paper's intermediate computation has two typos; see `notes/paper-errata.md`, E3.
 
 ## References
@@ -34,7 +34,7 @@ namespace Clerico2025Optimality
 
 /-! ### The quadratic in `q` -/
 
-/-- **The real form of [Cle25, Appendix B].** For `a, c ≤ 1`, the quadratic
+/-- **The real form of [Cle25, Appendix A.2].** For `a, c ≤ 1`, the quadratic
 `q² a + 2 q (1 - q) b + (1 - q)² c` stays at most `1` on `[0, 1]` exactly when
 `b ≤ 1 + √((1 - a)(1 - c))`. When `b > 1`, its maximum is at `q = (b - c) / (2 b - a - c)`. -/
 private lemma forall_quadratic_le_one_iff {a b c : ℝ} (ha1 : a ≤ 1) (hc1 : c ≤ 1) :
@@ -76,7 +76,7 @@ private lemma forall_quadratic_le_one_iff {a b c : ℝ} (ha1 : a ≤ 1) (hc1 : c
     have e2 : (1 - q) ^ 2 * √(1 - c) ^ 2 = (1 - q) ^ 2 * (1 - c) := by rw [ht]
     nlinarith [mul_le_mul_of_nonneg_left h hqq, sq_nonneg (q * √(1 - a) - (1 - q) * √(1 - c))]
 
-/-- The quadratic of [Cle25, Appendix B] in `ℝ≥0∞`, with `A = ξ₀`, `S₁ = 4 ξ₁` and `S₂ = 4 ξ₂`:
+/-- The quadratic of [Cle25, Appendix A.2] in `ℝ≥0∞`, with `A = ξ₀`, `S₁ = 4 ξ₁` and `S₂ = 4 ξ₂`:
 it stays at most `1` on `[0, 1]` exactly when `ξ₀ ≤ 1`, `ξ₂ ≤ 1` and
 `ξ₁ ≤ 1 + √((1 - ξ₀)(1 - ξ₂))`. -/
 private lemma forall_le_one_iff (A S₁ S₂ : ℝ≥0∞) :
@@ -198,7 +198,7 @@ private lemma lintegral_prod_eq {Q : Measure (Fin 3)}
   ring
 
 /-- **The e-variables for two i.i.d. observations of mean `1/2` on `{0, 1/2, 1}`**
-[Cle25, Appendix B]. -/
+[Cle25, Appendix A.2]. -/
 theorem appendix_b_isEVar_iff (E : Fin 3 × Fin 3 → ℝ≥0∞) :
     IsEVar E ((fun Q : Measure (Fin 3) ↦ Q.prod Q) '' meanNull ![(0 : ℝ), 1 / 2, 1] {1 / 2}) ↔
       E (1, 1) ≤ 1 ∧ (E (2, 2) + E (2, 0) + E (0, 2) + E (0, 0)) / 4 ≤ 1 ∧

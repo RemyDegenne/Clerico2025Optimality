@@ -12,11 +12,11 @@ public import Clerico2025Optimality.Cle2025.CoinBettingWealth
 
 For a finite set `X ⊆ [0, 1]` with at least three points, containing `0` and `1`, `μ ∈ (0, 1)` and
 a horizon `T ≥ 2`, the `T`-round coin-betting e-class is not the optimal e-class for the null
-`Ĥ_μ^T` of i.i.d. observations of mean `μ` [Cle25, §5.2]. The paper leaves `T ≥ 2` implicit: for
+`Ĥ_μ^T` of i.i.d. observations of mean `μ` [Cle25, §6.2]. The paper leaves `T ≥ 2` implicit: for
 `T = 1` the two nulls are the same; see `notes/paper-errata.md`, E2.
 
 The paper argues through the closed convex hull of the i.i.d. null. The proof here is explicit, as
-the example of Appendix B: the class is not even majorising. Take a third point `c ∈ X ∩ (0, 1)`.
+the example of Appendix A.2: the class is not even majorising. Take a third point `c ∈ X ∩ (0, 1)`.
 If `c ≥ μ`, the function `4 c / μ² · 𝟙{ω 0 = 1, ω 1 = c}` is an e-variable for the i.i.d. null,
 since `Q {1} + c Q {c} ≤ μ` for every law `Q` of mean `μ`; under independent observations with
 the law of mean `μ` on `{0, 1}`, then the law of mean `μ` on `{0, c}`, it has mean `4`, while every
@@ -155,7 +155,7 @@ private lemma not_isCompleteClass_of_one_lt [Finite X] (hX01 : X ⊆ Icc 0 1) (h
   simp only [Qs, one_ne_zero, ↓reduceIte] at hle
   exact absurd hle (not_le.2 hlt)
 
-/-- **Coin betting is not optimal for the i.i.d. null** [Cle25, §5.2], on a finite space with at
+/-- **Coin betting is not optimal for the i.i.d. null** [Cle25, §6.2], on a finite space with at
 least three points and over at least two rounds. -/
 theorem remark_iid_not_optimal [Finite X] (hcard : 3 ≤ Nat.card X) (hX01 : X ⊆ Icc 0 1)
     (h0 : 0 ∈ X) (h1 : 1 ∈ X) (hμ : μ ∈ Ioo 0 1) {T : ℕ} (hT : 2 ≤ T) :

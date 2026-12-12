@@ -9,8 +9,13 @@ blueprint or Lean (2026-12-11).
 - **[Cle25]** E. Clerico, *On the optimality of coin-betting for mean estimation*,
   arXiv:2412.02640v4 (Int. J. Approx. Reason.). The paper of this project, in `source/`. Its
   numbering: Definitions 1–8, Lemmas 1–7, Propositions 1–4, Theorems 1–4; Proposition 3 is the
-  unlabelled confidence-sequence proposition of §4; Lemmas 4–7, Theorem 4, Proposition 4 and
-  Definitions 7–8 are in the appendix.
+  unlabelled confidence-sequence proposition of §5; Lemmas 4–7, Theorem 4, Proposition 4 and
+  Definitions 7–8 are in the appendix. Sections and appendices are cited as the PDF of v4 numbers
+  them: §6.1 multi-round e-variables, §6.2 the i.i.d. remark, §6.3 e-processes; Appendices A.1
+  (proof of Proposition 2), A.2 (the i.i.d. example), A.3 and A.4 (proofs of Theorems 2 and 3),
+  A.5 (Lusin's separation). Phase 1 numbered them §5.1–§5.3 and Appendices A–D by mistake, which
+  the round of 2026-12-12 corrected, except in the docstrings of the frozen comparator challenges
+  and in the names `appendix_b_*`, which formalize Appendix A.2.
 - **[Cle26b]** E. Clerico, *Sequential testing of conditionally constrained hypotheses*,
   arXiv:2606.06769v2 (LMLExplore's key). Numbering: Lemma 1 (effective domain), Lemma 2 (affine
   e-variables), Proposition 1 (one-step complete class), Lemma 3 (affine products are
@@ -30,10 +35,10 @@ blueprint or Lean (2026-12-11).
 1. Theorems 2 and 3 of [Cle25] are derived from the general complete class [Cle26b, Theorem 1],
    proved in general (any standard Borel space, any finite-dimensional statistic, any convex set,
    Borel bets), as LMLRoadmaps EValues Layer 4.4 prescribes ("derive, with no separate proofs").
-   The direct one-dimensional proof of [Cle25, Appendix C] is not formalized.
+   The direct one-dimensional proof of [Cle25, Appendices A.3–A.4] is not formalized.
 2. The results of [Cle25] that no roadmap target covers are formalized too: Proposition 2
-   (Hoeffding), Lemmas 1–2 (optimal e-classes), the i.i.d. remark of §5.2 and its example of
-   Appendix B, the confidence sequence of Proposition 3.
+   (Hoeffding), Lemmas 1–2 (optimal e-classes), the i.i.d. remark of §6.2 and its example of
+   Appendix A.2, the confidence sequence of Proposition 3.
 3. The measurable-selection material may be copied from the `brownian-motion` project
    (`BrownianMotion/Choquet/`: capacities, Choquet's capacitability theorem, analytic sets for a
    paving, the measurable projection theorem), adapting it to LMLExplore's rules.
@@ -137,14 +142,14 @@ One Lean file per result in `Clerico2025Optimality/Cle2025/`; headline statement
 `hoeffdingEVar`, `IsOptimalClass`, the classes `coinBettingClass`, `coinBettingClassT`,
 `coinBettingProcesses`) live in `Cle2025/Defs.lean`.
 
-### Chapter `onestep.tex` (area A: one-step testing, §§2–4)
+### Chapter `onestep.tex` (area A: one-step testing, §§2–5)
 
 | Label | Result | Lean | Route |
 |---|---|---|---|
 | `def:game`, `prop:game` | Definition 1, Proposition 1: the reward of a testing-by-betting game with i.i.d. data stays below `log (1/δ)` forever with probability `≥ 1 - δ` | `proposition_1` | product of conditional e-variables is a test supermartingale (`isTestSupermartingale_prod`), Ville |
 | `def:coin` | Definition 2, the coin-betting game and `I_μ` | `betInterval`, `coinBet` | definitions |
 | `lem:hoeffding-bernoulli` | Hoeffding's lemma for a Bernoulli law, strict away from `0` (library-shaped, R22) | `Real.one_sub_mul_exp_add_mul_exp_lt_exp_sq_div_eight` | `t ^ 2 / 8 - ψ` has a strictly increasing derivative vanishing at `0` |
-| `prop:hoef` | Proposition 2: the coin-betting class majorises the Hoeffding class, strictly | `proposition_2` | first part: the convexity proof of Appendix A, with Hoeffding's lemma for the Bernoulli law of parameter `μ` (not Theorem 1); second part: at `0` and `1`, the strict Hoeffding lemma for a Bernoulli law (erratum E1) |
+| `prop:hoef` | Proposition 2: the coin-betting class majorises the Hoeffding class, strictly | `proposition_2` | first part: the convexity proof of Appendix A.1, with Hoeffding's lemma for the Bernoulli law of parameter `μ` (not Theorem 1); second part: at `0` and `1`, the strict Hoeffding lemma for a Bernoulli law (erratum E1) |
 | `def:maximal`, `def:majorises`, `def:optimal` | Definitions 3–5 | `Filter.IsAdmissible ⊤`, `Filter.IsCompleteClass ⊤`, `IsOptimalClass` | definitions |
 | `lem:maj` | Lemma 1: a majorising class contains every maximal e-variable | `lemma_1` | `IsCompleteClass.exists_eventuallyEq_of_isAdmissible` at `⊤` |
 | `lem:maxopt` | Lemma 2: an optimal class exists iff the maximal e-variables form a majorising class; it is then unique, equal to the set of maximal e-variables, and the only majorising class of maximal e-variables | `lemma_2` | the members of an optimal class are maximal (`IsOptimalClass.isAdmissible`: swap one for a larger e-variable), then Lemma 1 |
@@ -155,24 +160,25 @@ One Lean file per result in `Clerico2025Optimality/Cle2025/`; headline statement
 `lem:hoeffding-bernoulli` is library-shaped (R22, in `ForLMLExplore/Analysis/SpecialFunctions/Exp.lean`)
 but sits in this chapter, beside its only use.
 
-### Chapter `sequential.tex` (area B: multi-round e-variables and e-processes, §5.1, §5.3)
+### Chapter `sequential.tex` (area B: multi-round e-variables and e-processes, §6.1, §6.3)
 
 | Label | Result | Lean | Route |
 |---|---|---|---|
-| `thm:multi` | Theorem 2: the `T`-round coin-betting class is optimal for `H_μ^T` | `theorem_2` | Theorem 3 applied to the process equal to `E` at time `T` and `0` elsewhere (the paper's own reduction), plus maximality |
+| `lem:coin-wealth` | for `Φ = (↑)`, `S = {μ}`, the bets are `I_μ` and the predictable affine wealths are the coin-betting wealths | `setOf_affineWealth_subtypeVal_singleton` | the support function is `λ ↦ λ μ` (`meanSupport_singleton`) and the effective domain is `X` (`lem:coin-instance`) |
+| `thm:multi` | Theorem 2: the `T`-round coin-betting class is optimal for `H_μ^T` | `theorem_2` | Theorem 3 applied to the process equal to `E` at time `T` and `0` elsewhere (the paper's own reduction); each wealth is maximal already for the i.i.d. null (`rem:iid-maximal`), which `condMeanNull` contains (`lem:iid-condmean`) |
 | `def:eproc`, `thm:proc` | Definition 6, Theorem 3: the coin-betting e-processes form the optimal class of e-processes for `H_μ^∞` | `theorem_3` | [Cle26b, Theorem 1] and [Cle26b, Corollary 1] for `Φ = (↑)`, `S = {μ}` |
 
 [Cle25, Lemmas 4–7, Proposition 4] are not formalized as such: Proposition 4 is the case of
 [Cle26c, Lemma 1] that the blueprint cites, and Lemmas 4–5 are replaced by their [Cle26b]
 counterparts (Proposition 3, Lemma 4).
 
-### Chapter `iid.tex` (area C: the i.i.d. remark, §5.2 and Appendix B)
+### Chapter `iid.tex` (area C: the i.i.d. remark, §6.2 and Appendix A.2)
 
 | Label | Result | Lean | Route |
 |---|---|---|---|
-| `rem:iid-maximal` | the `T`-round coin-betting e-variables are maximal for the i.i.d. null `Ĥ_μ^T` | `remark_iid_maximal` | each point is charged by a product law `Q^{⊗T}` (footnote of §5.2), and the coin-betting e-variables have mean `1` under it |
-| `rem:iid-not-optimal` | for finite `𝓧` with at least three points and `T ≥ 2`, the `T`-round coin-betting class is not majorising for `Ĥ_μ^T` | `remark_iid_not_optimal` | an explicit e-variable for `Ĥ_μ^T` above every coin-betting e-variable fails, built as in Appendix B on three points `0 < c < 1`; the paper's argument through closed convex hulls [LRR24] is an alternative |
-| `lem:iid-example` | Appendix B: for `𝓧 = {0, 1/2, 1}`, `μ = 1/2`, `T = 2`, the e-variables for `Ĥ` are characterized by `ξ₀ ≤ 1`, `ξ₂ ≤ 1`, `ξ₁ ≤ 1 + √((1 - ξ₀)(1 - ξ₂))` | `appendix_b_isEVar_iff` | the quadratic in `q` |
+| `rem:iid-maximal` | the `T`-round coin-betting e-variables are maximal for the i.i.d. null `Ĥ_μ^T` | `remark_iid_maximal` | each point is charged by a product law `Q^{⊗T}` (footnote of §6.2), and the coin-betting e-variables have mean `1` under it |
+| `rem:iid-not-optimal` | for finite `𝓧` with at least three points and `T ≥ 2`, the `T`-round coin-betting class is not majorising for `Ĥ_μ^T` | `remark_iid_not_optimal` | an explicit e-variable for `Ĥ_μ^T` above every coin-betting e-variable fails, built as in Appendix A.2 on three points `0 < c < 1`; the paper's argument through closed convex hulls [LRR24] is an alternative |
+| `lem:iid-example` | Appendix A.2: for `𝓧 = {0, 1/2, 1}`, `μ = 1/2`, `T = 2`, the e-variables for `Ĥ` are characterized by `ξ₀ ≤ 1`, `ξ₂ ≤ 1`, `ξ₁ ≤ 1 + √((1 - ξ₀)(1 - ξ₂))` | `appendix_b_isEVar_iff` | the quadratic in `q` |
 | `ex:iid-example` | `4 · 𝟙{(1, 1/2)}` is a maximal e-variable for `Ĥ_{1/2}^2`, not an e-variable for `H_{1/2}^2` | `appendix_b_example` | the characterization; the law of `(1, 1/2)` with conditional mean `1/2` |
 
 ## Part II: library-shaped prerequisites

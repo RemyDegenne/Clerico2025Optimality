@@ -19,13 +19,16 @@ class whose members are all maximal [Cle25, Lemma 2]. The paper's space is a Bor
 The members of an optimal class are maximal (`IsOptimalClass.isAdmissible`): replacing a member by
 a strictly larger bet would give a majorising class that misses it. So an optimal class is a
 complete class of admissible bets, the minimal complete class of LMLExplore's
-`Filter.isMinimalCompleteClass_iff`, and it is the set of admissible bets by Lemma 1.
+`Filter.isMinimalCompleteClass_iff` (`isOptimalClass_iff_isMinimalCompleteClass`), and it is the
+set of admissible bets by Lemma 1.
 
 ## Main statements
 
 * `Clerico2025Optimality.IsOptimalClass.isAdmissible`: the members of an optimal class are maximal.
 * `Clerico2025Optimality.IsOptimalClass.eq_setOf_isAdmissible`: an optimal class is the set of
   maximal bets.
+* `Clerico2025Optimality.isOptimalClass_iff_isMinimalCompleteClass`: the optimal classes are the
+  minimal complete classes for the pointwise order.
 * `Clerico2025Optimality.lemma_2`: [Cle25, Lemma 2].
 
 ## References
@@ -74,6 +77,15 @@ lemma IsOptimalClass.eq_setOf_isAdmissible (h𝓒 : IsOptimalClass 𝓑 𝓒) :
     𝓒 = {f | IsAdmissible ⊤ 𝓑 f} := by
   refine subset_antisymm (fun g hg ↦ h𝓒.isAdmissible hg) fun f hf ↦ ?_
   obtain ⟨g, hg, hgf⟩ := h𝓒.1.exists_eventuallyEq_of_isAdmissible hf
+  rwa [← funext fun x ↦ eventually_top.1 hgf x]
+
+/-- **The optimal classes are the minimal complete classes** for the pointwise order, that is, the
+majorising classes whose members are all maximal. -/
+lemma isOptimalClass_iff_isMinimalCompleteClass :
+    IsOptimalClass 𝓑 𝓒 ↔ IsMinimalCompleteClass ⊤ 𝓑 𝓒 := by
+  refine ⟨fun h𝓒 ↦ h𝓒.1.isMinimalCompleteClass fun _ hg ↦ h𝓒.isAdmissible hg,
+    fun h𝓒 ↦ ⟨h𝓒.toIsCompleteClass, fun 𝓒' h𝓒' f hf ↦ ?_⟩⟩
+  obtain ⟨g, hg, hgf⟩ := h𝓒'.exists_eventuallyEq_of_isAdmissible (h𝓒.isAdmissible hf)
   rwa [← funext fun x ↦ eventually_top.1 hgf x]
 
 end IsOptimalClass

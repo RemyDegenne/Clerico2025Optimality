@@ -12,7 +12,7 @@ public import Clerico2025Optimality.Cle2025.CoinBettingWealth
 
 For a Borel set `X ⊆ [0, 1]` containing `0` and `1`, `μ ∈ (0, 1)` and a horizon `T`, each `T`-round
 coin-betting e-variable is a maximal e-variable for the null `Ĥ_μ^T` of i.i.d. observations of
-mean `μ` [Cle25, §5.2]. As for Theorem 2, e-variables are functions of the first `T` observations,
+mean `μ` [Cle25, §6.2]. As for Theorem 2, e-variables are functions of the first `T` observations,
 stated on the sequences `ℕ → X`, and the null is LMLExplore's `iidNull`.
 
 The proof is the paper's. The first `T` observations of a sequence `ω` are charged by a single law
@@ -36,7 +36,7 @@ namespace Clerico2025Optimality
 
 variable {X : Set ℝ} {μ : ℝ}
 
-/-- **Coin betting is maximal for the i.i.d. null** [Cle25, §5.2]. The hypothesis `hX` that `X`
+/-- **Coin betting is maximal for the i.i.d. null** [Cle25, §6.2]. The hypothesis `hX` that `X`
 is Borel, which the paper makes, is not used: the subtype carries the induced σ-algebra. -/
 theorem remark_iid_maximal (hX : MeasurableSet X) (hX01 : X ⊆ Icc 0 1) (h0 : 0 ∈ X) (h1 : 1 ∈ X)
     (hμ : μ ∈ Ioo 0 1) {T : ℕ} {l : ℕ → (ℕ → X) → ℝ} (hl : IsCoinBettingStrategy μ l) :

@@ -21,7 +21,7 @@ observations `ω 0, …, ω (k - 1)` have been made. For a statistic `Φ : 𝓧 
 the conditional null `ProbabilityTheory.condMeanNull Φ S` is the set of probability measures under
 which every `Φ (ω k)` is integrable and has its conditional mean given the past in `S`, almost
 surely [Cle26b, §2]. For `𝓧 ⊆ [0, 1]`, `Φ` the inclusion and `S = {m}`, it is the null `H_m^∞` of
-a constant conditional mean [Cle25, §5.3].
+a constant conditional mean [Cle25, §6.3].
 
 A bettor who chooses, before each round `k`, a bet `λ k ω` from the past multiplies its wealth by
 the affine e-variable of that bet (`ProbabilityTheory.affineEVar`). The wealth

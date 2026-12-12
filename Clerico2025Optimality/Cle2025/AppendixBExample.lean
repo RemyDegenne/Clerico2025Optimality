@@ -8,17 +8,17 @@ module
 public import Clerico2025Optimality.Cle2025.AppendixBIsEVarIff
 
 /-!
-# Appendix B: an i.i.d. e-variable that is not a conditional one
+# Appendix A.2: an i.i.d. e-variable that is not a conditional one
 
 On `X = {0, 1/2, 1}`, indexed by `Fin 3` through `![0, 1/2, 1]`, the function equal to `4` at the
 pair `(1, 1/2)` and to `0` elsewhere is an e-variable for the null `Ĥ_{1/2}^2` of two i.i.d.
 observations of mean `1/2`, and not an e-variable for the null `H_{1/2}^2` of a constant
-conditional mean `1/2` over two rounds [Cle25, §5.2]. The latter null is written on the finite
+conditional mean `1/2` over two rounds [Cle25, §6.2]. The latter null is written on the finite
 space: the first observation has mean `1/2`, and so has the second one given each value of the
 first.
 
 The paper calls this function maximal. It is not: adding `4` at the pair `(1/2, 1)` gives a larger
-e-variable for `Ĥ_{1/2}^2`. By the characterization of Appendix B, the function equal to `8` at
+e-variable for `Ĥ_{1/2}^2`. By the characterization of Appendix A.2, the function equal to `8` at
 `(1, 1/2)` and to `0` elsewhere is maximal, and it is not an e-variable for `H_{1/2}^2` either: the
 statement below is the corrected example, see `notes/paper-errata.md`, E4.
 
@@ -35,7 +35,7 @@ open scoped ENNReal
 
 namespace Clerico2025Optimality
 
-/-- **An i.i.d. e-variable that is not a conditional e-variable** [Cle25, §5.2], corrected: the
+/-- **An i.i.d. e-variable that is not a conditional e-variable** [Cle25, §6.2], corrected: the
 function `4 · 𝟙{(1, 1/2)}` of the paper is an e-variable for the i.i.d. null, not for the
 conditional null, and not maximal; the function `8 · 𝟙{(1, 1/2)}` is a maximal e-variable for the
 i.i.d. null and not an e-variable for the conditional null. -/

@@ -30,7 +30,7 @@ candidate mean `μ ∈ (0, 1)` [Cle25, §2.2]. The observations are points of `X
 * `IsCoinBettingStrategy μ λ` says that the bet `λ k ω` of round `k` lies in `I_μ` and is a Borel
   function of the observations before `k`; `coinBettingWealth μ λ n ω` is the wealth
   `∏ k < n, (1 + λ k ω (ω k - μ))`; `coinBettingClassT X μ T` is the `T`-round coin-betting e-class
-  [Cle25, §5.1], and `coinBettingProcesses X μ` the coin-betting e-process class [Cle25, §5.3].
+  [Cle25, §6.1], and `coinBettingProcesses X μ` the coin-betting e-process class [Cle25, §6.3].
 * `confSet e δ n ω` is the set `S_n` of [Cle25, Proposition 3]: the candidate means `μ ∈ (0, 1)`
   at which the wealth of the strategy `e μ` stays at most `1 / δ` after `n` rounds.
 
@@ -78,22 +78,22 @@ def IsOptimalClass {α β : Type*} [Preorder β] (𝓑 𝓒 : Set (α → β)) :
   IsCompleteClass ⊤ 𝓑 𝓒 ∧ ∀ 𝓒', IsCompleteClass ⊤ 𝓑 𝓒' → 𝓒 ⊆ 𝓒'
 
 /-- A coin-betting strategy: the bet `λ k ω` of round `k` lies in `I_μ` and is a Borel function of
-the observations `ω 0, …, ω (k - 1)` [Cle25, §5.1]. -/
+the observations `ω 0, …, ω (k - 1)` [Cle25, §6.1]. -/
 def IsCoinBettingStrategy {X : Set ℝ} (μ : ℝ) (l : ℕ → (ℕ → X) → ℝ) : Prop :=
   (∀ k, Measurable[Filtration.piLT k] (l k)) ∧ ∀ k ω, l k ω ∈ betInterval μ
 
-/-- The wealth `∏ k < n, (1 + λ k ω (ω k - μ))` of a coin-betting strategy [Cle25, §5.1]. -/
+/-- The wealth `∏ k < n, (1 + λ k ω (ω k - μ))` of a coin-betting strategy [Cle25, §6.1]. -/
 noncomputable def coinBettingWealth {X : Set ℝ} (μ : ℝ) (l : ℕ → (ℕ → X) → ℝ) (n : ℕ)
     (ω : ℕ → X) : ℝ≥0∞ :=
   ∏ k ∈ Finset.range n, coinBet μ (l k ω) (ω k)
 
 /-- The `T`-round coin-betting e-class: the wealths after `T` rounds of the coin-betting strategies
-[Cle25, §5.1]. -/
+[Cle25, §6.1]. -/
 def coinBettingClassT (X : Set ℝ) (μ : ℝ) (T : ℕ) : Set ((ℕ → X) → ℝ≥0∞) :=
   {E | ∃ l, IsCoinBettingStrategy μ l ∧ E = coinBettingWealth μ l T}
 
 /-- The coin-betting e-process class: the wealth processes of the coin-betting strategies
-[Cle25, §5.3]. -/
+[Cle25, §6.3]. -/
 def coinBettingProcesses (X : Set ℝ) (μ : ℝ) : Set (ℕ → (ℕ → X) → ℝ≥0∞) :=
   {E | ∃ l, IsCoinBettingStrategy μ l ∧ E = coinBettingWealth μ l}
 

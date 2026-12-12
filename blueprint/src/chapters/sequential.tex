@@ -1,7 +1,7 @@
 \chapter{Optimality beyond single-round e-variables}
 \label{chap:sequential}
 
-This chapter follows \cite[\S 5.1, \S 5.3]{Cle25}. The observations form a sequence
+This chapter follows \cite[\S 6.1, \S 6.3]{Cle25}. The observations form a sequence
 $\omega : \N \to \cX$, observed one at a time; the filtration of the past makes the observations
 $\omega_0, \dots, \omega_{k-1}$ known at time $k$. The null $\cH_\mu^{\infty}$ of a constant
 conditional mean is the case $\Phi(x) = x$, $S = \{\mu\}$ of the conditional null of
@@ -16,20 +16,33 @@ Definition~\ref{def:condmeannull}.
 A coin-betting strategy chooses before round $k$ a bet $\lambda_k \in \Imu$, a Borel function of
 the past observations. Its wealth after $n$ rounds is $\prod_{k < n} (1 + \lambda_k (\omega_k -
 \mu))$. The $T$-round coin-betting class is the set of the wealths after $T$ rounds, and the
-coin-betting e-process class the set of the wealth processes \cite[\S 5.1, \S 5.3]{Cle25}.
+coin-betting e-process class the set of the wealth processes \cite[\S 6.1, \S 6.3]{Cle25}.
 \end{definition}
 
 \begin{lemma}
 \label{lem:coin-wealth}
-\uses{def:cbstrategy, def:affinewealth, lem:coin-instance}
-For $\Phi(x) = x$ on $\cX$ and $S = \{\mu\}$, the predictable affine products of
-Definition~\ref{def:affinewealth} are the coin-betting wealths, and the predictable bets with values
-in the bets are the coin-betting strategies.
+\lean{Clerico2025Optimality.meanSupport_subtypeVal_singleton,
+  Clerico2025Optimality.meanBets_subtypeVal_singleton,
+  Clerico2025Optimality.affineEVar_subtypeVal_singleton,
+  Clerico2025Optimality.affineWealth_subtypeVal_singleton,
+  Clerico2025Optimality.setOf_affineWealth_subtypeVal_singleton}
+\leanok
+\uses{def:cbstrategy, def:affinewealth, def:meanbets, def:affine}
+For $\Phi(x) = x$ on $\cX$ and $S = \{\mu\}$, the support function is $\lambda \mapsto \lambda \mu$,
+the bets are the points of $\Imu$, and the affine e-variable of $\lambda$ is the coin-betting
+e-variable $E_\lambda$. So the predictable bets are the coin-betting strategies, and their
+predictable affine products (Definition~\ref{def:affinewealth}) are the coin-betting wealths.
 \end{lemma}
 
 \begin{proof}
-Lemma~\ref{lem:coin-instance}: the effective domain is $\cX$, so the wealth is the product of the
-affine factors, which are the coin-betting factors.
+\uses{lem:coin-instance, lem:mcc-martingale}
+\leanok
+The effective domain is $\cX$ (Lemma~\ref{lem:coin-instance}). The support function of a nonempty
+null with $S = \{m\}$ is $\lambda \mapsto \langle \lambda, m \rangle$
+(Lemma~\ref{lem:mcc-martingale}). So $\lambda$ is a bet exactly when $1 + \lambda (x - \mu) \ge 0$
+for every $x \in \cX$: the points $0$ and $1$ give $\lambda \in \Imu$, and conversely every
+$\lambda \in \Imu$ satisfies these inequalities on $[0, 1]$. The wealth is the product of the affine
+factors, which are the coin-betting factors.
 \end{proof}
 
 \begin{theorem}
@@ -42,10 +55,29 @@ maximal e-process: they form the optimal e-process class \cite[Theorem 3]{Cle25}
 \end{theorem}
 
 \begin{proof}
-\uses{thm:eprocess-maj, cor:mcc, lem:coin-wealth}
-The sequential complete class (Theorem~\ref{thm:eprocess-maj}) and the maximality of predictable
-affine products under an equality constraint (Corollary~\ref{cor:mcc}), read through
-Lemma~\ref{lem:coin-wealth}.
+\uses{thm:eprocess-maj, cor:mcc, lem:coin-wealth, lem:EePinfeproc}
+\leanok
+A Borel subset $\cX$ of $\R$ is standard Borel, and $\cH_\mu$ is not empty. The sequential complete
+class (Theorem~\ref{thm:eprocess-maj}) and the maximality of predictable affine products under an
+equality constraint (Corollary~\ref{cor:mcc}), read through Lemma~\ref{lem:coin-wealth}, are the two
+claims.
+\end{proof}
+
+\begin{lemma}
+\label{lem:iid-condmean}
+\lean{Clerico2025Optimality.iidNull_subset_condMeanNull}
+\leanok
+\uses{def:condmeannull}
+The laws of i.i.d.\ observations of mean $\mu$ on $\cX \subseteq [0, 1]$ belong to
+$\cH_\mu^{\infty}$ \cite[\S 6.2]{Cle25}. So an e-variable for $\cH_\mu^{\infty}$ is an e-variable for
+i.i.d.\ observations of mean $\mu$.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:condmean-seq}
+\leanok
+The conditional law of each observation given the past is the common law, of mean $\mu$, and the
+observations are bounded, hence integrable. Apply Lemma~\ref{lem:condmean-seq}.
 \end{proof}
 
 \begin{theorem}
@@ -60,10 +92,12 @@ $\cH_\mu^{\infty}$.
 \end{theorem}
 
 \begin{proof}
-\uses{thm:proc, lem:maxopt}
+\uses{thm:proc, rem:iid-maximal, lem:maxopt, lem:iid-condmean}
+\leanok
 Given an e-variable $E$, the process equal to $E$ at time $T$ and to $0$ at other times is an
 e-process; Theorem~\ref{thm:proc} gives a coin-betting wealth above it, hence above $E$ at time $T$
-\cite[proof of Theorem 2]{Cle25}. Each $T$-round wealth is maximal by the argument of
-Corollary~\ref{cor:mcc} at the constant time $T$; conclude with the argument of
-Lemma~\ref{lem:maxopt}.
+\cite[proof of Theorem 2]{Cle25}. Each $T$-round wealth is maximal already among the e-variables for
+i.i.d.\ observations of mean $\mu$ (Proposition~\ref{rem:iid-maximal}). These include the e-variables
+for $\cH_\mu^T$ (Lemma~\ref{lem:iid-condmean}), so the wealth is maximal for $\cH_\mu^T$. A
+majorising class of maximal e-variables is optimal (Lemma~\ref{lem:maxopt}).
 \end{proof}

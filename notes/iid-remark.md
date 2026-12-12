@@ -1,7 +1,10 @@
-# The i.i.d. remark and Appendix B (area C, item R21)
+# The i.i.d. remark and Appendix A.2 (area C, item R21)
 
 Decisions of the round of 2026-12-11 (slot 3) that proved `remark_iid_maximal`,
 `remark_iid_not_optimal`, `appendix_b_isEVar_iff` and `appendix_b_example`.
+
+The declarations and files named after "Appendix B" formalize Appendix A.2 of v4; see the note on
+section numbers in `notes/blueprint-outline.md`.
 
 - **Shared facts on coin bets.** `Cle2025/CoinBettingWealth.lean` holds what the four proofs use
   and what Theorems 1–3 and Proposition 3 of [Cle25] can reuse: coin bets are exact e-variables
@@ -9,7 +12,7 @@ Decisions of the round of 2026-12-11 (slot 3) that proved `remark_iid_maximal`,
   `sequentialNull` of `meanNull (↑) {μ}` (`isTestMartingale_coinBettingWealth`, from
   `isTestMartingale_prod_sequentialNull`), so they have mean `1` under every law of independent
   observations of mean `μ`; two-point laws of mean `μ`, their averages, and a single law of mean
-  `μ` charging finitely many points (the footnote of [Cle25, §5.2], with iterated halves instead
+  `μ` charging finitely many points (the footnote of [Cle25, §6.2], with iterated halves instead
   of the uniform average, which needs no finite sums of measures). Lemma 3 of [Cle25] can take its
   two-point laws from `exists_mem_meanNull_le_measure_singleton`.
 - **`smul_add_smul_mem_meanNull`** is the case `S = {μ}`, weights `1/2`, of the convexity of
@@ -21,7 +24,7 @@ Decisions of the round of 2026-12-11 (slot 3) that proved `remark_iid_maximal`,
   `c ≥ μ`, and `4 (1 - c) / (1 - μ)² · 𝟙{ω 0 = 0, ω 1 = c}` when `c < μ`. Under independent
   observations with laws `Q₀` (mean `μ` on `{0, 1}`) then `Q₁` (mean `μ` on `{0, c}` or `{c, 1}`),
   it has mean `4`, while every coin-betting wealth has mean `1`. This shows that the class is not
-  even majorising. The example of Appendix B is the case `μ = c = 1/2`, up to the constant.
+  even majorising. The example of Appendix A.2 is the case `μ = c = 1/2`, up to the constant.
 - **`remark_iid_maximal`** does not use its hypothesis `hX : MeasurableSet X`: the subtype carries
   the induced σ-algebra, whether `X` is Borel or not. The statement is frozen, so `hX` stays, and
   the proof names it once (`have _ : MeasurableSet X := hX`) so that neither the unused-variable

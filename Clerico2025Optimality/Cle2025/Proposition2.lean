@@ -18,7 +18,7 @@ For `X ⊆ [0, 1]` containing `0` and `1` and `μ ∈ (0, 1)`, every Hoeffding e
 e-variable with `λ ≠ 0` [Cle25, Proposition 2]. The paper's proof of the second part evaluates at
 `x = μ`, which need not be a point of `X`; see `notes/paper-errata.md`, E1.
 
-The proof does not use Theorem 1 of [Cle25]; it is the direct argument of [Cle25, Appendix A] for
+The proof does not use Theorem 1 of [Cle25]; it is the direct argument of [Cle25, Appendix A.1] for
 the first claim, and the correction of E1 for the second. Write `c₀` and `c₁` for the values of
 the Hoeffding e-variable `E^H_α` at `0` and `1`.
 

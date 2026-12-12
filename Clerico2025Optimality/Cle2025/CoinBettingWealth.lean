@@ -22,7 +22,7 @@ use, and the laws of mean `μ` on `X` that they evaluate them under.
   `1` at every time under every law of independent observations of mean `μ`.
 * Two points `x < y` of `X` with `x ≤ μ ≤ y` carry a law of mean `μ`, and, when `0` and `1` are in
   `X`, every finite set of points of `X` is charged by a single law of mean `μ` (the footnote of
-  [Cle25, §5.2]).
+  [Cle25, §6.2]).
 
 ## Main statements
 
@@ -184,7 +184,7 @@ lemma exists_mem_meanNull_measure_singleton_ne_zero (hX01 : X ⊆ Icc 0 1) (h0 :
     refine ⟨Q, hQ, (lt_of_lt_of_le ?_ hQx).ne'⟩
     exact ENNReal.ofReal_pos.2 (div_pos (by simp only; linarith) (by simp only; linarith))
 
-/-- **Finitely many points are charged by one law** of mean `μ` (the footnote of [Cle25, §5.2]):
+/-- **Finitely many points are charged by one law** of mean `μ` (the footnote of [Cle25, §6.2]):
 on `X ⊆ [0, 1]` containing `0` and `1`, an average of the laws of
 `exists_mem_meanNull_measure_singleton_ne_zero`. -/
 lemma exists_mem_meanNull_forall_measure_singleton_ne_zero (hX01 : X ⊆ Icc 0 1) (h0 : 0 ∈ X)
