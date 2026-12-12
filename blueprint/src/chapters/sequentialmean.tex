@@ -1,11 +1,14 @@
 \chapter{The sequential complete class for conditional mean constraints}
 \label{chap:sequentialmean}
 
-This chapter follows \cite[\S\S 4--5, Appendices D--E]{Cle26b}, with one deviation: the
+This chapter follows \cite[\S\S 4--5, Appendices D--E]{Cle26b}, with three deviations. The
 continuation envelope is taken over finitely supported continuations only, as LMLExplore's
 \texttt{EValues/SubGaussian/SequentialCompleteClass.lean} does, so that the equality of suprema
 \cite[Lemma 14, Corollary 2]{Cle26b} and the refined Carathéodory theorem \cite[Lemma 9]{Cle26b}
-are not needed. Observations form a sequence $\omega : \N \to \cX$ with the filtration of the past.
+are not needed. Its upper semi-analyticity is proved by backward induction, one finitely supported
+law at a time, instead of the coarsened tree laws and masks of \cite[Lemmas 12--13, 15]{Cle26b}.
+A non-Borel $S$ is replaced by a Borel set through a mixing argument (Lemma~\ref{lem:mixing})
+instead of \cite[Lemma 11]{Cle26b}. Observations form a sequence $\omega : \N \to \cX$ with the filtration of the past.
 The Lean files go to \texttt{ForLMLExplore/EValues/MeanNull/}, and, for the envelope and the
 domination argument, which hold for any one-step null $\cH$ of probability measures on $\cX$ with
 its sequential null $\cH^{\infty}$ (the laws whose conditional laws given the past are in $\cH$), to
@@ -32,16 +35,41 @@ and $\infty$ once it leaves it (the convention $0 \cdot \infty = \infty$ of \cit
 \end{definition}
 
 \begin{lemma}
+\label{lem:condmean-seq}
+\lean{ProbabilityTheory.condMeanNull_subset_sequentialNull,
+  ProbabilityTheory.mem_condMeanNull_of_mem_sequentialNull,
+  ProbabilityTheory.condMeanNull_eq_sequentialNull_inter}
+\leanok
+\uses{def:condmeannull, def:meannull}
+On a standard Borel space, $\HP^{\infty}$ is the set of the members of the sequential null of
+$\HP$ (the laws whose conditional distributions given the past are in $\HP$) under which every
+$\Phi(\omega_k)$ is integrable.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The conditional expectation of $\Phi(\omega_k)$ is the mean of its conditional distribution; one
+inclusion needs the conditional distributions of a standard Borel space, the other none.
+\end{proof}
+
+\begin{lemma}
 \label{lem:EePinfeproc}
-\uses{def:affinewealth, def:condmeannull, lem:EePevar}
+\lean{ProbabilityTheory.ae_forall_mem_effectiveDomain,
+  ProbabilityTheory.adapted_affineWealth, ProbabilityTheory.isTestSupermartingale_affineWealth,
+  ProbabilityTheory.isTestSupermartingale_affineWealth_condMeanNull,
+  ProbabilityTheory.isEProcess_affineWealth}
+\leanok
+\uses{def:affinewealth, def:condmeannull, lem:EePevar, lem:condmean-seq}
 The wealth of predictable bets is a test supermartingale, hence an e-process, for $\HP^{\infty}$
 \cite[Lemma 3]{Cle26b}.
 \end{lemma}
 
 \begin{proof}
-Paths stay in $\XP$ almost surely (Lemma~\ref{lem:XP}), and each factor is a conditional
-e-variable given the past (Lemma~\ref{lem:EePevar} applied to the conditional law); LMLExplore's
-\texttt{isTestSupermartingale\_prod} and optional stopping at bounded times.
+\leanok
+Under a member of the sequential null of $\HP$, paths stay in $\XP$ almost surely
+(Lemma~\ref{lem:XP} applied to the conditional laws), where the wealth is the product of the affine
+factors, which are e-variables for the conditional laws (Lemma~\ref{lem:EePevar}); LMLExplore's
+\texttt{isTestSupermartingale\_prod\_sequentialNull}. Then Lemma~\ref{lem:condmean-seq}.
 \end{proof}
 
 \begin{definition}[Continuation null]
@@ -197,35 +225,124 @@ $W_k(\omega) \le \prod_{j < k} g_j(\omega_j)$, which is finite since the members
 root $W_0 \le 1$, and $E_n \le W_n$ (Lemma~\ref{lem:envelope-basic}).
 \end{proof}
 
-\begin{lemma}
-\label{lem:coarse}
-\uses{lem:treelaw, def:envelope, def:condmeannull}
-For a horizon $T$ and a bound $N$ on the size of the supports, the finitary strategies with at most
-$T$ rounds and $N$ points per support are described by the locations, weights and stopping
-decisions of the nodes of a tree of depth $T$ with $N$ children per node. If $S$ is Borel, the
-parameters whose node laws are in $\HP$ form a Borel set, and the value is a Borel function of the
-history and of the parameters \cite[Lemmas 12--13]{Cle26b}. A tree with equal locations among
-siblings has a value below that of a strategy, which keeps the best subtree among siblings of equal
-location.
+\begin{lemma}[The envelope by backward induction]
+\label{lem:snell}
+\lean{ProbabilityTheory.finitaryStep, ProbabilityTheory.finitarySnell,
+  ProbabilityTheory.finitaryStep_eq_iSup, ProbabilityTheory.lintegral_finitaryEnvelope_update_le,
+  ProbabilityTheory.FinitaryStrategy.value_le_finitarySnell,
+  ProbabilityTheory.finitarySnell_le_finitaryEnvelope,
+  ProbabilityTheory.finitaryEnvelope_eq_iSup_finitarySnell}
+\leanok
+\uses{def:envelope, lem:graft}
+Let $V^m_k(x)$ be $E_k(x)$ for $m = 0$, and otherwise the maximum of $E_k(x)$ and of the largest
+mean, under a finitely supported member $P$ of $\cH$, of $y \mapsto V^{m-1}_{k+1}(x, y)$. If $\cH$
+has a finitely supported member, the envelope is $W_k = \sup_m V^m_k$. The largest mean under a
+finitely supported member is the supremum, over $N$ and over the weights and locations
+$(p, y) \in [0, \infty]^N \times \cX^N$ with $\sum_i p_i \delta_{y_i} \in \cH$, of
+$\sum_i p_i u(y_i)$.
 \end{lemma}
 
 \begin{proof}
-\cite[proofs of Lemmas 12--13]{Cle26b}.
+\leanok
+The value of a strategy with at most $m$ rounds is at most $V^m_k$, by induction on $m$; conversely
+$V^m_k \le W_k$ by Lemma~\ref{lem:graft}. This replaces the coarsened tree laws and the masks of
+\cite[Lemmas 12--13, 15]{Cle26b}: only one finitely supported law is parametrized at a time.
+\end{proof}
+
+\begin{lemma}
+\label{lem:usa-ennreal}
+\lean{MeasureTheory.UpperSemiAnalytic.ennreal_add, MeasureTheory.UpperSemiAnalytic.ennreal_finsetSum,
+  MeasureTheory.UpperSemiAnalytic.ennreal_mul_left, MeasureTheory.UpperSemiAnalytic.coe_ereal,
+  MeasureTheory.UpperSemiAnalytic.sub_const_ereal, MeasureTheory.UpperSemiAnalytic.ite_bot}
+\leanok
+\uses{lem:usa-api}
+On a Polish space, sums of upper semi-analytic functions with values in $[0, \infty]$, and their
+products by Borel functions, are upper semi-analytic; so are their coercions to $[-\infty, \infty]$,
+minus a real constant, and their restrictions to a Borel set, extended by $-\infty$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+A sum or product exceeds $c$ exactly when it does with one factor replaced by a rational below it.
+\end{proof}
+
+\begin{lemma}[Mixing]
+\label{lem:mixing}
+\lean{ProbabilityTheory.finitaryStep_meanNull_intrinsicInterior,
+  ProbabilityTheory.measurableSet_setOf_sum_smul_dirac_mem_meanNull,
+  measurableSet_intrinsicInterior}
+\leanok
+\uses{def:meannull, lem:convexhull}
+Let $S'$ be the relative interior of $S \cap \conv \Phi(\cX)$. The largest mean of a function under
+a finitely supported member of $\HP$ is the same for $S$ and for $S'$. The set $S'$ is Borel, and
+so are the weights and locations of the finitely supported members of the null for $S'$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+For a finitely supported member with mean $a \in S$ and one with mean $b \in S'$, the mixture with
+weights $c$ and $1 - c$, $0 < c < 1$, has its mean in the open segment from $b$ to $a$, inside $S'$:
+its mean of the function is at least $c$ times that of the first. This plays the part of
+\cite[Lemma 11]{Cle26b}, which replaces $S$ by the relative interior of $S \cap \aff \Phi(\XP)$.
 \end{proof}
 
 \begin{proposition}
 \label{prop:envelope-usa}
-\uses{lem:coarse, lem:usa-api}
-If $S$ is Borel, the envelope is an upper semi-analytic function of the history
-\cite[Proposition 3]{Cle26b}.
+\lean{ProbabilityTheory.upperSemiAnalytic_finitarySnell,
+  ProbabilityTheory.upperSemiAnalytic_finitaryEnvelope,
+  ProbabilityTheory.upperSemiAnalytic_finitaryEnvelope_meanNull}
+\leanok
+\uses{lem:snell, lem:usa-ennreal, lem:mixing, lem:usa-api}
+Let $\cX$ be Polish and $E$ Borel. If, for every $N$, the weights and locations of $N$ atoms whose
+combination is in $\cH$ form an analytic set, and $\cH$ has a finitely supported member, the envelope
+is upper semi-analytic. For $\cH = \HP$ with $S$ convex and $\HP$ nonempty, it is upper
+semi-analytic \cite[Proposition 3]{Cle26b}.
 \end{proposition}
 
 \begin{proof}
-For a horizon $T$ and support bound $N$, the supremum over stopping times bounded by $T$ is a
-finite maximum over masks of suprema over a Borel parameter set of a Borel function
-\cite[Lemma 15]{Cle26b}; the envelope is the countable supremum over $T$ and $N$. A backward
-induction over the horizon (a Snell envelope over the finitely supported laws) is an acceptable
-alternative to masks.
+\leanok
+By induction on $m$, each $V^m_k$ is upper semi-analytic: it is the maximum of $E_k$ and of a
+countable supremum over $N$ of suprema over an analytic set of parameters of an upper
+semi-analytic function (Lemmas~\ref{lem:snell} and~\ref{lem:usa-ennreal}). The envelope is their
+countable supremum. For $\HP$, the $V^m_k$ are those of $S'$ (Lemma~\ref{lem:mixing}).
+\end{proof}
+
+\begin{lemma}
+\label{lem:tree-condmean}
+\lean{ProbabilityTheory.FinitaryStrategy.integrable_law,
+  ProbabilityTheory.finitaryEnvelope_meanNull_zero_le_one}
+\leanok
+\uses{lem:treelaw, lem:condmean-seq, def:envelope}
+The tree laws of the strategies that play laws of $\HP$ are members of $\HP^{\infty}$. Hence the
+envelope of an e-process for $\HP^{\infty}$ is at most $1$ at the root.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Every $\Phi(\omega_k)$ is integrable under a finite mixture of laws under which it is; then
+Lemma~\ref{lem:condmean-seq}.
+\end{proof}
+
+\begin{lemma}[One step of the Borel domination]
+\label{lem:borel-step}
+\lean{ProbabilityTheory.exists_measurable_le_mul_affineEVar}
+\leanok
+\uses{prop:envelope-usa, cor:feature, lem:dom-finite, lem:envelope-ratio, lem:XP}
+Let $\cX$ be standard Borel and $\HP$ nonempty, and let $w$ be a Borel function of the observations
+before $k$ with $W_k \le w$. There is a Borel bet $\lambda$ of the observations before $k$ with
+$W_{k+1}(x) \le w(x) e_{\lambda(x)}(x_k)$ whenever $w(x) < \infty$ and $x_k \in \XP$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Where $w = 0$, the envelope vanishes after every point of $\XP$ (Lemma~\ref{lem:envelope-ratio}).
+Where $0 < w < \infty$, the ratio $y \mapsto W_{k+1}(x, y) / w(x)$ has mean at most $1$ under the
+finitely supported members of $\HP$, so it is below some affine e-variable
+(Lemma~\ref{lem:dom-finite}). Apply Corollary~\ref{cor:feature} to the ratio minus $1$, which is
+upper semi-analytic (Proposition~\ref{prop:envelope-usa}), on the points $(x, y, z)$ with $y \in \XP$
+and $z$ in a countable dense subset of $S \cap \aff \Phi(\XP)$, with the feature
+$\Phi(y) - z$, and $-\infty$ elsewhere. Evaluate the selected map at the history truncated before
+$k$.
 \end{proof}
 
 \begin{theorem}
@@ -233,22 +350,36 @@ alternative to masks.
 \lean{ProbabilityTheory.isEProcess_condMeanNull_iff}
 \leanok
 \uses{def:affinewealth, def:condmeannull}
-An adapted process $E$ is an e-process for $\HP^{\infty}$ if and only if $E_n \le$ the wealth of
-some predictable Borel bets, at every time and on every path \cite[Theorem 1]{Cle26b}.
+Let $\cX$ be standard Borel and $\HP$ nonempty. An adapted process $E$ is an e-process for
+$\HP^{\infty}$ if and only if $E_n \le$ the wealth of some predictable Borel bets, at every time and
+on every path \cite[Theorem 1]{Cle26b}. With an empty null every adapted process is an e-process,
+while the wealth is $1$ at time $0$.
 \end{theorem}
 
 \begin{proof}
-\uses{lem:EePinfeproc, lem:ropen, lem:dom-finite, prop:envelope-usa, cor:feature,
-  lem:envelope-basic, lem:envelope-ratio}
-The if direction is Lemma~\ref{lem:EePinfeproc}. Conversely, reduce to $\cX = \XP$ and $S$ Borel
-(Lemma~\ref{lem:ropen}). Theorem~\ref{thm:finitary}, with $\cH = \HP$ and the affine e-variables
-(Lemma~\ref{lem:dom-finite}), gives bets with no measurability; to make them Borel, follow its
-proof and build the bets by induction on the horizon: given bets up to time
-$T-1$, the envelope at $(x^{T-1}, x)$ divided by the wealth at $x^{T-1}$ is, for each history, below
-some affine e-variable (Lemma~\ref{lem:dom-finite}); it is upper semi-analytic
-(Proposition~\ref{prop:envelope-usa}), so Corollary~\ref{cor:feature} applied with
-$\phi(x, z) = \Phi(x) - z$ on $\cX \times (S \cap \aff \Phi(\cX))$ gives a Borel choice. Histories
-where the wealth vanishes have envelope $0$ at every extension.
+\leanok
+\uses{lem:EePinfeproc, lem:borel-step, lem:tree-condmean, lem:envelope-basic}
+The if direction is Lemma~\ref{lem:EePinfeproc}. Conversely, follow the proof of
+Theorem~\ref{thm:finitary} with Borel bets: starting from the wealth $1 \ge W_0$
+(Lemma~\ref{lem:tree-condmean}), choose the bet of round $k$ from the wealth after $k$ rounds by
+Lemma~\ref{lem:borel-step}. By induction the wealth after $k$ rounds is above $W_k$, which is above
+$E_k$ (Lemma~\ref{lem:envelope-basic}). Off $\XP$ the wealth is $\infty$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:mcc-martingale}
+\lean{ProbabilityTheory.meanSupport_singleton, ProbabilityTheory.isExactEVar_affineEVar_singleton,
+  ProbabilityTheory.isTestMartingale_affineWealth_singleton}
+\leanok
+\uses{lem:EePinfeproc}
+If $S = \{m\}$ and $\HP$ is nonempty, the support function is $\lambda \mapsto \langle \lambda, m
+\rangle$, the affine e-variables have mean $1$ under every member of $\HP$, and the wealth of
+predictable bets is a test martingale for the sequential null of $\HP$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The point $m$ is the mean of a member, carried by $\XP$, so it lies in $\aff \Phi(\XP)$.
 \end{proof}
 
 \begin{corollary}
@@ -261,9 +392,11 @@ for $\HP^{\infty}$ \cite[Corollary 1]{Cle26b}.
 \end{corollary}
 
 \begin{proof}
-\uses{lem:EePinfeproc, lem:XP}
-Each history in $\XP$ is charged by a finitely supported member, under which the wealth has mean
-$1$ at every constant time; a larger e-process then equals it there. Off $\XP$ the wealth is
+\leanok
+\uses{lem:EePinfeproc, lem:XP, lem:mcc-martingale}
+Each history in $\XP$ is charged by a product of finitely supported members, under which the wealth
+has mean $1$ at every constant time (Lemma~\ref{lem:mcc-martingale}); a larger e-process then
+equals it there. Off $\XP$ the wealth is
 $\infty$. \cite[proof of Corollary 1]{Cle26b}; the general minimal complete class
 \cite[Lemma 6, Proposition 2]{Cle26b} is not needed.
 \end{proof}

@@ -73,8 +73,12 @@ status:
     2026-12-11: the continuation envelope of a process, the grafting of finitary strategies and
     their tree laws, for any one-step null, and the domination of the processes valid under its
     sequential null by predictable products of a one-step complete class (the pathwise half of
-    arXiv:2606.06769 Theorem 1), are proved in ForLMLExplore/EValues/EProcess/.
-  sorry_count: 4
+    arXiv:2606.06769 Theorem 1), are proved in ForLMLExplore/EValues/EProcess/. Phase 2,
+    2026-12-12: chapter sequentialmean.tex is proved: the test supermartingale property of
+    predictable affine wealths (arXiv:2606.06769 Lemma 3), the upper semi-analyticity of the
+    envelope (Proposition 3, by backward induction), the sequential complete class with Borel bets
+    (Theorem 1, for a nonempty null) and the maximality for an equality constraint (Corollary 1).
+  sorry_count: 2
   sorry_in_definitions: 0
 
 automation:

@@ -19,10 +19,10 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
 | R11 | The means of a vector statistic fill the convex hull of its range, and faces of that hull | target | EValues 1.4 | proved | `ForLMLExplore/Analysis/Convex/MeanHull.lean`, `ForLMLExplore/Analysis/Convex/Face.lean` |
 | R12 | The null of a mean in a convex set: effective domain, support function, bets, affine e-variables | target | EValues 1.4 | proved | `ForLMLExplore/EValues/MeanNull/Basic.lean` |
 | R13 | The one-step complete class for a mean in a convex set | target | EValues 1.4 | proved | `ForLMLExplore/EValues/MeanNull/CompleteClass.lean` |
-| R14 | The conditional null of a mean, predictable affine wealths, and their test supermartingale property | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Sequential.lean` |
+| R14 | The conditional null of a mean, predictable affine wealths, and their test supermartingale property | target | EValues 4.4 | proved | `ForLMLExplore/EValues/MeanNull/Sequential.lean` |
 | R15 | The continuation envelope of a process and the grafting of finitely supported continuations | target | EValues 4.4 | proved | `ForLMLExplore/EValues/EProcess/TreeLaw.lean`, `ForLMLExplore/EValues/EProcess/Envelope.lean` |
-| R16 | Coarsened tree laws and the upper semi-analyticity of the envelope | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Coarse.lean` |
-| R17 | The sequential complete class for a conditional mean in a convex set, and maximality for an equality constraint | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/SequentialCompleteClass.lean` |
+| R16 | The envelope by backward induction and its upper semi-analyticity | target | EValues 4.4 | proved | `ForLMLExplore/EValues/EProcess/SemiAnalyticEnvelope.lean`, `ForLMLExplore/EValues/MeanNull/SemiAnalytic.lean` |
+| R17 | The sequential complete class for a conditional mean in a convex set, and maximality for an equality constraint | target | EValues 4.4 | proved | `ForLMLExplore/EValues/MeanNull/SequentialCompleteClass.lean` |
 | R18 | Coin-betting objects: bet interval, coin bets and wealths, Hoeffding e-variables, optimal classes, confidence sets | paper | | proved | `Cle2025/Defs.lean` |
 | R19 | One round: the testing-by-betting game, the Hoeffding comparison, optimal e-classes, the optimality of coin betting, confidence sequences | paper | | proved | `Cle2025/Proposition1.lean`, `Cle2025/Proposition2.lean`, `Cle2025/Lemma1.lean`, `Cle2025/Lemma2.lean`, `Cle2025/Lemma3.lean`, `Cle2025/Theorem1.lean`, `Cle2025/Proposition3.lean` |
 | R20 | Multi-round coin-betting e-variables and e-processes | paper | | todo | `Cle2025/Theorem2.lean`, `Cle2025/Theorem3.lean` |
@@ -101,6 +101,10 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   only as a lemma of inclusion. [Cle26b, Lemma 3] is then
   `ProbabilityTheory.isTestSupermartingale_prod_sequentialNull` with [Cle26b, Lemma 2] (R12):
   every member is carried by the effective domain, so the wealth is almost surely the product.
+
+  Proved in the round of 2026-12-12: `ProbabilityTheory.isTestSupermartingale_affineWealth` for the
+  sequential null, and `ProbabilityTheory.condMeanNull_eq_sequentialNull_inter` (standard Borel `𝓧`)
+  for the inclusion. The decisions are in `notes/sequential-complete-class.md`.
 - R15: The private `envelope`, `graftLaw` and `graftTime` of LMLExplore's
   `EValues/SubGaussian/SequentialCompleteClass.lean` are the case of the one-sided sub-Gaussian
   null on `ℝ`. EValues 4.4's "From one-step to sequential complete classes" (the Suggested
@@ -119,13 +123,16 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   finite trees given by their data at each round, so that values and grafting are finite sums; their
   tree laws are members of the sequential null (`FinitaryStrategy.law_mem_continuationNull`). The
   port can make the sub-Gaussian file a case of it. The decisions are in `notes/envelope.md`.
-- R16: The tree laws of the finitary strategies of R15 are members of the sequential null
-  (`ProbabilityTheory.FinitaryStrategy.law_mem_continuationNull`); what remains is their Borel
-  parametrization and the upper semi-analyticity of `ProbabilityTheory.finitaryEnvelope`, see
-  `notes/envelope.md`. The parameter set of the coarsened laws is Borel only when `S` is. The reduction of
-  [Cle26b, Lemma 11] (R12) replaces `S` by the relative interior of `S ∩ aff Φ(D)`, which is
-  Borel. A backward induction with LMLExplore's `Probability/Martingale/SnellEnvelope.lean` may
-  replace the masks of [Cle26b, Lemma 15].
+- R16: Proved in the round of 2026-12-12, by backward induction instead of the coarsened tree laws
+  and masks of [Cle26b, Lemmas 12–13, 15]: `ProbabilityTheory.finitaryEnvelope_eq_iSup_finitarySnell`
+  writes the envelope of R15 as the supremum of one-step recursions over finitely supported members,
+  which `ProbabilityTheory.upperSemiAnalytic_finitarySnell` shows upper semi-analytic when the
+  weights and locations of the finitely supported members of the one-step null form analytic sets.
+  For the null of a mean, [Cle26b, Lemma 11] is replaced by a mixing argument with the relative
+  interior of `S ∩ conv Φ(𝓧)` (`ProbabilityTheory.finitaryStep_meanNull_intrinsicInterior`), so
+  `ProbabilityTheory.upperSemiAnalytic_finitaryEnvelope_meanNull` holds for every convex `S`. The
+  sums and products of `ℝ≥0∞`-valued upper semi-analytic functions it needs were added to R8's
+  `SemiAnalytic.lean`. See `notes/sequential-complete-class.md`.
 - R17: EValues 4.4 also asks for:
   - the minimal complete class [Cle26b, Lemma 6, Proposition 2], which needs the Arsenin–Kunugui
     uniformization. This project does not formalize it, so the port leaves that part of the
@@ -136,13 +143,19 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   - [Cle25, Theorems 2–3] (R20): derive them, with no separate proofs, as this project does.
 
   Theorem 1 here dominates everywhere, on every path, which is stronger than the almost-sure form
-  of the Suggested statement. The phase-1 statements `isEProcess_condMeanNull_iff` and
-  `isAdmissible_affineWealth_singleton` sit at the end of `Sequential.lean` (R14), and move to
-  `SequentialCompleteClass.lean` when that file is created.
+  of the Suggested statement.
+
+  Proved in the round of 2026-12-12, in `SequentialCompleteClass.lean`. `isEProcess_condMeanNull_iff`
+  now assumes the null nonempty: with an empty null every adapted process is an e-process, while
+  the wealth is `1` at time `0`. The bets are chosen round by round from the wealth so far
+  (`ProbabilityTheory.exists_measurable_le_mul_affineEVar`), with the Borel selection of R10. The
+  proof uses the e-process property only under the tree laws of R15, which lie in both
+  `condMeanNull Φ S` and the sequential null, so the port can state it for the sequential null as
+  R14 asks.
 - R19: `theorem_1` is the one-step domination of R13 (`exists_mem_meanBets_le_affineEVar`) for
   `Φ = (↑)`, `S = {μ}`, with the coin bets maximal. `proposition_2` uses R22 and not Theorem 1 of
   [Cle25].
-- R20: waits on R17.
+- R20: R17 is proved (round of 2026-12-12), so R20 can start.
 - R21: independent of R8–R17. `Cle2025/CoinBettingWealth.lean` holds the facts on coin bets
   that R19 and R20 can reuse: coin bets are exact e-variables for `H_μ`, coin-betting wealths are
   test martingales for the null of a constant conditional mean, and finitely many points are

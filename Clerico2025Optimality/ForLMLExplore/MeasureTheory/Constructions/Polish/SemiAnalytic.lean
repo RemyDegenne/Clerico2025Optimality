@@ -41,6 +41,9 @@ second-countable space is analytic, and so is its preimage under a Borel map fro
   over an analytic set of parameters is upper semi-analytic.
 * `MeasureTheory.UpperSemiAnalytic.analyticSet_lt`: `{x | g x < f x}` is analytic for `f` upper
   semi-analytic and `g` Borel.
+* `MeasureTheory.UpperSemiAnalytic.ennreal_add`, `MeasureTheory.UpperSemiAnalytic.ennreal_mul_left`:
+  sums of upper semi-analytic functions with values in `[0, ∞]`, and their products by Borel
+  functions, are upper semi-analytic.
 * `MeasureTheory.exists_measurable_rat_le_le_of_analyticSet`: a Borel function above the rational
   levels of analytic sets `P q` and below those of disjoint analytic sets `N q`, the separation
   argument behind the sandwich.
@@ -404,6 +407,135 @@ lemma lowerSemiAnalytic_iff_forall_coe {f : α → EReal} :
   exact Iff.rfl
 
 end Real
+
+/-! ### Functions with values in `[0, ∞]` -/
+
+section ENNReal
+
+open scoped ENNReal
+
+/-- Every extended nonnegative real is the supremum of the rationals below it. -/
+private lemma ennreal_eq_biSup_ofReal_rat_lt (a : ℝ≥0∞) :
+    a = ⨆ (q : ℚ) (_ : ENNReal.ofReal q < a), ENNReal.ofReal q := by
+  refine le_antisymm (le_of_forall_lt fun b hb ↦ ?_) (iSup₂_le fun q hq ↦ hq.le)
+  obtain ⟨q, -, hbq, hqa⟩ := ENNReal.lt_iff_exists_rat_btwn.1 hb
+  exact hbq.trans_le (le_iSup₂_of_le (f := fun (q : ℚ) (_ : ENNReal.ofReal q < a) ↦
+    ENNReal.ofReal q) q hqa le_rfl)
+
+/-- A sum of upper semi-analytic functions with values in `[0, ∞]` is upper semi-analytic. -/
+lemma UpperSemiAnalytic.ennreal_add [PolishSpace α] {f g : α → ℝ≥0∞}
+    (hf : UpperSemiAnalytic f) (hg : UpperSemiAnalytic g) :
+    UpperSemiAnalytic fun x ↦ f x + g x := by
+  intro c
+  have h : {x | c < f x + g x} = {x | c < g x} ∪
+      ⋃ q : ℚ, {x | ENNReal.ofReal q < f x} ∩ {x | c < ENNReal.ofReal q + g x} := by
+    ext x
+    simp only [mem_ofPred_eq, mem_union, mem_iUnion, mem_inter_iff]
+    refine ⟨fun hx ↦ ?_, ?_⟩
+    · by_contra! H
+      obtain ⟨hgc, hq⟩ := H
+      refine hx.not_ge ?_
+      rcases eq_or_ne c ∞ with rfl | hc
+      · exact le_top
+      have hfc : f x ≤ c - g x := le_of_forall_lt fun b hb ↦ by
+        obtain ⟨q, -, hbq, hqf⟩ := ENNReal.lt_iff_exists_rat_btwn.1 hb
+        exact hbq.trans_le (ENNReal.le_sub_of_add_le_right (ne_top_of_le_ne_top hc hgc)
+          (hq q hqf))
+      calc f x + g x ≤ c - g x + g x := add_le_add_left hfc _
+        _ = c := tsub_add_cancel_of_le hgc
+    · rintro (hx | ⟨q, hq, hx⟩)
+      · exact hx.trans_le le_add_self
+      · exact hx.trans_le (add_le_add_left hq.le _)
+  rw [h]
+  refine (hg c).union (AnalyticSet.iUnion fun q ↦ (hf _).inter ?_)
+  by_cases hcq : c < ENNReal.ofReal q
+  · rw [eq_univ_of_forall (s := {x | c < ENNReal.ofReal q + g x})
+      fun x ↦ hcq.trans_le le_self_add]
+    exact isClosed_univ.analyticSet
+  · have : {x | c < ENNReal.ofReal q + g x} = {x | c - ENNReal.ofReal q < g x} := by
+      ext x
+      rw [mem_ofPred_eq, mem_ofPred_eq,
+        ENNReal.sub_lt_iff_lt_right ENNReal.ofReal_ne_top (not_lt.1 hcq), add_comm]
+    rw [this]
+    exact hg _
+
+/-- A finite sum of upper semi-analytic functions with values in `[0, ∞]` is upper
+semi-analytic. -/
+lemma UpperSemiAnalytic.ennreal_finsetSum [PolishSpace α] {s : Finset ι} {f : ι → α → ℝ≥0∞}
+    (hf : ∀ i ∈ s, UpperSemiAnalytic (f i)) : UpperSemiAnalytic fun x ↦ ∑ i ∈ s, f i x := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using upperSemiAnalytic_const (α := α) (0 : ℝ≥0∞)
+  | insert i s hi ih =>
+    simp_rw [Finset.sum_insert hi]
+    exact (hf i (Finset.mem_insert_self i s)).ennreal_add
+      (ih fun j hj ↦ hf j (Finset.mem_insert_of_mem hj))
+
+/-- The product of an upper semi-analytic function with values in `[0, ∞]` by a Borel function on a
+Polish space is upper semi-analytic. -/
+lemma UpperSemiAnalytic.ennreal_mul_left [PolishSpace α] [MeasurableSpace α] [BorelSpace α]
+    {f w : α → ℝ≥0∞} (hf : UpperSemiAnalytic f) (hw : Measurable w) :
+    UpperSemiAnalytic fun x ↦ w x * f x := by
+  intro c
+  have h : {x | c < w x * f x} =
+      ⋃ q : ℚ, {x | ENNReal.ofReal q < w x} ∩ {x | c < ENNReal.ofReal q * f x} := by
+    ext x
+    simp only [mem_ofPred_eq, mem_iUnion, mem_inter_iff]
+    refine ⟨fun hx ↦ ?_, fun ⟨q, hq, hx⟩ ↦ hx.trans_le (mul_le_mul_left hq.le _)⟩
+    rw [ennreal_eq_biSup_ofReal_rat_lt (w x)] at hx
+    simp_rw [ENNReal.iSup_mul] at hx
+    simpa only [lt_iSup_iff, exists_prop] using hx
+  rw [h]
+  refine AnalyticSet.iUnion fun q ↦ (hw measurableSet_Ioi).analyticSet.inter ?_
+  rcases eq_or_ne (ENNReal.ofReal q) 0 with hq | hq
+  · simpa [hq] using analyticSet_empty
+  · have : {x | c < ENNReal.ofReal q * f x} = {x | c / ENNReal.ofReal q < f x} := by
+      ext x
+      rw [mem_ofPred_eq, mem_ofPred_eq,
+        ENNReal.div_lt_iff (Or.inl hq) (Or.inl ENNReal.ofReal_ne_top), mul_comm]
+    rw [this]
+    exact hf _
+
+/-- The coercion to `EReal` of an upper semi-analytic function with values in `[0, ∞]` is upper
+semi-analytic. -/
+lemma UpperSemiAnalytic.coe_ereal [PolishSpace α] {f : α → ℝ≥0∞} (hf : UpperSemiAnalytic f) :
+    UpperSemiAnalytic fun x ↦ (f x : EReal) := by
+  intro c
+  by_cases hc : c < 0
+  · rw [eq_univ_of_forall (s := {x | c < (f x : EReal)})
+      fun x ↦ hc.trans_le (EReal.coe_ennreal_nonneg _)]
+    exact isClosed_univ.analyticSet
+  · have : {x | c < (f x : EReal)} = {x | c.toENNReal < f x} := by
+      ext x
+      rw [mem_ofPred_eq, mem_ofPred_eq, ← EReal.coe_ennreal_lt_coe_ennreal_iff,
+        EReal.coe_toENNReal (not_lt.1 hc)]
+    rw [this]
+    exact hf _
+
+/-- An upper semi-analytic extended real function minus a real constant is upper
+semi-analytic. -/
+lemma UpperSemiAnalytic.sub_const_ereal {g : α → EReal} (hg : UpperSemiAnalytic g) (d : ℝ) :
+    UpperSemiAnalytic fun x ↦ g x - d := by
+  intro c
+  have : {x | c < g x - d} = {x | c + d < g x} := by
+    ext x
+    exact EReal.lt_sub_iff_add_lt (Or.inl (EReal.coe_ne_bot d)) (Or.inl (EReal.coe_ne_top d))
+  rw [this]
+  exact hg _
+
+/-- An upper semi-analytic function, replaced by `⊥` off a Borel set of a Polish space, is upper
+semi-analytic. -/
+lemma UpperSemiAnalytic.ite_bot [PolishSpace α] [MeasurableSpace α] [BorelSpace α] [LinearOrder β]
+    [OrderBot β] {f : α → β} (hf : UpperSemiAnalytic f) {s : Set α} (hs : MeasurableSet s)
+    [DecidablePred (· ∈ s)] : UpperSemiAnalytic fun x ↦ if x ∈ s then f x else ⊥ := by
+  intro c
+  have : {x | c < if x ∈ s then f x else ⊥} = s ∩ {x | c < f x} := by
+    ext x
+    by_cases hx : x ∈ s <;> simp [hx]
+  rw [this]
+  exact hs.analyticSet.inter (hf c)
+
+end ENNReal
 
 /-! ### The analytic sandwich -/
 

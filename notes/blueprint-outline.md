@@ -284,31 +284,27 @@ File `ForLMLExplore/EValues/MeanNull/Envelope.lean` (the pathwise half, generali
   and it is all the domination argument uses; so [Cle26b, Lemma 14 and Corollary 2] (equality of
   suprema) and [Cle26b, Lemma 9] (Carathéodory downward) are not needed.
 
-File `ForLMLExplore/EValues/MeanNull/Coarse.lean`:
+Files `ForLMLExplore/EValues/EProcess/SemiAnalyticEnvelope.lean` and
+`ForLMLExplore/EValues/MeanNull/SemiAnalytic.lean` (decided in the round of 2026-12-12, which
+replaced the planned `Coarse.lean`; see `notes/sequential-complete-class.md`):
 
-- `lem:coarse`, `lem:ThBor` [Cle26b, Lemmas 12–13], for trees with finitely many children per
-  node (supports of size at most `N`, for every `N`): the parameter set is Borel when `S` is
-  Borel, and its laws are members of `condMeanNull`.
-- `prop:envelope-usa` [Cle26b, Proposition 3]: the envelope is upper semi-analytic. Route: for a
-  horizon `T` and support size `N`, the envelope is a finite maximum over masks ([Cle26b,
-  Lemma 15]) of suprema over a Borel parameter set, then a countable supremum over `T` and `N`.
-  A backward induction (the Snell envelope over coarsened laws, cf.
-  `Probability/Martingale/SnellEnvelope.lean`) is an acceptable alternative to masks.
+- `lem:snell`: the envelope is the supremum of backward inductions over finitely supported laws,
+  instead of the coarsened tree laws and masks of [Cle26b, Lemmas 12–13, 15].
+- `lem:mixing`: `S` is replaced by the relative interior of `S ∩ conv Φ(𝓧)`, which is Borel,
+  instead of [Cle26b, Lemma 11] (`lem:ropen`, not formalized).
+- `prop:envelope-usa` [Cle26b, Proposition 3].
 
 File `ForLMLExplore/EValues/MeanNull/SequentialCompleteClass.lean`:
 
-- `thm:eprocess-maj` [Cle26b, Theorem 1]: for an adapted `E`, `IsEProcess E piLT (condMeanNull Φ S)`
-  holds exactly when `E ≤ affineWealth Φ S λ` everywhere for some predictable Borel bets `λ`.
-  Route of the paper: reduce to `𝓧 = D` and `S` Borel (`lem:ropen`), induction on the horizon
-  with the selection of `cor:feature` applied to the envelope normalized by the wealth so far.
-- `cor:mcc` [Cle26b, Corollary 1]: for `S = {m}`, every affine product is a maximal e-process.
-  Direct proof (each history is charged by a finitely supported member, under which the product
-  has mean `1` at every bounded time).
+- `lem:tree-condmean`, `lem:borel-step`, `thm:eprocess-maj` [Cle26b, Theorem 1], for a nonempty
+  null: the bets are chosen round by round from the wealth so far, with the selection of
+  `cor:feature` over a countable dense subset of `S ∩ aff Φ(X_P)`.
+- `lem:mcc-martingale`, `cor:mcc` [Cle26b, Corollary 1]. Direct proof (each history is charged by
+  a product of finitely supported members, under which the wealth has mean `1` at every time).
 - [Cle26b, Lemma 6, Proposition 2] (minimal complete class for general `S`) need the
   Arsenin–Kunugui uniformization and are not used by [Cle25]: not formalized.
-- The phase-1 statements of `thm:eprocess-maj` and `cor:mcc` (`isEProcess_condMeanNull_iff`,
-  `isAdmissible_affineWealth_singleton`) sit at the end of `Sequential.lean`; they move to this
-  file when it is created.
+
+Proved in phase 2 (2026-12-12).
 
 ## Dependencies between areas
 

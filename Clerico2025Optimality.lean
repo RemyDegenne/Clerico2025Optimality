@@ -19,10 +19,13 @@ public import Clerico2025Optimality.ForLMLExplore.Analysis.Convex.Face
 public import Clerico2025Optimality.ForLMLExplore.Analysis.Convex.MeanHull
 public import Clerico2025Optimality.ForLMLExplore.Analysis.SpecialFunctions.Exp
 public import Clerico2025Optimality.ForLMLExplore.EValues.EProcess.Envelope
+public import Clerico2025Optimality.ForLMLExplore.EValues.EProcess.SemiAnalyticEnvelope
 public import Clerico2025Optimality.ForLMLExplore.EValues.EProcess.TreeLaw
 public import Clerico2025Optimality.ForLMLExplore.EValues.MeanNull.Basic
 public import Clerico2025Optimality.ForLMLExplore.EValues.MeanNull.CompleteClass
+public import Clerico2025Optimality.ForLMLExplore.EValues.MeanNull.SemiAnalytic
 public import Clerico2025Optimality.ForLMLExplore.EValues.MeanNull.Sequential
+public import Clerico2025Optimality.ForLMLExplore.EValues.MeanNull.SequentialCompleteClass
 public import Clerico2025Optimality.ForLMLExplore.MeasureTheory.Constructions.Polish.HyperplaneSelection
 public import Clerico2025Optimality.ForLMLExplore.MeasureTheory.Constructions.Polish.Novikov
 public import Clerico2025Optimality.ForLMLExplore.MeasureTheory.Constructions.Polish.SemiAnalytic
