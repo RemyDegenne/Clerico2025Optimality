@@ -1,6 +1,6 @@
 # Paper roadmap: On the optimality of coin-betting for mean estimation
 
-Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadmaps 46bbb375594b · Refreshed 2026-12-11
+Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadmaps 46bbb375594b · Refreshed 2026-12-12
 
 ## Items
 
@@ -13,10 +13,10 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
 | R5 | Confidence sequences from families of e-processes | exists | `ProbabilityTheory.isConfSeq_of_isEProcess` | – | |
 | R6 | Hoeffding's lemma | exists | `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc` | – | |
 | R7 | Analytic sets: closure properties, Lusin separation, measurable projection | exists | `MeasureTheory.AnalyticSet.measurablySeparable` | – | |
-| R8 | Upper and lower semi-analytic functions, their API, and the analytic sandwich | target | EValues 4.4 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemiAnalytic.lean` |
+| R8 | Upper and lower semi-analytic functions, their API, and the analytic sandwich | target | EValues 4.4 | PR #901 | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemiAnalytic.lean` |
 | R9 | Novikov's separation theorem and Borel majorants of upper semi-analytic functions | target | EValues 4.4 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/Novikov.lean` |
 | R10 | Borel selection of dominating hyperplanes | target | EValues 4.4 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/HyperplaneSelection.lean` |
-| R11 | The means of a vector statistic fill the convex hull of its range, and faces of that hull | target | EValues 1.4 | proved | `ForLMLExplore/Analysis/Convex/MeanHull.lean`, `ForLMLExplore/Analysis/Convex/Face.lean` |
+| R11 | The means of a vector statistic fill the convex hull of its range, and faces of that hull | target | EValues 1.4 | PR #906 | `ForLMLExplore/Analysis/Convex/MeanHull.lean`, `ForLMLExplore/Analysis/Convex/Face.lean` |
 | R12 | The null of a mean in a convex set: effective domain, support function, bets, affine e-variables | target | EValues 1.4 | proved | `ForLMLExplore/EValues/MeanNull/Basic.lean` |
 | R13 | The one-step complete class for a mean in a convex set | target | EValues 1.4 | proved | `ForLMLExplore/EValues/MeanNull/CompleteClass.lean` |
 | R14 | The conditional null of a mean, predictable affine wealths, and their test supermartingale property | target | EValues 4.4 | proved | `ForLMLExplore/EValues/MeanNull/Sequential.lean` |
@@ -65,6 +65,12 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   - [Cle26c, Corollary 3] for any finite-dimensional real inner product space.
 
   Proved in the round of 2026-12-11; the decisions are in `notes/semianalytic.md`.
+
+  PR #901 (R8) was taken from commit `adeeeff5ab68`, before the round of 2026-12-12 added to
+  `SemiAnalytic.lean` the lemmas `UpperSemiAnalytic.ennreal_add`, `ennreal_finsetSum`,
+  `ennreal_mul_left`, `coe_ereal`, `sub_const_ereal` and `ite_bot`. It does not have them: the port
+  of R16 brings the first three, which R16 uses, and the port of R17 the last three, unless #901
+  gains them first.
 - R11: [Cle26b, Lemma 7] removes the closedness that `Convex.integral_mem` needs. Its proof needs
   no inner product: state it for any finite-dimensional real normed space with its Borel
   σ-algebra. Faces are Mathlib's `IsExtreme` convex subsets, or `IsExposed` where that suffices;
@@ -74,6 +80,15 @@ Paper: RemyDegenne/Clerico2025Optimality · LMLExplore af71cb11cdc4 · LMLRoadma
   interiors of [Cle26b, Lemmas 8, 10]. `MeanHull.lean` also holds the separation step of
   [Cle26b, proof of Lemma 4] (`Convex.exists_forall_le_one_add_map_sub`), stated with a
   continuous linear functional and no inner product.
+
+  PR #906 (R11) changes the statements that R12 and R13 use, and their ports start from its forms:
+  `MeasureTheory.mem_convexHull_range_iff` for [Cle26b, Lemma 7],
+  `Convex.ae_mem_of_integral_mem_of_isExtreme` with no measurability of the face,
+  `Convex.isLeast_setOf_sub_mem_faceDirection` and `Convex.exists_forall_sub_mem_faceDirection` for
+  the smallest face, and `Convex.exists_forall_snd_le_add_map_sub`, with a point of the intrinsic
+  interior, for the separation step. It drops the lemmas on finite combinations of Dirac masses for
+  LMLExplore's `LMLExplore.integral_sum_smul_dirac` and
+  `LMLExplore.isProbabilityMeasure_sum_smul_dirac`.
 - R12: EValues 1.4 states [Cle26b, Proposition 1] for `Φ : 𝓧 → ℝ^m` on a standard Borel space.
   Here `V` is any finite-dimensional real inner product space, which contains that case. The
   e-variables are written `{E | IsEVar E (meanNull Φ S)}`, with no name of their own (Conventions,
